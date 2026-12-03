@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiPlus Community Office - PrimaryReview</title>
+  <meta name="description" content="DigiPlus Community Office Risk Control and PrimaryReview queue management portal." />
+  <style>
+    :root {
+      --topbar-bg: #234786;
+      --topbar-height: 60px;
+      --sidebar-width: 184px;
+      --sidebar-collapsed-width: 60px;
+
+      --primary: #409eff;
+      --primary-hover: #66b1ff;
+      --primary-active: #3a8ee6;
+      --tag-bg: #ecf5ff;
+      --tag-border: #d9ecff;
+
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --bg-tabs: #f5f7fa;
+      --bg-row-hover: #f5f7fa;
+      --bg-pager-btn: #f4f4f5;
+
+      --border-light: #ebeef5;
+      --border-lighter: #f0f2f5;
+      --border-base: #dcdfe6;
+      --border-tabs: #e4e7ed;
+
+      --text-primary: #303133;
+      --text-regular: #606266;
+      --text-secondary: #909399;
+      --text-placeholder: #c0c4cc;
+
+      --shadow-card: 0 2px 12px 0 rgba(0, 0, 0, 0.08);
+      --shadow-tabs: 0 1px 4px 0 rgba(0, 0, 0, 0.04);
+      --shadow-sidebar: 2px 0 8px rgba(0, 0, 0, 0.04);
+
+      --font-sans: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    body.dark-mode {
+      --bg-page: #14171f;
+      --bg-card: #1d212b;
+      --bg-tabs: #252a36;
+      --bg-row-hover: #262c3a;
+      --bg-pager-btn: #2b3140;
+      --border-light: #2e3444;
+      --border-lighter: #282d3b;
+      --border-base: #3a4154;
+      --border-tabs: #32384a;
+      --text-primary: #e5eaf3;
+      --text-regular: #cfd3dc;
+      --text-secondary: #a3a6ad;
+      --text-placeholder: #6c6e72;
+      --tag-bg: rgba(64, 158, 255, 0.14);
+      --tag-border: rgba(64, 158, 255, 0.35);
+      --shadow-card: 0 2px 12px 0 rgba(0, 0, 0, 0.35);
+      --shadow-tabs: 0 2px 6px 0 rgba(0, 0, 0, 0.25);
+      --shadow-sidebar: 2px 0 8px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--text-regular);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* ================= WATERMARK OVERLAY ================= */
+    .watermark-layer {
+      position: fixed;
+      inset: var(--topbar-height) 0 0 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.032;
+      background-repeat: repeat;
+      background-size: 360px 225px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='225'%3E%3Cg transform='translate(180,112) rotate(-36)' fill='%23303133' font-family='Helvetica Neue,Arial,sans-serif' font-size='13' text-anchor='middle'%3E%3Ctext y='0'%3Ejon.odono%40digiplus.com.ph%3C/text%3E%3Ctext y='19' letter-spacing='1'%3EPLUS%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    body.dark-mode .watermark-layer {
+      opacity: 0.045;
+      filter: invert(1);
+    }
+
+    /* ================= TOP NAVIGATION BAR ================= */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      background-color: var(--topbar-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px 0 0;
+      z-index: 1000;
+      user-select: none;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .topbar-brand {
+      width: var(--sidebar-width);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 100%;
+      text-decoration: none;
+      color: #ffffff;
+      flex-shrink: 0;
+      padding: 0 12px;
+    }
+
+    .topbar-wordmark {
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      color: #ffffff;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .topbar-logo-mini {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 100%;
+      margin-left: 2px;
+      overflow: hidden;
+    }
+
+    .topbar-nav-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      height: 100%;
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .topbar-nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .topbar-nav-item.active {
+      color: #ffffff;
+    }
+
+    .topbar-nav-item svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .topbar-more-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      margin-left: 22px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.18s;
+    }
+
+    .topbar-more-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .topbar-circle-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--topbar-bg);
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      padding: 0;
+    }
+
+    .topbar-circle-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+
+    .flag-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .flag-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .topbar-user {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      transition: background-color 0.18s;
+    }
+
+    .topbar-user:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #64d9d6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.1px;
+    }
+
+    /* ================= LAYOUT SHELL ================= */
+    .app-shell {
+      display: flex;
+      padding-top: var(--topbar-height);
+      min-height: 100vh;
+      background: var(--bg-page);
+    }
+
+    /* ================= LEFT SIDEBAR ================= */
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-lighter);
+      box-shadow: var(--shadow-sidebar);
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - var(--topbar-height));
+      transition: width 0.22s ease;
+      z-index: 100;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: var(--sidebar-collapsed-width);
+    }
+
+    .sidebar.collapsed .sidebar-brand-title,
+    .sidebar.collapsed .sidebar-brand-sub,
+    .sidebar.collapsed .menu-label,
+    .sidebar.collapsed .submenu-arrow,
+    .sidebar.collapsed .submenu-list {
+      display: none;
+    }
+
+    .sidebar.collapsed .sidebar-brand-logo {
+      width: 34px;
+      height: 34px;
+    }
+
+    .sidebar.collapsed .sidebar-brand {
+      padding: 14px 8px;
+    }
+
+    .sidebar.collapsed .menu-item {
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px 18px;
+      text-align: center;
+    }
+
+    .sidebar-brand-logo {
+      width: 78px;
+      height: 78px;
+      display: block;
+      margin-bottom: 12px;
+      transition: width 0.2s, height 0.2s;
+    }
+
+    .sidebar-brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 5px;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+      letter-spacing: 0.1px;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 4px 0 18px;
+      flex: 1;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 10px 0 18px;
+      height: 36px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.16s ease, color 0.16s ease;
+      position: relative;
+    }
+
+    .menu-item:hover {
+      background-color: var(--tag-bg);
+    }
+
+    .menu-item.active {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .menu-item.active .menu-icon {
+      color: var(--primary);
+    }
+
+    .menu-item.no-icon {
+      padding-left: 16px;
+    }
+
+    .menu-item.submenu-child {
+      padding-left: 26px;
+      height: 36px;
+    }
+
+    .menu-item.submenu-child.no-icon {
+      padding-left: 24px;
+    }
+
+    .menu-item.group-header {
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .menu-icon {
+      width: 13px;
+      height: 13px;
+      color: #606266;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.dark-mode .menu-icon {
+      color: #a3a6ad;
+    }
+
+    .menu-label {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .submenu-arrow {
+      width: 11px;
+      height: 11px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-group.closed .submenu-arrow {
+      transform: rotate(180deg);
+    }
+
+    .submenu-list {
+      list-style: none;
+      overflow: hidden;
+    }
+
+    .menu-group.closed .submenu-list {
+      display: none;
+    }
+
+    /* ================= MAIN CONTENT AREA ================= */
+    .main-container {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+    }
+
+    /* Breadcrumb Bar */
+    .breadcrumb-bar {
+      height: 46px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-lighter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px 0 12px;
+    }
+
+    .breadcrumb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hamburger-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.15s;
+    }
+
+    .hamburger-btn:hover {
+      background-color: var(--bg-tabs);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .breadcrumb-parent {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .breadcrumb-sep {
+      color: #c0c4cc;
+      font-size: 11px;
+    }
+
+    .breadcrumb-current {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .breadcrumb-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Element UI Switch */
+    .theme-switch {
+      position: relative;
+      width: 38px;
+      height: 19px;
+      border-radius: 10px;
+      background-color: #c0c4cc;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .theme-switch[aria-checked="true"] {
+      background-color: #2c3e50;
+    }
+
+    .theme-switch-thumb {
+      position: absolute;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #909399;
+      transition: transform 0.25s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .theme-switch[aria-checked="true"] .theme-switch-thumb {
+      transform: translateX(19px);
+      color: #409eff;
+    }
+
+    /* Tags View Bar */
+    .tags-bar {
+      min-height: 32px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .view-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 22px;
+      padding: 0 8px;
+      font-size: 11px;
+      line-height: 20px;
+      border-radius: 3px;
+      background-color: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--primary);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.16s ease;
+    }
+
+    .view-tag:hover {
+      border-color: #b3d8ff;
+    }
+
+    .view-tag.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .view-tag-close {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      line-height: 1;
+      opacity: 0.78;
+      transition: background-color 0.15s, opacity 0.15s, color 0.15s;
+    }
+
+    .view-tag-close:hover {
+      background-color: rgba(64, 158, 255, 0.22);
+      opacity: 1;
+    }
+
+    .view-tag.active .view-tag-close:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ================= CONTENT WORKSPACE ================= */
+    .content-body {
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Filter Card */
+    .filter-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      box-shadow: var(--shadow-card);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .filter-form {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .el-input {
+      height: 30px;
+      width: 168px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text-regular);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-base);
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .el-input::placeholder {
+      color: var(--text-placeholder);
+    }
+
+    .el-input:hover {
+      border-color: #c0c4cc;
+    }
+
+    .el-input:focus {
+      border-color: var(--primary);
+    }
+
+    .el-select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .el-select {
+      appearance: none;
+      -webkit-appearance: none;
+      height: 30px;
+      width: 112px;
+      padding: 0 26px 0 11px;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text-regular);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-base);
+      border-radius: 4px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .el-select.is-placeholder {
+      color: var(--text-placeholder);
+    }
+
+    .el-select:hover {
+      border-color: #c0c4cc;
+    }
+
+    .el-select:focus {
+      border-color: var(--primary);
+    }
+
+    .el-select-caret {
+      position: absolute;
+      right: 9px;
+      pointer-events: none;
+      color: var(--text-placeholder);
+      width: 11px;
+      height: 11px;
+    }
+
+    .el-btn-primary {
+      height: 30px;
+      padding: 0 16px;
+      background-color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 4px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .el-btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .el-btn-primary:active {
+      background-color: var(--primary-active);
+      border-color: var(--primary-active);
+    }
+
+    .last-update-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .refresh-btn {
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .refresh-btn:hover {
+      color: var(--primary);
+      background-color: var(--bg-tabs);
+    }
+
+    .refresh-btn.spinning svg {
+      animation: spin 0.55s linear;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ================= TABS + TABLE CARD ================= */
+    .table-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      box-shadow: var(--shadow-tabs);
+      overflow: hidden;
+    }
+
+    .tabs-header {
+      background-color: var(--bg-tabs);
+      border-bottom: 1px solid var(--border-tabs);
+      display: flex;
+      align-items: stretch;
+      height: 32px;
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 0 18px;
+      border: none;
+      border-right: 1px solid transparent;
+      border-left: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.16s ease, background-color 0.16s ease;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn:first-child {
+      border-left: none;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background-color: var(--bg-card);
+      color: var(--primary);
+      border-right-color: var(--border-tabs);
+      border-left-color: var(--border-tabs);
+      border-bottom: 1px solid var(--bg-card);
+    }
+
+    .tab-btn:first-child.active {
+      border-left-color: transparent;
+    }
+
+    .table-body-wrap {
+      padding: 8px 14px 16px;
+      overflow-x: auto;
+    }
+
+    .queue-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      min-width: 820px;
+    }
+
+    .queue-table th {
+      text-align: left;
+      padding: 8px 8px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-lighter);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .queue-table th.sortable {
+      cursor: pointer;
+    }
+
+    .queue-table th.sortable:hover {
+      color: var(--text-primary);
+    }
+
+    .th-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sort-carets {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 10px;
+      height: 14px;
+      position: relative;
+      vertical-align: middle;
+    }
+
+    .sort-caret {
+      width: 0;
+      height: 0;
+      border-left: 3.5px solid transparent;
+      border-right: 3.5px solid transparent;
+      display: block;
+    }
+
+    .sort-caret.asc {
+      border-bottom: 4px solid #c0c4cc;
+      margin-bottom: 2px;
+    }
+
+    .sort-caret.desc {
+      border-top: 4px solid #c0c4cc;
+    }
+
+    th.sort-asc .sort-caret.asc {
+      border-bottom-color: var(--primary);
+    }
+
+    th.sort-desc .sort-caret.desc {
+      border-top-color: var(--primary);
+    }
+
+    .queue-table td {
+      padding: 6.5px 8px;
+      height: 30px;
+      font-size: 11.5px;
+      color: var(--text-regular);
+      border-bottom: 1px solid #f2f4f7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.14s ease;
+    }
+
+    body.dark-mode .queue-table td {
+      border-bottom-color: var(--border-light);
+    }
+
+    .queue-table tbody tr:hover td {
+      background-color: var(--bg-row-hover);
+    }
+
+    .queue-table tbody tr.row-subtle-highlight td {
+      background-color: rgba(245, 247, 250, 0.55);
+    }
+
+    body.dark-mode .queue-table tbody tr.row-subtle-highlight td {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .action-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .action-link:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 32px 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ================= PAGINATION ================= */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+      padding-top: 14px;
+      padding-right: 4px;
+      font-size: 11.5px;
+      color: var(--text-regular);
+      flex-wrap: wrap;
+    }
+
+    .pagination-total {
+      color: var(--text-regular);
+      margin-right: 2px;
+    }
+
+    .page-size-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .page-size-select {
+      appearance: none;
+      -webkit-appearance: none;
+      height: 26px;
+      width: 92px;
+      padding: 0 22px 0 9px;
+      font-size: 11.5px;
+      font-family: inherit;
+      color: var(--text-regular);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-base);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .page-size-select:focus {
+      border-color: var(--primary);
+    }
+
+    .page-size-caret {
+      position: absolute;
+      right: 7px;
+      pointer-events: none;
+      color: var(--text-placeholder);
+      width: 10px;
+      height: 10px;
+    }
+
+    .pager-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pager-btn {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      border: none;
+      border-radius: 2px;
+      background-color: var(--bg-pager-btn);
+      color: var(--text-regular);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .pager-btn:hover:not(:disabled):not(.active) {
+      color: var(--primary);
+    }
+
+    .pager-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .pager-btn:disabled {
+      color: var(--text-placeholder);
+      cursor: not-allowed;
+    }
+
+    .goto-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 2px;
+    }
+
+    .goto-input {
+      width: 42px;
+      height: 26px;
+      text-align: center;
+      font-size: 11.5px;
+      font-family: inherit;
+      color: var(--text-regular);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-base);
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .goto-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* ================= QUEUE PREVIEW MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-card);
+      border-radius: 4px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+
+    .modal-close:hover {
+      color: var(--primary);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      font-size: 13px;
+      color: var(--text-regular);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .detail-item {
+      padding: 10px 12px;
+      background: var(--bg-tabs);
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+    }
+
+    .detail-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .el-btn-default {
+      height: 32px;
+      padding: 0 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-base);
+      border-radius: 4px;
+      color: var(--text-regular);
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .el-btn-default:hover {
+      color: var(--primary);
+      border-color: #c6e2ff;
+      background-color: var(--tag-bg);
+    }
+
+    /* Toast notification */
+    .el-toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: #f0f9eb;
+      border: 1px solid #e1f3d8;
+      color: #67c23a;
+      padding: 9px 18px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 2500;
+    }
+
+    .el-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1180px) {
+      .topbar-nav-item {
+        padding: 0 9px;
+        font-size: 12.5px;
+      }
+      .topbar-brand {
+        width: 150px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .topbar-nav {
+        display: none;
+      }
+      .sidebar {
+        width: 170px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle tiled diagonal watermark matching screenshot -->
+  <div class="watermark-layer" aria-hidden="true"></div>
+
+  <!-- ================= TOP NAVBAR ================= -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <a href="#home" class="topbar-brand" id="brandHomeLink" aria-label="DigiPlus Home">
+        <span class="topbar-wordmark">digiplus</span>
+        <!-- Mini DigiPlus Geometric Logo -->
+        <svg class="topbar-logo-mini" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="miniQuarterClip">
+              <path d="M4 4 H46 A42 42 0 0 1 4 46 Z" />
+            </clipPath>
+          </defs>
+          <path d="M4 4 H46 A42 42 0 0 1 4 46 Z" fill="#4600a8" />
+          <rect x="20" y="20" width="40" height="40" fill="#4501ff" />
+          <rect x="20" y="20" width="40" height="40" fill="#45bbfe" clip-path="url(#miniQuarterClip)" />
+        </svg>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Primary sections">
+        <button type="button" class="topbar-nav-item" data-top-nav="Home">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="topbar-nav-item" data-top-nav="Operation Center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 3 21 8.5 12 14 3 8.5 12 3"/><polyline points="3 13 12 18.5 21 13"/><polyline points="3 17 12 22 21 17"/></svg>
+          <span>Operation Center</span>
+        </button>
+        <button type="button" class="topbar-nav-item" data-top-nav="Players">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4v-1z"/></svg>
+          <span>Players</span>
+        </button>
+        <button type="button" class="topbar-nav-item" data-top-nav="Marketing">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="13" width="3.5" height="7" rx="0.8"/><rect x="10.25" y="9" width="3.5" height="11" rx="0.8"/><rect x="16.5" y="4" width="3.5" height="16" rx="0.8"/></svg>
+          <span>Marketing</span>
+        </button>
+        <button type="button" class="topbar-nav-item" data-top-nav="Game">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 7h11a4.5 4.5 0 0 1 4.4 5.4l-.8 3.6a2.6 2.6 0 0 1-4.5 1.1l-1.9-2.1H9.3l-1.9 2.1a2.6 2.6 0 0 1-4.5-1.1l-.8-3.6A4.5 4.5 0 0 1 6.5 7zm1.5 3v1.5H6.5V13H8v1.5h1.5V13H11v-1.5H9.5V10H8zm7.5.7a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2.2 1.8a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+          <span>Game</span>
+        </button>
+        <button type="button" class="topbar-nav-item active" data-top-nav="Risk Control">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.1c0 5.1 3.4 9.8 8 10.9 4.6-1.1 8-5.8 8-10.9V5l-8-3zm-1.1 13.4l-3.2-3.2 1.4-1.4 1.8 1.8 4.2-4.2 1.4 1.4-5.6 5.6z"/></svg>
+          <span>Risk Control</span>
+        </button>
+        <button type="button" class="topbar-nav-item" data-top-nav="Protos">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8.5 10L12 22 3.5 12 12 2zm.8 5.2L8.4 13h3.2l-.4 3.8 4.4-5.8h-3.2l.4-3.8z"/></svg>
+          <span>Protos</span>
+        </button>
+        <button type="button" class="topbar-nav-item" data-top-nav="Settings">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.2 7.2 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.54-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.61.22l2.39-.96c.5.4 1.04.71 1.62.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.58-.23 1.12-.54 1.62-.94l2.39.96c.22.09.48 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+          <span>Setting...</span>
+        </button>
+        <button type="button" class="topbar-more-btn" title="More sections" aria-label="More sections">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <!-- White circle 'C' / Community quick-switch button -->
+      <button type="button" class="topbar-circle-btn" id="topbarCacheBtn" title="Refresh Portal Cache" aria-label="Refresh Portal Cache">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <path d="M17.5 8.5A6.5 6.5 0 1 0 17.5 15.5" />
+          <polyline points="17.5 4.5 17.5 8.8 13.2 8.8" />
+        </svg>
+      </button>
+
+      <!-- UK Flag circular icon -->
+      <button type="button" class="flag-btn" id="topLangBtn" title="Language: English (UK)" aria-label="Change language">
+        <svg viewBox="0 0 60 60" width="22" height="22">
+          <clipPath id="ukFlagTop"><circle cx="30" cy="30" r="30"/></clipPath>
+          <g clip-path="url(#ukFlagTop)">
+            <rect width="60" height="60" fill="#012169"/>
+            <path d="M0 0 L60 60 M60 0 L0 60" stroke="#ffffff" stroke-width="11"/>
+            <path d="M0 0 L60 60 M60 0 L0 60" stroke="#C8102E" stroke-width="6"/>
+            <path d="M30 0 V60 M0 30 H60" stroke="#ffffff" stroke-width="16"/>
+            <path d="M30 0 V60 M0 30 H60" stroke="#C8102E" stroke-width="9.5"/>
+          </g>
+        </svg>
+      </button>
+
+      <!-- User Profile -->
+      <div class="topbar-user" id="userProfileBtn" title="jon.odono@digiplus.com.ph">
+        <span class="user-avatar" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <circle cx="16" cy="16" r="16" fill="#64d9d6"/>
+            <ellipse cx="16" cy="18.5" rx="7.5" ry="8" fill="#ffffff"/>
+            <circle cx="16" cy="14" r="5.5" fill="#1e293b"/>
+            <ellipse cx="16" cy="15.5" rx="4.2" ry="3.5" fill="#ffffff"/>
+            <circle cx="14.2" cy="14.8" r="0.9" fill="#1e293b"/>
+            <circle cx="17.8" cy="14.8" r="0.9" fill="#1e293b"/>
+            <polygon points="16,16 14.8,17.2 17.2,17.2" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span class="user-name">jon.odono@</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= APP BODY ================= -->
+  <div class="app-shell">
+    <!-- ================= LEFT SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-brand">
+        <!-- Large DigiPlus Geometric Logo -->
+        <svg class="sidebar-brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DigiPlus Logo">
+          <defs>
+            <clipPath id="sideQuarterClip">
+              <path d="M8 6 H72 A64 64 0 0 1 8 70 Z" />
+            </clipPath>
+          </defs>
+          <path d="M8 6 H72 A64 64 0 0 1 8 70 Z" fill="#4600a8" />
+          <rect x="30" y="28" width="62" height="62" fill="#4501ff" />
+          <rect x="30" y="28" width="62" height="62" fill="#45bbfe" clip-path="url(#sideQuarterClip)" />
+        </svg>
+        <div class="sidebar-brand-title">DigiPlus</div>
+        <div class="sidebar-brand-sub">Community Office</div>
+      </div>
+
+      <ul class="sidebar-menu" id="sidebarMenu">
+        <li class="menu-item" data-menu="Daily Tasks" data-parent="Community">
+          <span class="menu-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+          </span>
+          <span class="menu-label">Daily Tasks</span>
+        </li>
+
+        <li class="menu-item" data-menu="Template List" data-parent="Community">
+          <span class="menu-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="1.5"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+          </span>
+          <span class="menu-label">Template List</span>
+        </li>
+
+        <li class="menu-item" data-menu="Emoji" data-parent="Community">
+          <span class="menu-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+          </span>
+          <span class="menu-label">Emoji</span>
+        </li>
+
+        <li class="menu-item" data-menu="Keyword and Effect Management" data-short="Keyword and Effect ..." data-parent="Community" title="Keyword and Effect Management">
+          <span class="menu-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l7 4v5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V7l7-4z"/><circle cx="12" cy="11" r="2"/></svg>
+          </span>
+          <span class="menu-label">Keyword and Effect ...</span>
+        </li>
+
+        <li class="menu-item" data-menu="User management" data-parent="Community">
+          <span class="menu-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6.2 7.5-6.2s7.5 2.4 7.5 6.2v.8h-15V20z"/></svg>
+          </span>
+          <span class="menu-label">User management</span>
+        </li>
+
+        <li class="menu-item no-icon" data-menu="Game Config" data-parent="Community">
+          <span class="menu-label">Game Config</span>
+        </li>
+
+        <li class="menu-item no-icon" data-menu="Game Evaluation" data-parent="Community">
+          <span class="menu-label">Game Evaluation</span>
+        </li>
+
+        <!-- Risk Group (expanded) -->
+        <li class="menu-group" id="groupRisk">
+          <div class="menu-item group-header" data-toggle-group="groupRisk">
+            <span class="menu-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </span>
+            <span class="menu-label">Risk</span>
+            <svg class="submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+
+          <ul class="submenu-list">
+            <li class="menu-item submenu-child active" data-menu="PrimaryReview" data-parent="Risk">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2h8v2zm-6 0v2h4V4h-4zm-2 7v2h8v-2H8zm0 4v2h8v-2H8z"/></svg>
+              </span>
+              <span class="menu-label">PrimaryReview</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="QualityReview" data-parent="Risk">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><polyline points="9 13 11 15 15 11"/></svg>
+              </span>
+              <span class="menu-label">QualityReview</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="ReviewerPerformance" data-parent="Risk">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6.2 7.5-6.2s7.5 2.4 7.5 6.2v.8h-15V20z"/></svg>
+              </span>
+              <span class="menu-label">ReviewerPerformance</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="Content Review Phrases" data-short="Content Review Ph..." data-parent="Risk" title="Content Review Phrases">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4 3V7a2 2 0 0 1 2-2z"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="13.5" x2="13" y2="13.5"/></svg>
+              </span>
+              <span class="menu-label">Content Review Ph...</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="Content QA" data-parent="Risk">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="4" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="20"/><line x1="4" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="20" y2="12"/></svg>
+              </span>
+              <span class="menu-label">Content QA</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="Staff Management 1" data-parent="Risk">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+              </span>
+              <span class="menu-label">Staff Management 1</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="Sensitive Words" data-parent="Risk">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3a6 6 0 0 0-6 6v4l-2 2.5h16L18 13V9a6 6 0 0 0-6-6z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+              </span>
+              <span class="menu-label">Sensitive Words</span>
+            </li>
+
+            <li class="menu-item submenu-child no-icon" data-menu="Link Management" data-parent="Risk">
+              <span class="menu-label">Link Management</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="Second Review" data-parent="Risk">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2h8v2zm-5.2 12.6l5.4-5.4-1.4-1.4-4 4-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>
+              </span>
+              <span class="menu-label">Second Review</span>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Customer Service Group (expanded) -->
+        <li class="menu-group" id="groupCS">
+          <div class="menu-item group-header" data-toggle-group="groupCS">
+            <span class="menu-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6.2 7.5-6.2s7.5 2.4 7.5 6.2v.8h-15V20z"/></svg>
+            </span>
+            <span class="menu-label">Customer Service</span>
+            <svg class="submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+
+          <ul class="submenu-list">
+            <li class="menu-item submenu-child" data-menu="Content Management" data-parent="Customer Service">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="1.5"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="12" y1="8" x2="17" y2="8"/><line x1="12" y1="12" x2="17" y2="12"/><line x1="12" y1="16" x2="15" y2="16"/></svg>
+              </span>
+              <span class="menu-label">Content Management</span>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-container">
+      <!-- Breadcrumb Bar -->
+      <div class="breadcrumb-bar">
+        <div class="breadcrumb-left">
+          <button type="button" class="hamburger-btn" id="toggleSidebarBtn" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-parent" id="breadcrumbParent">Risk</span>
+            <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+            <span class="breadcrumb-current" id="breadcrumbCurrent">PrimaryReview</span>
+          </nav>
+        </div>
+
+        <div class="breadcrumb-right">
+          <!-- UK Flag circular icon -->
+          <button type="button" class="flag-btn" id="subLangBtn" title="Language: English (UK)" aria-label="Language selector">
+            <svg viewBox="0 0 60 60" width="21" height="21">
+              <clipPath id="ukFlagSub"><circle cx="30" cy="30" r="30"/></clipPath>
+              <g clip-path="url(#ukFlagSub)">
+                <rect width="60" height="60" fill="#012169"/>
+                <path d="M0 0 L60 60 M60 0 L0 60" stroke="#ffffff" stroke-width="11"/>
+                <path d="M0 0 L60 60 M60 0 L0 60" stroke="#C8102E" stroke-width="6"/>
+                <path d="M30 0 V60 M0 30 H60" stroke="#ffffff" stroke-width="16"/>
+                <path d="M30 0 V60 M0 30 H60" stroke="#C8102E" stroke-width="9.5"/>
+              </g>
+            </svg>
+          </button>
+
+          <!-- Theme Toggle Switch -->
+          <button type="button" class="theme-switch" id="themeSwitchBtn" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle theme">
+            <span class="theme-switch-thumb">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="4.5" />
+                <line x1="12" y1="2" x2="12" y2="4.5" />
+                <line x1="12" y1="19.5" x2="12" y2="22" />
+                <line x1="2" y1="12" x2="4.5" y2="12" />
+                <line x1="19.5" y1="12" x2="22" y2="12" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tags View Bar -->
+      <div class="tags-bar" id="tagsBar" role="tablist" aria-label="Open views"></div>
+
+      <!-- Workspace Body -->
+      <div class="content-body">
+        <!-- Search & Last Update Card -->
+        <section class="filter-card" aria-label="Queue search filter">
+          <form class="filter-form" id="searchForm">
+            <input
+              type="text"
+              class="el-input"
+              id="queueNameInput"
+              placeholder="Queue Name"
+              autocomplete="off"
+              aria-label="Queue Name"
+            />
+
+            <div class="el-select-wrap">
+              <select class="el-select is-placeholder" id="queueTypeSelect" aria-label="Queue Type">
+                <option value="">Queue Type</option>
+                <option value="Comment">Comment</option>
+                <option value="Dynamic">Dynamic</option>
+                <option value="User">User</option>
+                <option value="Profile">Profile</option>
+              </select>
+              <svg class="el-select-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+
+            <button type="submit" class="el-btn-primary" id="searchBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7.5" />
+                <line x1="20" y1="20" x2="16.4" y2="16.4" />
+              </svg>
+              <span>Search</span>
+            </button>
+          </form>
+
+          <div class="last-update-wrap">
+            <button type="button" class="refresh-btn" id="refreshTimeBtn" title="Refresh queue statistics" aria-label="Refresh queue statistics">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M21 21v-5h-5" />
+              </svg>
+            </button>
+            <span>Last update time: <span id="lastUpdateTime">2026-12-03 13:30:58</span></span>
+          </div>
+        </section>
+
+        <!-- Main Bordered Tabs + Queue Table Card -->
+        <section class="table-card" aria-label="Review queues">
+          <div class="tabs-header" role="tablist" aria-label="Review status tabs">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-status-tab="Total">Total</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-tab="Pending Review">Pending Review</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-tab="Reviewed">Reviewed</button>
+          </div>
+
+          <div class="table-body-wrap">
+            <table class="queue-table" id="queueTable">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Queue Name</th>
+                  <th class="sortable" data-sort="queueType">
+                    <span class="th-inner">
+                      <span>Queue Type</span>
+                      <span class="sort-carets" aria-hidden="true">
+                        <i class="sort-caret asc"></i>
+                        <i class="sort-caret desc"></i>
+                      </span>
+                    </span>
+                  </th>
+                  <th class="sortable" data-sort="aht">
+                    <span class="th-inner">
+                      <span>Aht</span>
+                      <span class="sort-carets" aria-hidden="true">
+                        <i class="sort-caret asc"></i>
+                        <i class="sort-caret desc"></i>
+                      </span>
+                    </span>
+                  </th>
+                  <th class="sortable" data-sort="latency">
+                    <span class="th-inner">
+                      <span>Latency</span>
+                      <span class="sort-carets" aria-hidden="true">
+                        <i class="sort-caret asc"></i>
+                        <i class="sort-caret desc"></i>
+                      </span>
+                    </span>
+                  </th>
+                  <th class="sortable" data-sort="uncompletedTasks">
+                    <span class="th-inner">
+                      <span>Uncompleted Tasks</span>
+                      <span class="sort-carets" aria-hidden="true">
+                        <i class="sort-caret asc"></i>
+                        <i class="sort-caret desc"></i>
+                      </span>
+                    </span>
+                  </th>
+                  <th class="sortable" data-sort="allTasks">
+                    <span class="th-inner">
+                      <span>AllTasks</span>
+                      <span class="sort-carets" aria-hidden="true">
+                        <i class="sort-caret asc"></i>
+                        <i class="sort-caret desc"></i>
+                      </span>
+                    </span>
+                  </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="queueTableBody"></tbody>
+            </table>
+
+            <!-- Pagination Footer -->
+            <div class="pagination-bar" aria-label="Table pagination">
+              <span class="pagination-total" id="paginationTotal">Total 9</span>
+
+              <div class="page-size-wrap">
+                <select class="page-size-select" id="pageSizeSelect" aria-label="Items per page">
+                  <option value="10" selected>10/page</option>
+                  <option value="5">5/page</option>
+                  <option value="20">20/page</option>
+                  <option value="50">50/page</option>
+                </select>
+                <svg class="page-size-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+
+              <div class="pager-controls" id="pagerControls">
+                <button type="button" class="pager-btn" id="prevPageBtn" disabled aria-label="Previous page">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span id="pageNumbersWrap" style="display:inline-flex;gap:6px;"></span>
+                <button type="button" class="pager-btn" id="nextPageBtn" disabled aria-label="Next page">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+
+              <div class="goto-wrap">
+                <span>Go to</span>
+                <input type="text" class="goto-input" id="gotoPageInput" value="1" aria-label="Go to page number" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Queue Details Modal -->
+  <div class="modal-backdrop" id="queueModal" role="dialog" aria-modal="true" aria-labelledby="queueModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="queueModalTitle">Queue Details</h2>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="queueModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="el-btn-default" id="cancelModalBtn">Close</button>
+        <button type="button" class="el-btn-primary" id="startReviewBtn">Enter Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div class="el-toast" id="elToast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const QUEUE_DATA = [
+        { no: 1, queueName: 'BP_Comment_Review', queueType: 'Comment', aht: '00:00:00', latency: '00:00:27', uncompletedTasks: 0, allTasks: 161007 },
+        { no: 2, queueName: 'BP_Dynamic_Review', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:18', uncompletedTasks: 0, allTasks: 1024188 },
+        { no: 3, queueName: 'GP_Comment_Review', queueType: 'Comment', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 39 },
+        { no: 4, queueName: 'GP_Dynamic_Review', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 37 },
+        { no: 5, queueName: 'Comm_User_NickName_Review', queueType: 'User', aht: '00:00:00', latency: '00:02:52', uncompletedTasks: 0, allTasks: 118548 },
+        { no: 6, queueName: 'Comm_User_Avatar_Review', queueType: 'User', aht: '00:00:00', latency: '00:06:30', uncompletedTasks: 0, allTasks: 93197 },
+        { no: 7, queueName: 'Comm_User_Profile_Review', queueType: 'Profile', aht: '00:00:00', latency: '00:00:07', uncompletedTasks: 0, allTasks: 986 },
+        { no: 8, queueName: 'BP_Video_Review', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:03', uncompletedTasks: 0, allTasks: 24895 },
+        { no: 9, queueName: 'GP_Video_Review', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 0 }
+      ];
+
+      const state = {
+        activeTab: 'Total',
+        searchName: '',
+        searchType: '',
+        sortField: null,
+        sortDir: null, // 'asc' | 'desc' | null
+        currentPage: 1,
+        pageSize: 10,
+        openTags: [
+          { name: 'Hot Comments', parent: 'Community' },
+          { name: 'Game Evaluation', parent: 'Community' },
+          { name: 'Feeds', parent: 'Community' },
+          { name: 'PrimaryReview', parent: 'Risk' },
+          { name: 'Game Config', parent: 'Community' },
+          { name: 'Channel', parent: 'Community' }
+        ],
+        activeTag: 'PrimaryReview',
+        selectedQueue: null
+      };
+
+      // DOM elements
+      const sidebar = document.getElementById('sidebar');
+      const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+      const breadcrumbParent = document.getElementById('breadcrumbParent');
+      const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+      const tagsBar = document.getElementById('tagsBar');
+      const searchForm = document.getElementById('searchForm');
+      const queueNameInput = document.getElementById('queueNameInput');
+      const queueTypeSelect = document.getElementById('queueTypeSelect');
+      const refreshTimeBtn = document.getElementById('refreshTimeBtn');
+      const lastUpdateTime = document.getElementById('lastUpdateTime');
+      const queueTableBody = document.getElementById('queueTableBody');
+      const paginationTotal = document.getElementById('paginationTotal');
+      const pageSizeSelect = document.getElementById('pageSizeSelect');
+      const prevPageBtn = document.getElementById('prevPageBtn');
+      const nextPageBtn = document.getElementById('nextPageBtn');
+      const pageNumbersWrap = document.getElementById('pageNumbersWrap');
+      const gotoPageInput = document.getElementById('gotoPageInput');
+      const themeSwitchBtn = document.getElementById('themeSwitchBtn');
+      const queueModal = document.getElementById('queueModal');
+      const queueModalTitle = document.getElementById('queueModalTitle');
+      const queueModalBody = document.getElementById('queueModalBody');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const startReviewBtn = document.getElementById('startReviewBtn');
+      const elToast = document.getElementById('elToast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove('show'), 2200);
+      }
+
+      function timeToSeconds(str) {
+        const parts = str.split(':').map(Number);
+        return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+
+      function getFilteredRows() {
+        let rows = QUEUE_DATA.slice();
+
+        if (state.activeTab === 'Pending Review') {
+          rows = rows.filter(r => r.uncompletedTasks > 0);
+        } else if (state.activeTab === 'Reviewed') {
+          rows = rows.filter(r => r.allTasks > 0);
+        }
+
+        const nameQuery = state.searchName.trim().toLowerCase();
+        if (nameQuery) {
+          rows = rows.filter(r => r.queueName.toLowerCase().includes(nameQuery));
+        }
+
+        if (state.searchType) {
+          rows = rows.filter(r => r.queueType === state.searchType);
+        }
+
+        if (state.sortField && state.sortDir) {
+          const dir = state.sortDir === 'asc' ? 1 : -1;
+          rows.sort((a, b) => {
+            let va = a[state.sortField];
+            let vb = b[state.sortField];
+            if (state.sortField === 'aht' || state.sortField === 'latency') {
+              va = timeToSeconds(va);
+              vb = timeToSeconds(vb);
+            }
+            if (typeof va === 'string') {
+              return va.localeCompare(vb) * dir;
+            }
+            return (va - vb) * dir;
+          });
+        }
+
+        return rows;
+      }
+
+      function renderTable() {
+        const filtered = getFilteredRows();
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+        if (state.currentPage > totalPages) state.currentPage = totalPages;
+
+        const startIdx = (state.currentPage - 1) * state.pageSize;
+        const pageRows = filtered.slice(startIdx, startIdx + state.pageSize);
+
+        queueTableBody.innerHTML = '';
+
+        if (pageRows.length === 0) {
+          const tr = document.createElement('tr');
+          tr.className = 'empty-row';
+          tr.innerHTML = '<td colspan="8">No Data</td>';
+          queueTableBody.appendChild(tr);
+        } else {
+          pageRows.forEach((row, idx) => {
+            const tr = document.createElement('tr');
+            if (state.activeTab === 'Total' && row.no === 9 && !state.sortField) {
+              tr.className = 'row-subtle-highlight';
+            }
+            const displayNo = state.sortField ? startIdx + idx + 1 : row.no;
+            tr.innerHTML = `
+              <td>${displayNo}</td>
+              <td title="${row.queueName}">${row.queueName}</td>
+              <td>${row.queueType}</td>
+              <td>${row.aht}</td>
+              <td>${row.latency}</td>
+              <td>${row.uncompletedTasks}</td>
+              <td>${row.allTasks}</td>
+              <td><button type="button" class="action-link" data-queue="${row.queueName}">View The Queue</button></td>
+            `;
+            queueTableBody.appendChild(tr);
+          });
+        }
+
+        // Update pagination
+        paginationTotal.textContent = `Total ${total}`;
+        gotoPageInput.value = String(state.currentPage);
+        prevPageBtn.disabled = state.currentPage <= 1;
+        nextPageBtn.disabled = state.currentPage >= totalPages;
+
+        pageNumbersWrap.innerHTML = '';
+        for (let p = 1; p <= totalPages; p++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pager-btn' + (p === state.currentPage ? ' active' : '');
+          btn.textContent = String(p);
+          btn.addEventListener('click', () => {
+            state.currentPage = p;
+            renderTable();
+          });
+          pageNumbersWrap.appendChild(btn);
+        }
+      }
+
+      function renderTags() {
+        tagsBar.innerHTML = '';
+        state.openTags.forEach(tag => {
+          const el = document.createElement('div');
+          el.className = 'view-tag' + (tag.name === state.activeTag ? ' active' : '');
+          el.setAttribute('role', 'tab');
+          el.setAttribute('aria-selected', tag.name === state.activeTag ? 'true' : 'false');
+          el.innerHTML = `<span>${tag.name}</span><span class="view-tag-close" title="Close ${tag.name}" aria-label="Close ${tag.name}">&times;</span>`;
+
+          el.addEventListener('click', (e) => {
+            if (e.target.classList.contains('view-tag-close')) {
+              e.stopPropagation();
+              if (state.openTags.length <= 1) return;
+              const idx = state.openTags.findIndex(t => t.name === tag.name);
+              state.openTags.splice(idx, 1);
+              if (state.activeTag === tag.name) {
+                const next = state.openTags[Math.max(0, idx - 1)];
+                activateView(next.name, next.parent);
+              } else {
+                renderTags();
+              }
+              return;
+            }
+            activateView(tag.name, tag.parent);
+          });
+
+          tagsBar.appendChild(el);
+        });
+      }
+
+      function activateView(menuName, parentName) {
+        state.activeTag = menuName;
+        if (!state.openTags.some(t => t.name === menuName)) {
+          state.openTags.push({ name: menuName, parent: parentName || 'Risk' });
+        }
+
+        breadcrumbParent.textContent = parentName || 'Risk';
+        breadcrumbCurrent.textContent = menuName;
+
+        document.querySelectorAll('.sidebar-menu .menu-item[data-menu]').forEach(item => {
+          const isMatch = item.dataset.menu === menuName || item.dataset.short === menuName;
+          item.classList.toggle('active', isMatch);
+        });
+
+        renderTags();
+      }
+
+      function openQueueModal(queueName) {
+        const item = QUEUE_DATA.find(q => q.queueName === queueName);
+        if (!item) return;
+        state.selectedQueue = item;
+        queueModalTitle.textContent = item.queueName;
+        queueModalBody.innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">Queue Type</div>
+              <div class="detail-value">${item.queueType}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">AllTasks</div>
+              <div class="detail-value">${item.allTasks.toLocaleString()}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Average Handling Time (Aht)</div>
+              <div class="detail-value">${item.aht}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Current Latency</div>
+              <div class="detail-value">${item.latency}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Uncompleted Tasks</div>
+              <div class="detail-value">${item.uncompletedTasks}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Queue Status</div>
+              <div class="detail-value" style="color:#67c23a;">Active &middot; All Caught Up</div>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
+            Last synced at <strong>${lastUpdateTime.textContent}</strong>. Operator: <strong>jon.odono@digiplus.com.ph</strong>.
+          </p>
+        `;
+        queueModal.classList.add('open');
+      }
+
+      function closeQueueModal() {
+        queueModal.classList.remove('open');
+      }
+
+      // ================= EVENT LISTENERS =================
+      toggleSidebarBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+      });
+
+      // Sidebar submenu expand/collapse
+      document.querySelectorAll('[data-toggle-group]').forEach(header => {
+        header.addEventListener('click', () => {
+          const group = document.getElementById(header.dataset.toggleGroup);
+          if (group) group.classList.toggle('closed');
+        });
+      });
+
+      // Sidebar menu item click
+      document.querySelectorAll('.sidebar-menu .menu-item[data-menu]').forEach(item => {
+        item.addEventListener('click', () => {
+          activateView(item.dataset.menu, item.dataset.parent);
+        });
+      });
+
+      // Top navbar switching
+      document.querySelectorAll('.topbar-nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.topbar-nav-item').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // Search & filter
+      queueTypeSelect.addEventListener('change', () => {
+        queueTypeSelect.classList.toggle('is-placeholder', queueTypeSelect.value === '');
+      });
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.searchName = queueNameInput.value;
+        state.searchType = queueTypeSelect.value;
+        state.currentPage = 1;
+        renderTable();
+      });
+
+      // Tabs (Total / Pending Review / Reviewed)
+      document.querySelectorAll('.tab-btn[data-status-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn[data-status-tab]').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          state.activeTab = tab.dataset.statusTab;
+          state.currentPage = 1;
+          renderTable();
+        });
+      });
+
+      // Column Sorting
+      document.querySelectorAll('th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const field = th.dataset.sort;
+          if (state.sortField === field) {
+            if (state.sortDir === 'asc') state.sortDir = 'desc';
+            else if (state.sortDir === 'desc') { state.sortField = null; state.sortDir = null; }
+            else state.sortDir = 'asc';
+          } else {
+            state.sortField = field;
+            state.sortDir = 'asc';
+          }
+
+          document.querySelectorAll('th.sortable').forEach(h => {
+            h.classList.remove('sort-asc', 'sort-desc');
+          });
+          if (state.sortField && state.sortDir) {
+            th.classList.add(state.sortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+          }
+          renderTable();
+        });
+      });
+
+      // Action links
+      queueTableBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('.action-link');
+        if (btn) {
+          openQueueModal(btn.dataset.queue);
+        }
+      });
+
+      // Refresh timestamp
+      function updateNowTimestamp() {
+        refreshTimeBtn.classList.remove('spinning');
+        void refreshTimeBtn.offsetWidth;
+        refreshTimeBtn.classList.add('spinning');
+
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const formatted = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        lastUpdateTime.textContent = formatted;
+        showToast('Queue data refreshed');
+      }
+
+      refreshTimeBtn.addEventListener('click', updateNowTimestamp);
+      document.getElementById('topbarCacheBtn').addEventListener('click', updateNowTimestamp);
+
+      // Pagination controls
+      pageSizeSelect.addEventListener('change', () => {
+        state.pageSize = Number(pageSizeSelect.value);
+        state.currentPage = 1;
+        renderTable();
+      });
+
+      prevPageBtn.addEventListener('click', () => {
+        if (state.currentPage > 1) {
+          state.currentPage--;
+          renderTable();
+        }
+      });
+
+      nextPageBtn.addEventListener('click', () => {
+        const totalPages = Math.max(1, Math.ceil(getFilteredRows().length / state.pageSize));
+        if (state.currentPage < totalPages) {
+          state.currentPage++;
+          renderTable();
+        }
+      });
+
+      gotoPageInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const val = parseInt(gotoPageInput.value, 10);
+          const totalPages = Math.max(1, Math.ceil(getFilteredRows().length / state.pageSize));
+          if (!isNaN(val) && val >= 1) {
+            state.currentPage = Math.min(val, totalPages);
+          }
+          renderTable();
+        }
+      });
+
+      // Theme toggle
+      themeSwitchBtn.addEventListener('click', () => {
+        const isDark = document.body.classList.toggle('dark-mode');
+        themeSwitchBtn.setAttribute('aria-checked', String(isDark));
+      });
+
+      // Modal close handlers
+      closeModalBtn.addEventListener('click', closeQueueModal);
+      cancelModalBtn.addEventListener('click', closeQueueModal);
+      queueModal.addEventListener('click', (e) => {
+        if (e.target === queueModal) closeQueueModal();
+      });
+      startReviewBtn.addEventListener('click', () => {
+        const qName = state.selectedQueue ? state.selectedQueue.queueName : 'Queue';
+        closeQueueModal();
+        showToast(`Opened ${qName}`);
+      });
+
+      // Initial render
+      renderTags();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>
