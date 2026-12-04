@@ -308,11 +308,18 @@
       box-shadow: var(--shadow-sidebar);
       display: flex;
       flex-direction: column;
-      min-height: calc(100vh - var(--topbar-height));
+      position: sticky;
+      top: var(--topbar-height);
+      height: calc(100vh - var(--topbar-height));
       transition: width 0.22s ease;
       z-index: 100;
       overflow-y: auto;
       overflow-x: hidden;
+      scrollbar-width: none;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      display: none;
     }
 
     .sidebar.collapsed {
@@ -1097,6 +1104,147 @@
       border-color: var(--primary);
     }
 
+    /* ================= QUEUE DETAIL VIEW ("View The Queue") ================= */
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .view-section.hidden {
+      display: none;
+    }
+
+    .detail-table-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .queue-detail-banner {
+      background-color: #f5f5f5;
+      height: 46px;
+      padding: 0 18px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ebeef5;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    body.dark-mode .queue-detail-banner {
+      background-color: #252a36;
+      border-bottom-color: var(--border-tabs);
+    }
+
+    .queue-banner-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .queue-back-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .queue-back-btn:hover {
+      color: var(--primary);
+      background-color: rgba(64, 158, 255, 0.1);
+    }
+
+    .queue-banner-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.1px;
+    }
+
+    .detail-table-wrap {
+      padding: 12px 16px 18px;
+      overflow-x: auto;
+    }
+
+    .queue-detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      min-width: 920px;
+    }
+
+    .queue-detail-table th {
+      text-align: left;
+      padding: 9px 8px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-lighter);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .queue-detail-table th.sortable {
+      cursor: pointer;
+    }
+
+    .queue-detail-table th.sortable:hover {
+      color: var(--text-primary);
+    }
+
+    .queue-detail-table td {
+      padding: 6px 4px 6px 8px;
+      height: 30px;
+      font-size: 11.5px;
+      letter-spacing: -0.1px;
+      color: var(--text-regular);
+      border-bottom: 1px solid #f2f4f7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.14s ease;
+    }
+
+    body.dark-mode .queue-detail-table td {
+      border-bottom-color: var(--border-light);
+    }
+
+    .queue-detail-table tbody tr:hover td {
+      background-color: var(--bg-row-hover);
+    }
+
+    .pager-ellipsis {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 4px;
+      border: none;
+      border-radius: 2px;
+      background-color: var(--bg-pager-btn);
+      color: var(--text-regular);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    .pager-ellipsis:hover {
+      color: var(--primary);
+    }
+
     /* ================= QUEUE PREVIEW MODAL ================= */
     .modal-backdrop {
       position: fixed;
@@ -1383,47 +1531,102 @@
       </div>
 
       <ul class="sidebar-menu" id="sidebarMenu">
-        <li class="menu-item" data-menu="Daily Tasks" data-parent="Community">
-          <span class="menu-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
-          </span>
-          <span class="menu-label">Daily Tasks</span>
-        </li>
+        <!-- Operation Group (expanded) -->
+        <li class="menu-group" id="groupOperation">
+          <div class="menu-item group-header" data-toggle-group="groupOperation">
+            <span class="menu-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </span>
+            <span class="menu-label">Operation</span>
+            <svg class="submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
 
-        <li class="menu-item" data-menu="Template List" data-parent="Community">
-          <span class="menu-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="1.5"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
-          </span>
-          <span class="menu-label">Template List</span>
-        </li>
+          <ul class="submenu-list">
+            <li class="menu-item submenu-child" data-menu="Event Management" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+              </span>
+              <span class="menu-label">Event Management</span>
+            </li>
 
-        <li class="menu-item" data-menu="Emoji" data-parent="Community">
-          <span class="menu-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
-          </span>
-          <span class="menu-label">Emoji</span>
-        </li>
+            <li class="menu-item submenu-child" data-menu="Hot Comments" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2h8v2zm-6 0v2h4V4h-4zm-2 7v2h8v-2H8zm0 4v2h8v-2H8z"/></svg>
+              </span>
+              <span class="menu-label">Hot Comments</span>
+            </li>
 
-        <li class="menu-item" data-menu="Keyword and Effect Management" data-short="Keyword and Effect ..." data-parent="Community" title="Keyword and Effect Management">
-          <span class="menu-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l7 4v5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V7l7-4z"/><circle cx="12" cy="11" r="2"/></svg>
-          </span>
-          <span class="menu-label">Keyword and Effect ...</span>
-        </li>
+            <li class="menu-item submenu-child" data-menu="Channel" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 7H3a1 1 0 0 0-1 1v2.5a1.5 1.5 0 0 1 0 3V16a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2.5a1.5 1.5 0 0 1 0-3V8a1 1 0 0 0-1-1z"/></svg>
+              </span>
+              <span class="menu-label">Channel</span>
+            </li>
 
-        <li class="menu-item" data-menu="User management" data-parent="Community">
-          <span class="menu-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6.2 7.5-6.2s7.5 2.4 7.5 6.2v.8h-15V20z"/></svg>
-          </span>
-          <span class="menu-label">User management</span>
-        </li>
+            <li class="menu-item submenu-child" data-menu="Feeds" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 18H8l-4 3V6.5A1.5 1.5 0 0 1 5.5 5z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="13.5" x2="13" y2="13.5"/></svg>
+              </span>
+              <span class="menu-label">Feeds</span>
+            </li>
 
-        <li class="menu-item no-icon" data-menu="Game Config" data-parent="Community">
-          <span class="menu-label">Game Config</span>
-        </li>
+            <li class="menu-item submenu-child" data-menu="Notification" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="13" r="7.5"/><polyline points="12 9 12 13 14.5 14.5"/><path d="M5.5 4.5L3 7M18.5 4.5L21 7"/></svg>
+              </span>
+              <span class="menu-label">Notification</span>
+            </li>
 
-        <li class="menu-item no-icon" data-menu="Game Evaluation" data-parent="Community">
-          <span class="menu-label">Game Evaluation</span>
+            <li class="menu-item submenu-child" data-menu="User Score" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="9" x2="20" y2="9"/><polyline points="9 14 11 16 15 12"/></svg>
+              </span>
+              <span class="menu-label">User Score</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="Daily Tasks" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+              </span>
+              <span class="menu-label">Daily Tasks</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="Template List" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="1.5"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+              </span>
+              <span class="menu-label">Template List</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="Emoji" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+              </span>
+              <span class="menu-label">Emoji</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="Keyword and Effect Management" data-short="Keyword and Effect ..." data-parent="Operation" title="Keyword and Effect Management">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l7 4v5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V7l7-4z"/><circle cx="12" cy="11" r="2"/></svg>
+              </span>
+              <span class="menu-label">Keyword and Effect ...</span>
+            </li>
+
+            <li class="menu-item submenu-child" data-menu="User management" data-parent="Operation">
+              <span class="menu-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6.2 7.5-6.2s7.5 2.4 7.5 6.2v.8h-15V20z"/></svg>
+              </span>
+              <span class="menu-label">User management</span>
+            </li>
+
+            <li class="menu-item submenu-child no-icon" data-menu="Game Config" data-parent="Operation">
+              <span class="menu-label">Game Config</span>
+            </li>
+
+            <li class="menu-item submenu-child no-icon" data-menu="Game Evaluation" data-parent="Operation">
+              <span class="menu-label">Game Evaluation</span>
+            </li>
+          </ul>
         </li>
 
         <!-- Risk Group (expanded) -->
@@ -1576,166 +1779,305 @@
 
       <!-- Workspace Body -->
       <div class="content-body">
-        <!-- Search & Last Update Card -->
-        <section class="filter-card" aria-label="Queue search filter">
-          <form class="filter-form" id="searchForm">
-            <input
-              type="text"
-              class="el-input"
-              id="queueNameInput"
-              placeholder="Queue Name"
-              autocomplete="off"
-              aria-label="Queue Name"
-            />
+        <!-- ========== VIEW 1: PRIMARY REVIEW QUEUE LIST ========== -->
+        <div class="view-section" id="queueListView">
+          <!-- Search & Last Update Card -->
+          <section class="filter-card" aria-label="Queue search filter">
+            <form class="filter-form" id="searchForm">
+              <input
+                type="text"
+                class="el-input"
+                id="queueNameInput"
+                placeholder="Queue Name"
+                autocomplete="off"
+                aria-label="Queue Name"
+              />
 
-            <div class="el-select-wrap">
-              <select class="el-select is-placeholder" id="queueTypeSelect" aria-label="Queue Type">
-                <option value="">Queue Type</option>
-                <option value="Comment">Comment</option>
-                <option value="Dynamic">Dynamic</option>
-                <option value="User">User</option>
-                <option value="Profile">Profile</option>
-              </select>
-              <svg class="el-select-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </div>
-
-            <button type="submit" class="el-btn-primary" id="searchBtn">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="7.5" />
-                <line x1="20" y1="20" x2="16.4" y2="16.4" />
-              </svg>
-              <span>Search</span>
-            </button>
-          </form>
-
-          <div class="last-update-wrap">
-            <button type="button" class="refresh-btn" id="refreshTimeBtn" title="Refresh queue statistics" aria-label="Refresh queue statistics">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                <path d="M3 3v5h5" />
-                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-                <path d="M21 21v-5h-5" />
-              </svg>
-            </button>
-            <span>Last update time: <span id="lastUpdateTime">2026-12-03 13:30:58</span></span>
-          </div>
-        </section>
-
-        <!-- Main Bordered Tabs + Queue Table Card -->
-        <section class="table-card" aria-label="Review queues">
-          <div class="tabs-header" role="tablist" aria-label="Review status tabs">
-            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-status-tab="Total">Total</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-tab="Pending Review">Pending Review</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-tab="Reviewed">Reviewed</button>
-          </div>
-
-          <div class="table-body-wrap">
-            <table class="queue-table" id="queueTable">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>Queue Name</th>
-                  <th class="sortable" data-sort="queueType">
-                    <span class="th-inner">
-                      <span>Queue Type</span>
-                      <span class="sort-carets" aria-hidden="true">
-                        <i class="sort-caret asc"></i>
-                        <i class="sort-caret desc"></i>
-                      </span>
-                    </span>
-                  </th>
-                  <th class="sortable" data-sort="aht">
-                    <span class="th-inner">
-                      <span>Aht</span>
-                      <span class="sort-carets" aria-hidden="true">
-                        <i class="sort-caret asc"></i>
-                        <i class="sort-caret desc"></i>
-                      </span>
-                    </span>
-                  </th>
-                  <th class="sortable" data-sort="latency">
-                    <span class="th-inner">
-                      <span>Latency</span>
-                      <span class="sort-carets" aria-hidden="true">
-                        <i class="sort-caret asc"></i>
-                        <i class="sort-caret desc"></i>
-                      </span>
-                    </span>
-                  </th>
-                  <th class="sortable" data-sort="uncompletedTasks">
-                    <span class="th-inner">
-                      <span>Uncompleted Tasks</span>
-                      <span class="sort-carets" aria-hidden="true">
-                        <i class="sort-caret asc"></i>
-                        <i class="sort-caret desc"></i>
-                      </span>
-                    </span>
-                  </th>
-                  <th class="sortable" data-sort="allTasks">
-                    <span class="th-inner">
-                      <span>AllTasks</span>
-                      <span class="sort-carets" aria-hidden="true">
-                        <i class="sort-caret asc"></i>
-                        <i class="sort-caret desc"></i>
-                      </span>
-                    </span>
-                  </th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="queueTableBody"></tbody>
-            </table>
-
-            <!-- Pagination Footer -->
-            <div class="pagination-bar" aria-label="Table pagination">
-              <span class="pagination-total" id="paginationTotal">Total 9</span>
-
-              <div class="page-size-wrap">
-                <select class="page-size-select" id="pageSizeSelect" aria-label="Items per page">
-                  <option value="10" selected>10/page</option>
-                  <option value="5">5/page</option>
-                  <option value="20">20/page</option>
-                  <option value="50">50/page</option>
+              <div class="el-select-wrap">
+                <select class="el-select is-placeholder" id="queueTypeSelect" aria-label="Queue Type">
+                  <option value="">Queue Type</option>
+                  <option value="Comment">Comment</option>
+                  <option value="Dynamic">Dynamic</option>
+                  <option value="User">User</option>
+                  <option value="Profile">Profile</option>
                 </select>
-                <svg class="page-size-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="el-select-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </div>
 
-              <div class="pager-controls" id="pagerControls">
-                <button type="button" class="pager-btn" id="prevPageBtn" disabled aria-label="Previous page">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                </button>
-                <span id="pageNumbersWrap" style="display:inline-flex;gap:6px;"></span>
-                <button type="button" class="pager-btn" id="nextPageBtn" disabled aria-label="Next page">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                </button>
-              </div>
+              <button type="submit" class="el-btn-primary" id="searchBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7.5" />
+                  <line x1="20" y1="20" x2="16.4" y2="16.4" />
+                </svg>
+                <span>Search</span>
+              </button>
+            </form>
 
-              <div class="goto-wrap">
-                <span>Go to</span>
-                <input type="text" class="goto-input" id="gotoPageInput" value="1" aria-label="Go to page number" />
+            <div class="last-update-wrap">
+              <button type="button" class="refresh-btn" id="refreshTimeBtn" title="Refresh queue statistics" aria-label="Refresh queue statistics">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M21 21v-5h-5" />
+                </svg>
+              </button>
+              <span>Last update time: <span id="lastUpdateTime">2026-12-03 13:30:58</span></span>
+            </div>
+          </section>
+
+          <!-- Main Bordered Tabs + Queue Table Card -->
+          <section class="table-card" aria-label="Review queues">
+            <div class="tabs-header" role="tablist" aria-label="Review status tabs">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-status-tab="Total">Total</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-tab="Pending Review">Pending Review</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-tab="Reviewed">Reviewed</button>
+            </div>
+
+            <div class="table-body-wrap">
+              <table class="queue-table" id="queueTable">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Queue Name</th>
+                    <th class="sortable" data-sort="queueType">
+                      <span class="th-inner">
+                        <span>Queue Type</span>
+                        <span class="sort-carets" aria-hidden="true">
+                          <i class="sort-caret asc"></i>
+                          <i class="sort-caret desc"></i>
+                        </span>
+                      </span>
+                    </th>
+                    <th class="sortable" data-sort="aht">
+                      <span class="th-inner">
+                        <span>Aht</span>
+                        <span class="sort-carets" aria-hidden="true">
+                          <i class="sort-caret asc"></i>
+                          <i class="sort-caret desc"></i>
+                        </span>
+                      </span>
+                    </th>
+                    <th class="sortable" data-sort="latency">
+                      <span class="th-inner">
+                        <span>Latency</span>
+                        <span class="sort-carets" aria-hidden="true">
+                          <i class="sort-caret asc"></i>
+                          <i class="sort-caret desc"></i>
+                        </span>
+                      </span>
+                    </th>
+                    <th class="sortable" data-sort="uncompletedTasks">
+                      <span class="th-inner">
+                        <span>Uncompleted Tasks</span>
+                        <span class="sort-carets" aria-hidden="true">
+                          <i class="sort-caret asc"></i>
+                          <i class="sort-caret desc"></i>
+                        </span>
+                      </span>
+                    </th>
+                    <th class="sortable" data-sort="allTasks">
+                      <span class="th-inner">
+                        <span>AllTasks</span>
+                        <span class="sort-carets" aria-hidden="true">
+                          <i class="sort-caret asc"></i>
+                          <i class="sort-caret desc"></i>
+                        </span>
+                      </span>
+                    </th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="queueTableBody"></tbody>
+              </table>
+
+              <!-- Pagination Footer -->
+              <div class="pagination-bar" aria-label="Table pagination">
+                <span class="pagination-total" id="paginationTotal">Total 9</span>
+
+                <div class="page-size-wrap">
+                  <select class="page-size-select" id="pageSizeSelect" aria-label="Items per page">
+                    <option value="10" selected>10/page</option>
+                    <option value="5">5/page</option>
+                    <option value="20">20/page</option>
+                    <option value="50">50/page</option>
+                  </select>
+                  <svg class="page-size-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+
+                <div class="pager-controls" id="pagerControls">
+                  <button type="button" class="pager-btn" id="prevPageBtn" disabled aria-label="Previous page">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <span id="pageNumbersWrap" style="display:inline-flex;gap:6px;"></span>
+                  <button type="button" class="pager-btn" id="nextPageBtn" disabled aria-label="Next page">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+
+                <div class="goto-wrap">
+                  <span>Go to</span>
+                  <input type="text" class="goto-input" id="gotoPageInput" value="1" aria-label="Go to page number" />
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
+
+        <!-- ========== VIEW 2: QUEUE DETAIL ("View The Queue") ========== -->
+        <div class="view-section hidden" id="queueDetailView" aria-label="Queue items list">
+          <!-- Keyword Search Card -->
+          <section class="filter-card" aria-label="Queue keyword search">
+            <form class="filter-form" id="detailSearchForm">
+              <input
+                type="text"
+                class="el-input"
+                id="detailKeywordInput"
+                placeholder="Keyword"
+                autocomplete="off"
+                aria-label="Keyword"
+              />
+
+              <button type="submit" class="el-btn-primary" id="detailSearchBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7.5" />
+                  <line x1="20" y1="20" x2="16.4" y2="16.4" />
+                </svg>
+                <span>Search</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Queue Detail Card -->
+          <section class="detail-table-card" aria-label="Queue review items">
+            <!-- Gray Header Banner -->
+            <div class="queue-detail-banner">
+              <div class="queue-banner-left">
+                <button type="button" class="queue-back-btn" id="backToQueuesBtn" title="Back to PrimaryReview queues" aria-label="Back to PrimaryReview queues">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <span class="queue-banner-title" id="detailQueueTitle">BP_Dynamic_Review</span>
+              </div>
+
+              <div class="last-update-wrap">
+                <button type="button" class="refresh-btn" id="detailRefreshBtn" title="Refresh queue items" aria-label="Refresh queue items">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                    <path d="M21 21v-5h-5" />
+                  </svg>
+                </button>
+                <span>Last update time: <span id="detailLastUpdateTime">2026-12-04 14:24:29</span></span>
+              </div>
+            </div>
+
+            <div class="detail-table-wrap">
+              <table class="queue-detail-table" id="queueDetailTable">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Title</th>
+                    <th>Text</th>
+                    <th class="sortable" data-detail-sort="pictureNum">
+                      <span class="th-inner">
+                        <span>Picture Num</span>
+                        <span class="sort-carets" aria-hidden="true">
+                          <i class="sort-caret asc"></i>
+                          <i class="sort-caret desc"></i>
+                        </span>
+                      </span>
+                    </th>
+                    <th class="sortable" data-detail-sort="videoDuration">
+                      <span class="th-inner">
+                        <span>Video Duration</span>
+                        <span class="sort-carets" aria-hidden="true">
+                          <i class="sort-caret asc"></i>
+                          <i class="sort-caret desc"></i>
+                        </span>
+                      </span>
+                    </th>
+                    <th>Publisher</th>
+                    <th>Account Type</th>
+                    <th class="sortable" data-detail-sort="publishTime">
+                      <span class="th-inner">
+                        <span>Publish Time</span>
+                        <span class="sort-carets" aria-hidden="true">
+                          <i class="sort-caret asc"></i>
+                          <i class="sort-caret desc"></i>
+                        </span>
+                      </span>
+                    </th>
+                    <th class="sortable" data-detail-sort="status">
+                      <span class="th-inner">
+                        <span>Status</span>
+                        <span class="sort-carets" aria-hidden="true">
+                          <i class="sort-caret asc"></i>
+                          <i class="sort-caret desc"></i>
+                        </span>
+                      </span>
+                    </th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="detailTableBody"></tbody>
+              </table>
+
+              <!-- Detail Pagination Footer -->
+              <div class="pagination-bar" aria-label="Queue items pagination">
+                <span class="pagination-total" id="detailPaginationTotal">Total 1025875</span>
+
+                <div class="page-size-wrap">
+                  <select class="page-size-select" id="detailPageSizeSelect" aria-label="Items per page">
+                    <option value="10" selected>10/page</option>
+                    <option value="15">15/page</option>
+                    <option value="20">20/page</option>
+                    <option value="50">50/page</option>
+                  </select>
+                  <svg class="page-size-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+
+                <div class="pager-controls" id="detailPagerControls">
+                  <button type="button" class="pager-btn" id="detailPrevPageBtn" disabled aria-label="Previous page">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <span id="detailPageNumbersWrap" style="display:inline-flex;gap:6px;"></span>
+                  <button type="button" class="pager-btn" id="detailNextPageBtn" aria-label="Next page">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+
+                <div class="goto-wrap">
+                  <span>Go to</span>
+                  <input type="text" class="goto-input" id="detailGotoPageInput" value="1" aria-label="Go to page number" />
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </main>
   </div>
 
-  <!-- Queue Details Modal -->
+  <!-- Item Details Modal ("View The Details") -->
   <div class="modal-backdrop" id="queueModal" role="dialog" aria-modal="true" aria-labelledby="queueModalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h2 class="modal-title" id="queueModalTitle">Queue Details</h2>
+        <h2 class="modal-title" id="queueModalTitle">Item Details</h2>
         <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body" id="queueModalBody"></div>
       <div class="modal-footer">
         <button type="button" class="el-btn-default" id="cancelModalBtn">Close</button>
-        <button type="button" class="el-btn-primary" id="startReviewBtn">Enter Review Queue</button>
+        <button type="button" class="el-btn-primary" id="startReviewBtn">Mark as Moderated</button>
       </div>
     </div>
   </div>
@@ -1757,24 +2099,94 @@
         { no: 9, queueName: 'GP_Video_Review', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 0 }
       ];
 
+      const BP_DYNAMIC_ITEMS = [
+        { no: 1, title: 'Win mo flex mo', text: 'Bakit ito ang pinaka-bet mong laro sa BingoPlus?', pictureNum: 1, videoDuration: 0, publisher: '', accountType: 'bingoplus37bylsx', publishTime: '2026-12-04 14:24:04', status: 'Waiting' },
+        { no: 2, title: 'Free bonus is out of coverage area', text: '{hashtag:WinMoFlexMo_835868412}', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'bingoplus8rt3ty', publishTime: '2026-12-04 14:22:55', status: 'Moderated' },
+        { no: 3, title: 'Sana patuloy ang mga bonus sa BingoPlus', text: '{hashtag:BingoPlusCommunity_2026}', pictureNum: 1, videoDuration: 0, publisher: '', accountType: 'bingoplusdw8rnv', publishTime: '2026-12-04 14:21:53', status: 'Waiting' },
+        { no: 4, title: 'SANA MAKATANGGAP NG BONUS', text: 'Sana makatanggap ng bonus\uD83D\uDC97', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'bingoplus11f4sq', publishTime: '2026-12-04 14:19:38', status: 'Moderated' },
+        { no: 5, title: '', text: '{hashtag:BPSupportsQueenAlex_2026}', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'bingopluspmmqaw', publishTime: '2026-12-04 14:15:18', status: 'Moderated' },
+        { no: 6, title: 'Good luck', text: 'Good luck !', pictureNum: 2, videoDuration: 0, publisher: 'rochelle.m@', accountType: 'gp7lnjq7', publishTime: '2026-12-04 14:14:32', status: 'Moderated' },
+        { no: 7, title: 'Another one \uD83E\uDD73 Thank you BingoPlus!', text: 'Thank you Bing \uD83E\uDD73 Go! Go! Go! Go!', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'lpa0ts98s', publishTime: '2026-12-04 14:12:35', status: 'Moderated' },
+        { no: 8, title: 'WIN MO, FLEX MO mga ka-BP!', text: 'Tara laro mga ka-BP! \uD83E\uDD2F\uD83E\uDD2F\uD83E\uDD2F #WinMoFlexMo', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'bingopluscq5juw', publishTime: '2026-12-04 14:08:31', status: 'Moderated' },
+        { no: 9, title: '', text: '{hashtag:BetterCareEveryDay_681290}', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'gp8sxl2v', publishTime: '2026-12-04 14:08:07', status: 'Moderated' },
+        { no: 10, title: '', text: '{hashtag:BingoBalls_867045053}', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'bingoplusve2xxp', publishTime: '2026-12-04 14:03:24', status: 'Moderated' },
+        { no: 11, title: 'BIG WIN! [Super Ace]!', text: 'Tumaya lang ako ng maliit, nanalo agad ng malaki!', pictureNum: 1, videoDuration: 0, publisher: 'system', accountType: 'system', publishTime: '2026-12-04 14:02:25', status: 'Moderated' },
+        { no: 12, title: 'My 2026 BingoPlus persona is lucky!', text: '{hashtag:BetterCareEveryDay_681290}', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'bingopluskhnqtb', publishTime: '2026-12-04 14:02:07', status: 'Moderated' },
+        { no: 13, title: 'Bonus 10k', text: 'sana palarin', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'bingoplus98yoom', publishTime: '2026-12-04 14:00:45', status: 'Moderated' },
+        { no: 14, title: '', text: '{hashtag:WinMoFlexMo_835868412}', pictureNum: 1, videoDuration: 0, publisher: 'rochelle.m@', accountType: 'bingoplusojuk8e', publishTime: '2026-12-04 14:00:04', status: 'Moderated' },
+        { no: 15, title: '', text: '{hashtag:BetterCareEveryDay_681290}', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'bingoplus5jr3u8', publishTime: '2026-12-04 13:58:34', status: 'Moderated' }
+      ];
+
+      // Store per-queue item datasets (mutable so Mark as Moderated updates live)
+      const QUEUE_ITEMS_MAP = {
+        BP_Dynamic_Review: {
+          totalRecords: 1025875,
+          lastUpdated: '2026-12-04 14:24:29',
+          items: BP_DYNAMIC_ITEMS.map(item => ({ ...item }))
+        }
+      };
+
+      function getQueueDataset(queueName) {
+        if (QUEUE_ITEMS_MAP[queueName]) {
+          return QUEUE_ITEMS_MAP[queueName];
+        }
+        const meta = QUEUE_DATA.find(q => q.queueName === queueName);
+        const totalRecords = meta ? meta.allTasks : 0;
+        const count = Math.min(totalRecords, 15);
+        const generated = [];
+        for (let i = 0; i < count; i++) {
+          const base = BP_DYNAMIC_ITEMS[i % BP_DYNAMIC_ITEMS.length];
+          generated.push({
+            no: i + 1,
+            title: meta && meta.queueType === 'Comment' ? '' : base.title,
+            text: base.text,
+            pictureNum: meta && meta.queueType === 'User' ? 1 : base.pictureNum,
+            videoDuration: queueName.includes('Video') ? 15 + i * 3 : 0,
+            publisher: base.publisher,
+            accountType: base.accountType,
+            publishTime: base.publishTime,
+            status: base.status
+          });
+        }
+        QUEUE_ITEMS_MAP[queueName] = {
+          totalRecords,
+          lastUpdated: '2026-12-04 14:24:29',
+          items: generated
+        };
+        return QUEUE_ITEMS_MAP[queueName];
+      }
+
       const state = {
+        currentView: 'list', // 'list' | 'detail'
+        activeQueueName: 'BP_Dynamic_Review',
+
+        // View 1 (Queue List) state
         activeTab: 'Total',
         searchName: '',
         searchType: '',
         sortField: null,
-        sortDir: null, // 'asc' | 'desc' | null
+        sortDir: null,
         currentPage: 1,
         pageSize: 10,
+
+        // View 2 (Queue Detail) state
+        detailKeyword: '',
+        detailSortField: null,
+        detailSortDir: null,
+        detailPage: 1,
+        detailPageSize: 10,
+        selectedDetailItem: null,
+
+        // Shared navigation state
         openTags: [
-          { name: 'Hot Comments', parent: 'Community' },
-          { name: 'Game Evaluation', parent: 'Community' },
-          { name: 'Feeds', parent: 'Community' },
+          { name: 'Hot Comments', parent: 'Operation' },
+          { name: 'Game Evaluation', parent: 'Operation' },
+          { name: 'Feeds', parent: 'Operation' },
           { name: 'PrimaryReview', parent: 'Risk' },
-          { name: 'Game Config', parent: 'Community' },
-          { name: 'Channel', parent: 'Community' }
+          { name: 'Game Config', parent: 'Operation' },
+          { name: 'Channel', parent: 'Operation' }
         ],
-        activeTag: 'PrimaryReview',
-        selectedQueue: null
+        activeTag: 'PrimaryReview'
       };
 
       // DOM elements
@@ -1783,6 +2195,11 @@
       const breadcrumbParent = document.getElementById('breadcrumbParent');
       const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
       const tagsBar = document.getElementById('tagsBar');
+
+      const queueListView = document.getElementById('queueListView');
+      const queueDetailView = document.getElementById('queueDetailView');
+
+      // View 1 elements
       const searchForm = document.getElementById('searchForm');
       const queueNameInput = document.getElementById('queueNameInput');
       const queueTypeSelect = document.getElementById('queueTypeSelect');
@@ -1795,6 +2212,23 @@
       const nextPageBtn = document.getElementById('nextPageBtn');
       const pageNumbersWrap = document.getElementById('pageNumbersWrap');
       const gotoPageInput = document.getElementById('gotoPageInput');
+
+      // View 2 elements
+      const detailSearchForm = document.getElementById('detailSearchForm');
+      const detailKeywordInput = document.getElementById('detailKeywordInput');
+      const backToQueuesBtn = document.getElementById('backToQueuesBtn');
+      const detailQueueTitle = document.getElementById('detailQueueTitle');
+      const detailRefreshBtn = document.getElementById('detailRefreshBtn');
+      const detailLastUpdateTime = document.getElementById('detailLastUpdateTime');
+      const detailTableBody = document.getElementById('detailTableBody');
+      const detailPaginationTotal = document.getElementById('detailPaginationTotal');
+      const detailPageSizeSelect = document.getElementById('detailPageSizeSelect');
+      const detailPrevPageBtn = document.getElementById('detailPrevPageBtn');
+      const detailNextPageBtn = document.getElementById('detailNextPageBtn');
+      const detailPageNumbersWrap = document.getElementById('detailPageNumbersWrap');
+      const detailGotoPageInput = document.getElementById('detailGotoPageInput');
+
+      // Shared controls & modal
       const themeSwitchBtn = document.getElementById('themeSwitchBtn');
       const queueModal = document.getElementById('queueModal');
       const queueModalTitle = document.getElementById('queueModalTitle');
@@ -1812,11 +2246,60 @@
         toastTimer = setTimeout(() => elToast.classList.remove('show'), 2200);
       }
 
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
       function timeToSeconds(str) {
         const parts = str.split(':').map(Number);
         return parts[0] * 3600 + parts[1] * 60 + parts[2];
       }
 
+      function formatNow() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      }
+
+      // ================= VIEW SWITCHING =================
+      function showQueueListView() {
+        state.currentView = 'list';
+        queueDetailView.classList.add('hidden');
+        queueListView.classList.remove('hidden');
+        renderTable();
+      }
+
+      function openQueueDetailView(queueName) {
+        state.currentView = 'detail';
+        state.activeQueueName = queueName;
+        state.detailKeyword = '';
+        state.detailSortField = null;
+        state.detailSortDir = null;
+        state.detailPage = 1;
+        state.detailPageSize = 10;
+
+        detailKeywordInput.value = '';
+        detailPageSizeSelect.value = '10';
+        detailQueueTitle.textContent = queueName;
+
+        const dataset = getQueueDataset(queueName);
+        detailLastUpdateTime.textContent = dataset.lastUpdated;
+
+        document.querySelectorAll('th[data-detail-sort]').forEach(h => {
+          h.classList.remove('sort-asc', 'sort-desc');
+        });
+
+        queueListView.classList.add('hidden');
+        queueDetailView.classList.remove('hidden');
+        sidebar.scrollTop = 0;
+        renderDetailTable();
+      }
+
+      // ================= VIEW 1: QUEUE LIST TABLE =================
       function getFilteredRows() {
         let rows = QUEUE_DATA.slice();
 
@@ -1879,19 +2362,18 @@
             const displayNo = state.sortField ? startIdx + idx + 1 : row.no;
             tr.innerHTML = `
               <td>${displayNo}</td>
-              <td title="${row.queueName}">${row.queueName}</td>
-              <td>${row.queueType}</td>
-              <td>${row.aht}</td>
-              <td>${row.latency}</td>
+              <td title="${escapeHtml(row.queueName)}">${escapeHtml(row.queueName)}</td>
+              <td>${escapeHtml(row.queueType)}</td>
+              <td>${escapeHtml(row.aht)}</td>
+              <td>${escapeHtml(row.latency)}</td>
               <td>${row.uncompletedTasks}</td>
               <td>${row.allTasks}</td>
-              <td><button type="button" class="action-link" data-queue="${row.queueName}">View The Queue</button></td>
+              <td><button type="button" class="action-link" data-queue="${escapeHtml(row.queueName)}">View The Queue</button></td>
             `;
             queueTableBody.appendChild(tr);
           });
         }
 
-        // Update pagination
         paginationTotal.textContent = `Total ${total}`;
         gotoPageInput.value = String(state.currentPage);
         prevPageBtn.disabled = state.currentPage <= 1;
@@ -1911,6 +2393,148 @@
         }
       }
 
+      // ================= VIEW 2: QUEUE DETAIL TABLE =================
+      function getDetailFilteredItems() {
+        const dataset = getQueueDataset(state.activeQueueName);
+        let rows = dataset.items.slice();
+        const kw = state.detailKeyword.trim().toLowerCase();
+
+        if (kw) {
+          rows = rows.filter(item =>
+            item.title.toLowerCase().includes(kw) ||
+            item.text.toLowerCase().includes(kw) ||
+            item.publisher.toLowerCase().includes(kw) ||
+            item.accountType.toLowerCase().includes(kw) ||
+            item.status.toLowerCase().includes(kw)
+          );
+        }
+
+        if (state.detailSortField && state.detailSortDir) {
+          const dir = state.detailSortDir === 'asc' ? 1 : -1;
+          rows.sort((a, b) => {
+            const va = a[state.detailSortField];
+            const vb = b[state.detailSortField];
+            if (typeof va === 'string') return va.localeCompare(vb) * dir;
+            return (va - vb) * dir;
+          });
+        }
+
+        return {
+          rows,
+          isFiltered: Boolean(kw),
+          totalRecords: kw ? rows.length : dataset.totalRecords
+        };
+      }
+
+      function buildDetailPageRows(rows, page, totalRecords) {
+        if (rows.length === 0) return [];
+        const offset = (page - 1) * state.detailPageSize;
+        if (page === 1) {
+          return rows.map((item, idx) => ({ ...item, displayNo: idx + 1 }));
+        }
+        return rows.map((item, idx) => ({
+          ...item,
+          displayNo: offset + idx + 1,
+          publishTime: item.publishTime.replace('14:', String(Math.max(10, 14 - (page % 5))).padStart(2, '0') + ':')
+        }));
+      }
+
+      function renderDetailPager(totalPages) {
+        detailPageNumbersWrap.innerHTML = '';
+
+        const addPageBtn = (p) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pager-btn' + (p === state.detailPage ? ' active' : '');
+          btn.textContent = String(p);
+          btn.addEventListener('click', () => {
+            state.detailPage = p;
+            renderDetailTable();
+          });
+          detailPageNumbersWrap.appendChild(btn);
+        };
+
+        const addEllipsis = (targetPage) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pager-ellipsis';
+          btn.textContent = '...';
+          btn.title = 'Jump 5 pages';
+          btn.addEventListener('click', () => {
+            state.detailPage = Math.max(1, Math.min(totalPages, targetPage));
+            renderDetailTable();
+          });
+          detailPageNumbersWrap.appendChild(btn);
+        };
+
+        if (totalPages <= 7) {
+          for (let p = 1; p <= totalPages; p++) addPageBtn(p);
+          return;
+        }
+
+        if (state.detailPage <= 4) {
+          for (let p = 1; p <= 6; p++) addPageBtn(p);
+          addEllipsis(state.detailPage + 5);
+          addPageBtn(totalPages);
+        } else if (state.detailPage >= totalPages - 3) {
+          addPageBtn(1);
+          addEllipsis(state.detailPage - 5);
+          for (let p = totalPages - 5; p <= totalPages; p++) addPageBtn(p);
+        } else {
+          addPageBtn(1);
+          addEllipsis(state.detailPage - 5);
+          for (let p = state.detailPage - 2; p <= state.detailPage + 2; p++) addPageBtn(p);
+          addEllipsis(state.detailPage + 5);
+          addPageBtn(totalPages);
+        }
+      }
+
+      function renderDetailTable() {
+        const { rows, isFiltered, totalRecords } = getDetailFilteredItems();
+        const totalPages = Math.max(1, Math.ceil(totalRecords / state.detailPageSize));
+        if (state.detailPage > totalPages) state.detailPage = totalPages;
+
+        const displayRows = isFiltered
+          ? rows.slice((state.detailPage - 1) * state.detailPageSize, state.detailPage * state.detailPageSize).map((item, idx) => ({
+              ...item,
+              displayNo: (state.detailPage - 1) * state.detailPageSize + idx + 1
+            }))
+          : buildDetailPageRows(rows, state.detailPage, totalRecords);
+
+        detailTableBody.innerHTML = '';
+
+        if (displayRows.length === 0) {
+          const tr = document.createElement('tr');
+          tr.className = 'empty-row';
+          tr.innerHTML = '<td colspan="10">No Data</td>';
+          detailTableBody.appendChild(tr);
+        } else {
+          displayRows.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${item.displayNo}</td>
+              <td title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</td>
+              <td title="${escapeHtml(item.text)}">${escapeHtml(item.text)}</td>
+              <td>${item.pictureNum}</td>
+              <td>${item.videoDuration}</td>
+              <td title="${escapeHtml(item.publisher)}">${escapeHtml(item.publisher)}</td>
+              <td title="${escapeHtml(item.accountType)}">${escapeHtml(item.accountType)}</td>
+              <td>${escapeHtml(item.publishTime)}</td>
+              <td>${escapeHtml(item.status)}</td>
+              <td><button type="button" class="action-link" data-item-no="${item.no}">View The Details</button></td>
+            `;
+            detailTableBody.appendChild(tr);
+          });
+        }
+
+        detailPaginationTotal.textContent = `Total ${totalRecords}`;
+        detailGotoPageInput.value = String(state.detailPage);
+        detailPrevPageBtn.disabled = state.detailPage <= 1;
+        detailNextPageBtn.disabled = state.detailPage >= totalPages;
+        renderDetailPager(totalPages);
+      }
+
+      // ================= TAGS & SIDEBAR NAVIGATION =================
       function renderTags() {
         tagsBar.innerHTML = '';
         state.openTags.forEach(tag => {
@@ -1918,7 +2542,7 @@
           el.className = 'view-tag' + (tag.name === state.activeTag ? ' active' : '');
           el.setAttribute('role', 'tab');
           el.setAttribute('aria-selected', tag.name === state.activeTag ? 'true' : 'false');
-          el.innerHTML = `<span>${tag.name}</span><span class="view-tag-close" title="Close ${tag.name}" aria-label="Close ${tag.name}">&times;</span>`;
+          el.innerHTML = `<span>${escapeHtml(tag.name)}</span><span class="view-tag-close" title="Close ${escapeHtml(tag.name)}" aria-label="Close ${escapeHtml(tag.name)}">&times;</span>`;
 
           el.addEventListener('click', (e) => {
             if (e.target.classList.contains('view-tag-close')) {
@@ -1955,45 +2579,59 @@
           item.classList.toggle('active', isMatch);
         });
 
+        if (menuName === 'PrimaryReview' && state.currentView === 'detail') {
+          showQueueListView();
+        }
+
         renderTags();
       }
 
-      function openQueueModal(queueName) {
-        const item = QUEUE_DATA.find(q => q.queueName === queueName);
+      // ================= ITEM DETAILS MODAL ("View The Details") =================
+      function openItemDetailsModal(itemNo) {
+        const dataset = getQueueDataset(state.activeQueueName);
+        const item = dataset.items.find(i => i.no === Number(itemNo));
         if (!item) return;
-        state.selectedQueue = item;
-        queueModalTitle.textContent = item.queueName;
+
+        state.selectedDetailItem = item;
+        queueModalTitle.textContent = `${state.activeQueueName} — #${item.no}`;
+        const statusColor = item.status === 'Waiting' ? '#e6a23c' : '#67c23a';
         queueModalBody.innerHTML = `
           <div class="detail-grid">
             <div class="detail-item">
-              <div class="detail-label">Queue Type</div>
-              <div class="detail-value">${item.queueType}</div>
+              <div class="detail-label">Account Type</div>
+              <div class="detail-value">${escapeHtml(item.accountType)}</div>
             </div>
             <div class="detail-item">
-              <div class="detail-label">AllTasks</div>
-              <div class="detail-value">${item.allTasks.toLocaleString()}</div>
+              <div class="detail-label">Status</div>
+              <div class="detail-value" style="color:${statusColor};">${escapeHtml(item.status)}</div>
             </div>
             <div class="detail-item">
-              <div class="detail-label">Average Handling Time (Aht)</div>
-              <div class="detail-value">${item.aht}</div>
+              <div class="detail-label">Publisher</div>
+              <div class="detail-value">${escapeHtml(item.publisher || 'Unassigned')}</div>
             </div>
             <div class="detail-item">
-              <div class="detail-label">Current Latency</div>
-              <div class="detail-value">${item.latency}</div>
+              <div class="detail-label">Publish Time</div>
+              <div class="detail-value">${escapeHtml(item.publishTime)}</div>
             </div>
             <div class="detail-item">
-              <div class="detail-label">Uncompleted Tasks</div>
-              <div class="detail-value">${item.uncompletedTasks}</div>
+              <div class="detail-label">Picture Num</div>
+              <div class="detail-value">${item.pictureNum}</div>
             </div>
             <div class="detail-item">
-              <div class="detail-label">Queue Status</div>
-              <div class="detail-value" style="color:#67c23a;">Active &middot; All Caught Up</div>
+              <div class="detail-label">Video Duration</div>
+              <div class="detail-value">${item.videoDuration}s</div>
             </div>
           </div>
-          <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
-            Last synced at <strong>${lastUpdateTime.textContent}</strong>. Operator: <strong>jon.odono@digiplus.com.ph</strong>.
-          </p>
+          <div class="detail-item" style="margin-bottom:10px;">
+            <div class="detail-label">Title</div>
+            <div class="detail-value" style="font-weight:500;">${escapeHtml(item.title || '(No Title)')}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Text Content</div>
+            <div class="detail-value" style="font-weight:400;line-height:1.5;word-break:break-word;">${escapeHtml(item.text || '(Empty)')}</div>
+          </div>
         `;
+        startReviewBtn.style.display = item.status === 'Waiting' ? 'inline-flex' : 'none';
         queueModal.classList.add('open');
       }
 
@@ -2006,7 +2644,6 @@
         sidebar.classList.toggle('collapsed');
       });
 
-      // Sidebar submenu expand/collapse
       document.querySelectorAll('[data-toggle-group]').forEach(header => {
         header.addEventListener('click', () => {
           const group = document.getElementById(header.dataset.toggleGroup);
@@ -2014,14 +2651,12 @@
         });
       });
 
-      // Sidebar menu item click
       document.querySelectorAll('.sidebar-menu .menu-item[data-menu]').forEach(item => {
         item.addEventListener('click', () => {
           activateView(item.dataset.menu, item.dataset.parent);
         });
       });
 
-      // Top navbar switching
       document.querySelectorAll('.topbar-nav-item').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.topbar-nav-item').forEach(b => b.classList.remove('active'));
@@ -2029,7 +2664,7 @@
         });
       });
 
-      // Search & filter
+      // View 1 events
       queueTypeSelect.addEventListener('change', () => {
         queueTypeSelect.classList.toggle('is-placeholder', queueTypeSelect.value === '');
       });
@@ -2042,7 +2677,6 @@
         renderTable();
       });
 
-      // Tabs (Total / Pending Review / Reviewed)
       document.querySelectorAll('.tab-btn[data-status-tab]').forEach(tab => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('.tab-btn[data-status-tab]').forEach(t => {
@@ -2057,8 +2691,7 @@
         });
       });
 
-      // Column Sorting
-      document.querySelectorAll('th.sortable').forEach(th => {
+      document.querySelectorAll('th[data-sort]').forEach(th => {
         th.addEventListener('click', () => {
           const field = th.dataset.sort;
           if (state.sortField === field) {
@@ -2070,7 +2703,7 @@
             state.sortDir = 'asc';
           }
 
-          document.querySelectorAll('th.sortable').forEach(h => {
+          document.querySelectorAll('th[data-sort]').forEach(h => {
             h.classList.remove('sort-asc', 'sort-desc');
           });
           if (state.sortField && state.sortDir) {
@@ -2080,31 +2713,14 @@
         });
       });
 
-      // Action links
+      // Clicking "View The Queue" opens View 2 in-place!
       queueTableBody.addEventListener('click', (e) => {
         const btn = e.target.closest('.action-link');
-        if (btn) {
-          openQueueModal(btn.dataset.queue);
+        if (btn && btn.dataset.queue) {
+          openQueueDetailView(btn.dataset.queue);
         }
       });
 
-      // Refresh timestamp
-      function updateNowTimestamp() {
-        refreshTimeBtn.classList.remove('spinning');
-        void refreshTimeBtn.offsetWidth;
-        refreshTimeBtn.classList.add('spinning');
-
-        const now = new Date();
-        const pad = n => String(n).padStart(2, '0');
-        const formatted = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-        lastUpdateTime.textContent = formatted;
-        showToast('Queue data refreshed');
-      }
-
-      refreshTimeBtn.addEventListener('click', updateNowTimestamp);
-      document.getElementById('topbarCacheBtn').addEventListener('click', updateNowTimestamp);
-
-      // Pagination controls
       pageSizeSelect.addEventListener('change', () => {
         state.pageSize = Number(pageSizeSelect.value);
         state.currentPage = 1;
@@ -2137,27 +2753,137 @@
         }
       });
 
+      // View 2 ("View The Queue") events
+      backToQueuesBtn.addEventListener('click', showQueueListView);
+
+      detailSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.detailKeyword = detailKeywordInput.value;
+        state.detailPage = 1;
+        renderDetailTable();
+      });
+
+      document.querySelectorAll('th[data-detail-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const field = th.dataset.detailSort;
+          if (state.detailSortField === field) {
+            if (state.detailSortDir === 'asc') state.detailSortDir = 'desc';
+            else if (state.detailSortDir === 'desc') { state.detailSortField = null; state.detailSortDir = null; }
+            else state.detailSortDir = 'asc';
+          } else {
+            state.detailSortField = field;
+            state.detailSortDir = 'asc';
+          }
+
+          document.querySelectorAll('th[data-detail-sort]').forEach(h => {
+            h.classList.remove('sort-asc', 'sort-desc');
+          });
+          if (state.detailSortField && state.detailSortDir) {
+            th.classList.add(state.detailSortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+          }
+          renderDetailTable();
+        });
+      });
+
+      detailTableBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('.action-link');
+        if (btn && btn.dataset.itemNo) {
+          openItemDetailsModal(btn.dataset.itemNo);
+        }
+      });
+
+      detailPageSizeSelect.addEventListener('change', () => {
+        state.detailPageSize = Number(detailPageSizeSelect.value);
+        state.detailPage = 1;
+        renderDetailTable();
+      });
+
+      detailPrevPageBtn.addEventListener('click', () => {
+        if (state.detailPage > 1) {
+          state.detailPage--;
+          renderDetailTable();
+        }
+      });
+
+      detailNextPageBtn.addEventListener('click', () => {
+        const { totalRecords } = getDetailFilteredItems();
+        const totalPages = Math.max(1, Math.ceil(totalRecords / state.detailPageSize));
+        if (state.detailPage < totalPages) {
+          state.detailPage++;
+          renderDetailTable();
+        }
+      });
+
+      detailGotoPageInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const val = parseInt(detailGotoPageInput.value, 10);
+          const { totalRecords } = getDetailFilteredItems();
+          const totalPages = Math.max(1, Math.ceil(totalRecords / state.detailPageSize));
+          if (!isNaN(val) && val >= 1) {
+            state.detailPage = Math.min(val, totalPages);
+          }
+          renderDetailTable();
+        }
+      });
+
+      // Refresh timestamps
+      function updateListTimestamp() {
+        refreshTimeBtn.classList.remove('spinning');
+        void refreshTimeBtn.offsetWidth;
+        refreshTimeBtn.classList.add('spinning');
+        lastUpdateTime.textContent = formatNow();
+        showToast('Queue data refreshed');
+      }
+
+      function updateDetailTimestamp() {
+        detailRefreshBtn.classList.remove('spinning');
+        void detailRefreshBtn.offsetWidth;
+        detailRefreshBtn.classList.add('spinning');
+        const ts = formatNow();
+        detailLastUpdateTime.textContent = ts;
+        getQueueDataset(state.activeQueueName).lastUpdated = ts;
+        showToast(`${state.activeQueueName} refreshed`);
+      }
+
+      refreshTimeBtn.addEventListener('click', updateListTimestamp);
+      detailRefreshBtn.addEventListener('click', updateDetailTimestamp);
+      document.getElementById('topbarCacheBtn').addEventListener('click', () => {
+        if (state.currentView === 'detail') updateDetailTimestamp();
+        else updateListTimestamp();
+      });
+
       // Theme toggle
       themeSwitchBtn.addEventListener('click', () => {
         const isDark = document.body.classList.toggle('dark-mode');
         themeSwitchBtn.setAttribute('aria-checked', String(isDark));
       });
 
-      // Modal close handlers
+      // Modal close & moderation handlers
       closeModalBtn.addEventListener('click', closeQueueModal);
       cancelModalBtn.addEventListener('click', closeQueueModal);
       queueModal.addEventListener('click', (e) => {
         if (e.target === queueModal) closeQueueModal();
       });
       startReviewBtn.addEventListener('click', () => {
-        const qName = state.selectedQueue ? state.selectedQueue.queueName : 'Queue';
+        if (state.selectedDetailItem) {
+          state.selectedDetailItem.status = 'Moderated';
+          if (!state.selectedDetailItem.publisher) {
+            state.selectedDetailItem.publisher = 'jon.odono@';
+          }
+          renderDetailTable();
+          showToast(`Item #${state.selectedDetailItem.no} marked as Moderated`);
+        }
         closeQueueModal();
-        showToast(`Opened ${qName}`);
       });
 
-      // Initial render
+      // Initial render (PrimaryReview queue list; scroll sidebar to match PrimaryReview view)
       renderTags();
       renderTable();
+      // Position sidebar so Daily Tasks..Content Management are visible initially, while Operation is cleanly scrollable above
+      const dailyTasksEl = document.querySelector('.sidebar-menu .menu-item[data-menu="Daily Tasks"]');
+      if (dailyTasksEl) {
+        sidebar.scrollTop = Math.max(0, dailyTasksEl.offsetTop - 165);
+      }
     })();
   </script>
 </body>
