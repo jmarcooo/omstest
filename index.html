@@ -69,7 +69,7 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
       width: 100%;
       font-family: var(--font-sans);
       font-size: 12.5px;
@@ -77,7 +77,7 @@
       background-color: var(--bg-page);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* ================= WATERMARK OVERLAY ================= */
@@ -1245,6 +1245,419 @@
       color: var(--primary);
     }
 
+    /* ================= CONTENT DETAILS VIEW ("View The Details") ================= */
+    .content-details-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 2px 10px 36px;
+    }
+
+    .content-details-view.hidden {
+      display: none;
+    }
+
+    .content-details-banner {
+      background-color: #f5f5f5;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.dark-mode .content-details-banner {
+      background-color: #252a36;
+    }
+
+    .cd-back-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cd-back-btn:hover {
+      color: var(--primary);
+      background-color: rgba(64, 158, 255, 0.1);
+    }
+
+    .cd-banner-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: 44.8% 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    .cd-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cd-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .cd-info-card {
+      background-color: var(--bg-card);
+      border: 1px solid #f0f2f5;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    body.dark-mode .cd-info-card {
+      border-color: var(--border-light);
+    }
+
+    .cd-info-card-header {
+      background-color: #f8f9fa;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-bottom: 1px solid #f2f4f7;
+    }
+
+    body.dark-mode .cd-info-card-header {
+      background-color: #252a36;
+      border-bottom-color: var(--border-light);
+    }
+
+    .cd-info-card-body {
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .cd-kv-row {
+      display: grid;
+      grid-template-columns: 158px 1fr;
+      align-items: baseline;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .cd-kv-label {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .cd-kv-value {
+      color: var(--text-primary);
+      font-weight: 400;
+      word-break: break-all;
+    }
+
+    .cd-media-card {
+      background-color: var(--bg-card);
+      border: 1px solid #f2f4f7;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+      padding: 18px 20px 24px;
+    }
+
+    body.dark-mode .cd-media-card {
+      border-color: var(--border-light);
+    }
+
+    .cd-section-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: #4ad1cc;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .cd-pictures-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .cd-pic-card {
+      width: 282px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+      overflow: hidden;
+    }
+
+    .cd-pic-img-wrap {
+      width: 100%;
+      height: 282px;
+      overflow: hidden;
+      background: #1b1533;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .cd-pic-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .cd-pic-img-wrap:hover .cd-pic-img {
+      transform: scale(1.02);
+    }
+
+    .cd-pic-verdicts {
+      padding: 14px 16px 16px 18px;
+      background-color: var(--bg-card);
+    }
+
+    /* Element UI Vertical Timeline for Moderation Verdicts */
+    .cd-timeline {
+      list-style: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .cd-timeline-item {
+      position: relative;
+      padding-left: 24px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .cd-timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 3.5px;
+      top: 12px;
+      bottom: -16px;
+      width: 1px;
+      background-color: #e4e7ed;
+    }
+
+    body.dark-mode .cd-timeline-item::before {
+      background-color: var(--border-base);
+    }
+
+    .cd-timeline-item:last-child::before {
+      display: none;
+    }
+
+    .cd-timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .cd-timeline-dot.warn {
+      background-color: #efb944;
+    }
+
+    .cd-timeline-dot.danger {
+      background-color: #ef4444;
+    }
+
+    .cd-timeline-dot.pass {
+      background-color: #22c55e;
+    }
+
+    .cd-verdict-prefix {
+      color: var(--text-primary);
+      font-weight: 500;
+      margin-right: 3px;
+    }
+
+    .cd-verdict-warn {
+      color: #efb944;
+      word-break: break-word;
+    }
+
+    .cd-verdict-danger {
+      color: #ef4444;
+      word-break: break-word;
+    }
+
+    .cd-verdict-pass {
+      color: #22c55e;
+      font-weight: 500;
+    }
+
+    /* TEXT section with H / T margin labels */
+    .cd-text-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .cd-text-gutter {
+      width: 16px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 0 22px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #b4bbf0;
+      user-select: none;
+      text-align: center;
+    }
+
+    .cd-text-box {
+      flex: 1;
+      border: 1px solid var(--border-base);
+      border-radius: 5px;
+      background-color: var(--bg-card);
+      padding: 18px 22px;
+      min-height: 162px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-regular);
+    }
+
+    .cd-text-header-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .cd-text-body-block {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Collapsible Context Section */
+    .cd-context-section {
+      margin-top: 20px;
+      margin-left: 24px;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cd-context-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .cd-context-chevron {
+      width: 13px;
+      height: 13px;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+    }
+
+    .cd-context-section.collapsed .cd-context-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .cd-context-body {
+      padding: 4px 4px 18px;
+    }
+
+    .cd-context-section.collapsed .cd-context-body {
+      display: none;
+    }
+
+    .cd-context-branch {
+      position: relative;
+      padding: 4px 0 18px 24px;
+      font-size: 12px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .cd-context-branch::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 0;
+      width: 1px;
+      background-color: var(--border-base);
+    }
+
+    .cd-context-branch::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 14px;
+      height: 1px;
+      background-color: var(--border-base);
+    }
+
+    /* Bottom TEXT Verdict Box */
+    .cd-verdict-box {
+      margin-top: 18px;
+      margin-left: 16px;
+      background-color: #fafafa;
+      border-radius: 6px;
+      padding: 16px 22px;
+    }
+
+    body.dark-mode .cd-verdict-box {
+      background-color: #252a36;
+    }
+
+    /* Lightbox image preview */
+    .lightbox-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 1120px) {
+      .cd-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ================= QUEUE PREVIEW MODAL ================= */
     .modal-backdrop {
       position: fixed;
@@ -2063,21 +2476,161 @@
             </div>
           </section>
         </div>
+
+        <!-- ========== VIEW 3: CONTENT DETAILS ("View The Details") ========== -->
+        <div class="content-details-view hidden" id="contentDetailsView" aria-label="Content Details">
+          <!-- Gray Header Banner -->
+          <div class="content-details-banner">
+            <button type="button" class="cd-back-btn" id="backToQueueDetailBtn" title="Back to queue list" aria-label="Back to queue list">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <span class="cd-banner-title">Content Details</span>
+          </div>
+
+          <!-- Two-Column Content Details Grid -->
+          <div class="cd-grid">
+            <!-- Left Column: Content Info, User Info, Moderation Info -->
+            <div class="cd-left-col">
+              <!-- Content Info Card -->
+              <section class="cd-info-card" aria-label="Content Info">
+                <div class="cd-info-card-header">Content Info</div>
+                <div class="cd-info-card-body">
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Content ID:</span>
+                    <span class="cd-kv-value" id="cdContentId">8935141660706643728</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Published Time:</span>
+                    <span class="cd-kv-value" id="cdPublishedTime">2026-12-04 15:46:43</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Content Type:</span>
+                    <span class="cd-kv-value" id="cdContentType">Dynamic</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- User Info Card -->
+              <section class="cd-info-card" aria-label="User Info">
+                <div class="cd-info-card-header">User Info</div>
+                <div class="cd-info-card-body">
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">User ID:</span>
+                    <span class="cd-kv-value" id="cdUserId">7493939779946075169</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">User Level:</span>
+                    <span class="cd-kv-value" id="cdUserLevel"></span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Register Time:</span>
+                    <span class="cd-kv-value" id="cdRegisterTime">2025-10-31 01:28:10</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Violation History:</span>
+                    <span class="cd-kv-value" id="cdViolationHistory">22</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Followers:</span>
+                    <span class="cd-kv-value" id="cdFollowers">6</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Moderation Info Card -->
+              <section class="cd-info-card" aria-label="Moderation Info">
+                <div class="cd-info-card-header">Moderation Info</div>
+                <div class="cd-info-card-body">
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Reviewer ID:</span>
+                    <span class="cd-kv-value" id="cdReviewerId">1896487219478691842</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Reviewer Name:</span>
+                    <span class="cd-kv-value" id="cdReviewerName">roldan.m@</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Review Time:</span>
+                    <span class="cd-kv-value" id="cdReviewTime">2026-12-04 15:47:10</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Right Column: PICTURES & TEXT -->
+            <div class="cd-right-col">
+              <!-- PICTURES Card -->
+              <section class="cd-media-card" aria-label="Pictures">
+                <h2 class="cd-section-heading">PICTURES</h2>
+                <div class="cd-pictures-grid" id="cdPicturesGrid"></div>
+              </section>
+
+              <!-- TEXT Card -->
+              <section class="cd-media-card" aria-label="Text">
+                <h2 class="cd-section-heading">TEXT</h2>
+
+                <div class="cd-text-row">
+                  <div class="cd-text-gutter" aria-hidden="true">
+                    <span>H</span>
+                    <span>T</span>
+                  </div>
+                  <div class="cd-text-box">
+                    <div class="cd-text-header-block" id="cdTextHeader">
+                      <span>Tara baka simula natu ng bigayan</span>
+                      <span>#WinMoFlexMo</span>
+                    </div>
+                    <div class="cd-text-body-block" id="cdTextBody">#WinMoFlexMo</div>
+                  </div>
+                </div>
+
+                <!-- Collapsible Context Section -->
+                <div class="cd-context-section" id="cdContextSection">
+                  <button type="button" class="cd-context-toggle" id="cdContextToggle" aria-expanded="true">
+                    <span>Context</span>
+                    <svg class="cd-context-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <div class="cd-context-body">
+                    <div class="cd-context-branch" id="cdContextText">Tara baka simula natu ng bigayan #WinMoFlexMo #WinMoFlexMo</div>
+                  </div>
+                </div>
+
+                <!-- Text Moderation Verdict Box -->
+                <div class="cd-verdict-box">
+                  <ul class="cd-timeline" id="cdTextVerdicts">
+                    <li class="cd-timeline-item">
+                      <span class="cd-timeline-dot pass" aria-hidden="true"></span>
+                      <span class="cd-verdict-prefix">&#34701;&#20113;</span>
+                      <span class="cd-verdict-pass">PASS</span>
+                    </li>
+                    <li class="cd-timeline-item">
+                      <span class="cd-timeline-dot danger" aria-hidden="true"></span>
+                      <span class="cd-verdict-prefix">&#21021;&#23457;</span>
+                      <span class="cd-verdict-danger">detail.bettingAdvertising</span>
+                    </li>
+                  </ul>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
   </div>
 
-  <!-- Item Details Modal ("View The Details") -->
+  <!-- Image Lightbox Modal -->
   <div class="modal-backdrop" id="queueModal" role="dialog" aria-modal="true" aria-labelledby="queueModalTitle">
-    <div class="modal-dialog">
+    <div class="modal-dialog" style="max-width:620px;">
       <div class="modal-header">
-        <h2 class="modal-title" id="queueModalTitle">Item Details</h2>
+        <h2 class="modal-title" id="queueModalTitle">Image Preview</h2>
         <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body" id="queueModalBody"></div>
       <div class="modal-footer">
         <button type="button" class="el-btn-default" id="cancelModalBtn">Close</button>
-        <button type="button" class="el-btn-primary" id="startReviewBtn">Mark as Moderated</button>
       </div>
     </div>
   </div>
@@ -2193,11 +2746,13 @@
       const sidebar = document.getElementById('sidebar');
       const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
       const breadcrumbParent = document.getElementById('breadcrumbParent');
+      const breadcrumbSep = document.querySelector('.breadcrumb-sep');
       const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
       const tagsBar = document.getElementById('tagsBar');
 
       const queueListView = document.getElementById('queueListView');
       const queueDetailView = document.getElementById('queueDetailView');
+      const contentDetailsView = document.getElementById('contentDetailsView');
 
       // View 1 elements
       const searchForm = document.getElementById('searchForm');
@@ -2228,14 +2783,33 @@
       const detailPageNumbersWrap = document.getElementById('detailPageNumbersWrap');
       const detailGotoPageInput = document.getElementById('detailGotoPageInput');
 
-      // Shared controls & modal
+      // View 3 (Content Details) elements
+      const backToQueueDetailBtn = document.getElementById('backToQueueDetailBtn');
+      const cdContentId = document.getElementById('cdContentId');
+      const cdPublishedTime = document.getElementById('cdPublishedTime');
+      const cdContentType = document.getElementById('cdContentType');
+      const cdUserId = document.getElementById('cdUserId');
+      const cdUserLevel = document.getElementById('cdUserLevel');
+      const cdRegisterTime = document.getElementById('cdRegisterTime');
+      const cdViolationHistory = document.getElementById('cdViolationHistory');
+      const cdFollowers = document.getElementById('cdFollowers');
+      const cdReviewerId = document.getElementById('cdReviewerId');
+      const cdReviewerName = document.getElementById('cdReviewerName');
+      const cdReviewTime = document.getElementById('cdReviewTime');
+      const cdPicturesGrid = document.getElementById('cdPicturesGrid');
+      const cdTextHeader = document.getElementById('cdTextHeader');
+      const cdTextBody = document.getElementById('cdTextBody');
+      const cdContextSection = document.getElementById('cdContextSection');
+      const cdContextToggle = document.getElementById('cdContextToggle');
+      const cdContextText = document.getElementById('cdContextText');
+
+      // Shared controls & lightbox modal
       const themeSwitchBtn = document.getElementById('themeSwitchBtn');
       const queueModal = document.getElementById('queueModal');
       const queueModalTitle = document.getElementById('queueModalTitle');
       const queueModalBody = document.getElementById('queueModalBody');
       const closeModalBtn = document.getElementById('closeModalBtn');
       const cancelModalBtn = document.getElementById('cancelModalBtn');
-      const startReviewBtn = document.getElementById('startReviewBtn');
       const elToast = document.getElementById('elToast');
 
       let toastTimer = null;
@@ -2265,12 +2839,30 @@
         return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
       }
 
+      function setBreadcrumbForView(showChild) {
+        breadcrumbSep.style.display = showChild ? '' : 'none';
+        breadcrumbCurrent.style.display = showChild ? '' : 'none';
+      }
+
       // ================= VIEW SWITCHING =================
       function showQueueListView() {
         state.currentView = 'list';
+        contentDetailsView.classList.add('hidden');
         queueDetailView.classList.add('hidden');
         queueListView.classList.remove('hidden');
+        setBreadcrumbForView(true);
+        window.scrollTo({ top: 0 });
         renderTable();
+      }
+
+      function returnToQueueDetailView() {
+        state.currentView = 'detail';
+        contentDetailsView.classList.add('hidden');
+        queueListView.classList.add('hidden');
+        queueDetailView.classList.remove('hidden');
+        setBreadcrumbForView(true);
+        window.scrollTo({ top: 0 });
+        renderDetailTable();
       }
 
       function openQueueDetailView(queueName) {
@@ -2293,9 +2885,12 @@
           h.classList.remove('sort-asc', 'sort-desc');
         });
 
+        contentDetailsView.classList.add('hidden');
         queueListView.classList.add('hidden');
         queueDetailView.classList.remove('hidden');
+        setBreadcrumbForView(true);
         sidebar.scrollTop = 0;
+        window.scrollTo({ top: 0 });
         renderDetailTable();
       }
 
@@ -2579,59 +3174,98 @@
           item.classList.toggle('active', isMatch);
         });
 
-        if (menuName === 'PrimaryReview' && state.currentView === 'detail') {
+        if (menuName === 'PrimaryReview' && state.currentView !== 'list') {
           showQueueListView();
         }
 
         renderTags();
       }
 
-      // ================= ITEM DETAILS MODAL ("View The Details") =================
-      function openItemDetailsModal(itemNo) {
+      // ================= VIEW 3: CONTENT DETAILS ("View The Details") =================
+      function openContentDetailsView(itemNo) {
         const dataset = getQueueDataset(state.activeQueueName);
         const item = dataset.items.find(i => i.no === Number(itemNo));
         if (!item) return;
 
+        state.currentView = 'content-details';
         state.selectedDetailItem = item;
-        queueModalTitle.textContent = `${state.activeQueueName} — #${item.no}`;
-        const statusColor = item.status === 'Waiting' ? '#e6a23c' : '#67c23a';
-        queueModalBody.innerHTML = `
-          <div class="detail-grid">
-            <div class="detail-item">
-              <div class="detail-label">Account Type</div>
-              <div class="detail-value">${escapeHtml(item.accountType)}</div>
+
+        const queueMeta = QUEUE_DATA.find(q => q.queueName === state.activeQueueName);
+        const contentType = queueMeta ? queueMeta.queueType : 'Dynamic';
+
+        // Populate exact screenshot sample details for Row 1, or tailored fields for any other row
+        const isFirstSample = state.activeQueueName === 'BP_Dynamic_Review' && item.no === 1;
+        const baseContentId = 8935141660706643728n - BigInt((item.no - 1) * 137);
+        const baseUserId = 7493939779946075169n - BigInt((item.no - 1) * 91);
+
+        cdContentId.textContent = isFirstSample ? '8935141660706643728' : String(baseContentId);
+        cdPublishedTime.textContent = isFirstSample ? '2026-12-04 15:46:43' : item.publishTime;
+        cdContentType.textContent = contentType;
+
+        cdUserId.textContent = isFirstSample ? '7493939779946075169' : String(baseUserId);
+        cdUserLevel.textContent = '';
+        cdRegisterTime.textContent = '2025-10-31 01:28:10';
+        cdViolationHistory.textContent = isFirstSample ? '22' : String((item.no * 3) % 25);
+        cdFollowers.textContent = isFirstSample ? '6' : String((item.no * 2 + 4) % 30);
+
+        cdReviewerId.textContent = '1896487219478691842';
+        cdReviewerName.textContent = isFirstSample ? 'roldan.m@' : (item.publisher || 'roldan.m@');
+        cdReviewTime.textContent = isFirstSample ? '2026-12-04 15:47:10' : item.publishTime;
+
+        // Render PICTURES cards
+        const picCount = Math.max(1, item.pictureNum || 1);
+        cdPicturesGrid.innerHTML = '';
+        for (let i = 0; i < picCount; i++) {
+          const card = document.createElement('div');
+          card.className = 'cd-pic-card';
+          card.innerHTML = `
+            <div class="cd-pic-img-wrap" data-lightbox-src="assets/slot-win.jpg" data-lightbox-title="Picture ${i + 1} — ${escapeHtml(cdContentId.textContent)}">
+              <img src="assets/slot-win.jpg" alt="Uploaded content picture ${i + 1}" class="cd-pic-img" />
             </div>
-            <div class="detail-item">
-              <div class="detail-label">Status</div>
-              <div class="detail-value" style="color:${statusColor};">${escapeHtml(item.status)}</div>
+            <div class="cd-pic-verdicts">
+              <ul class="cd-timeline">
+                <li class="cd-timeline-item">
+                  <span class="cd-timeline-dot warn" aria-hidden="true"></span>
+                  <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="cd-verdict-warn">ad APPjietuguanggao shoujijiepingguanggao</span>
+                </li>
+                <li class="cd-timeline-item">
+                  <span class="cd-timeline-dot danger" aria-hidden="true"></span>
+                  <span class="cd-verdict-prefix">&#21021;&#23457;</span><span class="cd-verdict-danger">detail.bettingAdvertising</span>
+                </li>
+              </ul>
             </div>
-            <div class="detail-item">
-              <div class="detail-label">Publisher</div>
-              <div class="detail-value">${escapeHtml(item.publisher || 'Unassigned')}</div>
-            </div>
-            <div class="detail-item">
-              <div class="detail-label">Publish Time</div>
-              <div class="detail-value">${escapeHtml(item.publishTime)}</div>
-            </div>
-            <div class="detail-item">
-              <div class="detail-label">Picture Num</div>
-              <div class="detail-value">${item.pictureNum}</div>
-            </div>
-            <div class="detail-item">
-              <div class="detail-label">Video Duration</div>
-              <div class="detail-value">${item.videoDuration}s</div>
-            </div>
-          </div>
-          <div class="detail-item" style="margin-bottom:10px;">
-            <div class="detail-label">Title</div>
-            <div class="detail-value" style="font-weight:500;">${escapeHtml(item.title || '(No Title)')}</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Text Content</div>
-            <div class="detail-value" style="font-weight:400;line-height:1.5;word-break:break-word;">${escapeHtml(item.text || '(Empty)')}</div>
-          </div>
-        `;
-        startReviewBtn.style.display = item.status === 'Waiting' ? 'inline-flex' : 'none';
+          `;
+          cdPicturesGrid.appendChild(card);
+        }
+
+        // Render TEXT section (H + T + Context)
+        if (isFirstSample) {
+          cdTextHeader.innerHTML = '<span>Tara baka simula natu ng bigayan</span><span>#WinMoFlexMo</span>';
+          cdTextBody.textContent = '#WinMoFlexMo';
+          cdContextText.textContent = 'Tara baka simula natu ng bigayan #WinMoFlexMo #WinMoFlexMo';
+        } else {
+          const headerTitle = item.title || 'Tara baka simula natu ng bigayan';
+          const bodyText = item.text || '#WinMoFlexMo';
+          cdTextHeader.innerHTML = `<span>${escapeHtml(headerTitle)}</span><span>#WinMoFlexMo</span>`;
+          cdTextBody.textContent = bodyText;
+          cdContextText.textContent = `${headerTitle} ${bodyText}`.trim();
+        }
+
+        // Ensure Context starts expanded
+        cdContextSection.classList.remove('collapsed');
+        cdContextToggle.setAttribute('aria-expanded', 'true');
+
+        // Switch views
+        queueListView.classList.add('hidden');
+        queueDetailView.classList.add('hidden');
+        contentDetailsView.classList.remove('hidden');
+        setBreadcrumbForView(false);
+        window.scrollTo({ top: 0 });
+      }
+
+      function openImageLightbox(src, title) {
+        queueModalTitle.textContent = title || 'Image Preview';
+        queueModalBody.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(title || 'Preview')}" class="lightbox-img" />`;
         queueModal.classList.add('open');
       }
 
@@ -2785,10 +3419,26 @@
         });
       });
 
+      // Clicking "View The Details" opens View 3 (Content Details) in-place!
       detailTableBody.addEventListener('click', (e) => {
         const btn = e.target.closest('.action-link');
         if (btn && btn.dataset.itemNo) {
-          openItemDetailsModal(btn.dataset.itemNo);
+          openContentDetailsView(btn.dataset.itemNo);
+        }
+      });
+
+      // View 3 ("Content Details") events
+      backToQueueDetailBtn.addEventListener('click', returnToQueueDetailView);
+
+      cdContextToggle.addEventListener('click', () => {
+        const collapsed = cdContextSection.classList.toggle('collapsed');
+        cdContextToggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      cdPicturesGrid.addEventListener('click', (e) => {
+        const wrap = e.target.closest('[data-lightbox-src]');
+        if (wrap) {
+          openImageLightbox(wrap.dataset.lightboxSrc, wrap.dataset.lightboxTitle);
         }
       });
 
@@ -2849,6 +3499,7 @@
       detailRefreshBtn.addEventListener('click', updateDetailTimestamp);
       document.getElementById('topbarCacheBtn').addEventListener('click', () => {
         if (state.currentView === 'detail') updateDetailTimestamp();
+        else if (state.currentView === 'content-details') showToast('Content details synced');
         else updateListTimestamp();
       });
 
@@ -2858,22 +3509,11 @@
         themeSwitchBtn.setAttribute('aria-checked', String(isDark));
       });
 
-      // Modal close & moderation handlers
+      // Lightbox modal close handlers
       closeModalBtn.addEventListener('click', closeQueueModal);
       cancelModalBtn.addEventListener('click', closeQueueModal);
       queueModal.addEventListener('click', (e) => {
         if (e.target === queueModal) closeQueueModal();
-      });
-      startReviewBtn.addEventListener('click', () => {
-        if (state.selectedDetailItem) {
-          state.selectedDetailItem.status = 'Moderated';
-          if (!state.selectedDetailItem.publisher) {
-            state.selectedDetailItem.publisher = 'jon.odono@';
-          }
-          renderDetailTable();
-          showToast(`Item #${state.selectedDetailItem.no} marked as Moderated`);
-        }
-        closeQueueModal();
       });
 
       // Initial render (PrimaryReview queue list; scroll sidebar to match PrimaryReview view)
