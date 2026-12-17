@@ -1423,6 +1423,73 @@
       border-color: rgba(245, 158, 11, 0.35);
     }
 
+    .cd-account-type-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #334155;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .cd-account-type-badge.is-official {
+      color: #1d4ed8;
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .cd-account-type-badge.is-influencer {
+      color: #7e22ce;
+      background-color: #faf5ff;
+      border-color: #e9d5ff;
+    }
+
+    .cd-account-type-badge.is-pgc {
+      color: #0f766e;
+      background-color: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    .cd-account-type-badge.is-writer {
+      color: #0369a1;
+      background-color: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    body.dark-mode .cd-account-type-badge {
+      color: #cbd5e1;
+      background-color: rgba(148, 163, 184, 0.14);
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+
+    body.dark-mode .cd-account-type-badge.is-official {
+      color: #93c5fd;
+      background-color: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    body.dark-mode .cd-account-type-badge.is-influencer {
+      color: #d8b4fe;
+      background-color: rgba(168, 85, 247, 0.16);
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+
+    body.dark-mode .cd-account-type-badge.is-pgc {
+      color: #5eead4;
+      background-color: rgba(20, 184, 166, 0.16);
+      border-color: rgba(20, 184, 166, 0.35);
+    }
+
+    body.dark-mode .cd-account-type-badge.is-writer {
+      color: #7dd3fc;
+      background-color: rgba(14, 165, 233, 0.16);
+      border-color: rgba(14, 165, 233, 0.35);
+    }
+
     .cd-user-avatar-box {
       width: 46px;
       height: 46px;
@@ -1966,12 +2033,6 @@
       margin-top: 12px;
     }
 
-    .cd-decision-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
     .cd-decision-btn {
       min-width: 78px;
       height: 28px;
@@ -2001,22 +2062,6 @@
       border-color: #22c55e;
     }
 
-    .cd-decision-btn.restrict {
-      background-color: #fffbeb;
-      color: #f59e0b;
-    }
-
-    .cd-decision-btn.restrict:hover {
-      background-color: #fef3c7;
-      border-color: #fde68a;
-    }
-
-    .cd-decision-btn.restrict.selected {
-      background-color: #f59e0b;
-      color: #ffffff;
-      border-color: #f59e0b;
-    }
-
     .cd-decision-btn.reject {
       background-color: #fff2f2;
       color: #ef4444;
@@ -2031,13 +2076,6 @@
       background-color: #ef4444;
       color: #ffffff;
       border-color: #ef4444;
-    }
-
-    .cd-restrict-hint {
-      margin-top: 6px;
-      font-size: 10.5px;
-      color: #f5a01a;
-      white-space: nowrap;
     }
 
     .content-details-view.review-mode .cd-text-box {
@@ -3237,6 +3275,10 @@
                     <span class="cd-kv-value"><span class="cd-vip-badge" id="cdUserBadgeLevel">VIP 3</span></span>
                   </div>
                   <div class="cd-kv-row">
+                    <span class="cd-kv-label">Account Type:</span>
+                    <span class="cd-kv-value"><span class="cd-account-type-badge" id="cdAccountType">UGC (Normal Users)</span></span>
+                  </div>
+                  <div class="cd-kv-row">
                     <span class="cd-kv-label">Following Count:</span>
                     <span class="cd-kv-value" id="cdFollowingCount">42</span>
                   </div>
@@ -3379,13 +3421,9 @@
                   </ul>
                 </div>
 
-                <!-- Text Approve / Restrict / Reject (Pending Review Mode) -->
+                <!-- Text Approve / Reject (Pending Review Mode) -->
                 <div class="cd-decision-row review-only is-flex" id="cdTextDecisionRow">
                   <button type="button" class="cd-decision-btn approve" data-text-action="approve">Approve</button>
-                  <div class="cd-decision-col">
-                    <button type="button" class="cd-decision-btn restrict" data-text-action="restrict">Restrict</button>
-                    <span class="cd-restrict-hint">*Select the word to mark</span>
-                  </div>
                   <button type="button" class="cd-decision-btn reject" data-text-action="reject">Reject</button>
                 </div>
               </section>
@@ -3633,6 +3671,7 @@
       const cdUsername = document.getElementById('cdUsername');
       const cdNickname = document.getElementById('cdNickname');
       const cdUserBadgeLevel = document.getElementById('cdUserBadgeLevel');
+      const cdAccountType = document.getElementById('cdAccountType');
       const cdFollowingCount = document.getElementById('cdFollowingCount');
       const cdFollowerCount = document.getElementById('cdFollowerCount');
       const cdUserAvatarBox = document.getElementById('cdUserAvatarBox');
@@ -4867,10 +4906,19 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
+      const USER_ACCOUNT_TYPES = [
+        { label: 'UGC (Normal Users)', cls: '' },
+        { label: 'PGC', cls: 'is-pgc' },
+        { label: 'Content Writers', cls: 'is-writer' },
+        { label: 'Influencer', cls: 'is-influencer' },
+        { label: 'Official', cls: 'is-official' }
+      ];
+
       function populateUserInfoCard(userId) {
         const username = generateRandomUsername();
         const nickname = RANDOM_NICKNAMES[Math.floor(Math.random() * RANDOM_NICKNAMES.length)];
         const vipLevel = `VIP ${Math.floor(Math.random() * 9) + 1}`;
+        const accountType = USER_ACCOUNT_TYPES[Math.floor(Math.random() * USER_ACCOUNT_TYPES.length)];
         const followingCount = Math.floor(Math.random() * 350) + 1;
         const followerCount = Math.floor(Math.random() * 1800) + 1;
         const avatarUri = buildUserAvatarDataUri(nickname);
@@ -4879,6 +4927,8 @@
         cdUsername.textContent = username;
         cdNickname.textContent = nickname;
         cdUserBadgeLevel.textContent = vipLevel;
+        cdAccountType.textContent = accountType.label;
+        cdAccountType.className = 'cd-account-type-badge' + (accountType.cls ? ` ${accountType.cls}` : '');
         cdFollowingCount.textContent = String(followingCount);
         cdFollowerCount.textContent = String(followerCount);
         cdUserAvatar.src = avatarUri;
@@ -5420,21 +5470,6 @@
         const action = btn.dataset.textAction;
         if (action === 'reject') {
           openRejectReasonModal('text');
-          return;
-        }
-        if (action === 'restrict') {
-          const selText = (window.getSelection ? window.getSelection().toString() : '').trim();
-          if (selText && cdTextBody.textContent.includes(selText)) {
-            const raw = cdTextBody.textContent;
-            cdTextBody.innerHTML = escapeHtml(raw).replace(
-              escapeHtml(selText),
-              `<span class="cd-marked-word">${escapeHtml(selText)}</span>`
-            );
-            updateReviewTextVerdictUI('restrict', `Restricted: ${selText}`);
-            showToast(`Marked "${selText}"`);
-            return;
-          }
-          updateReviewTextVerdictUI(reviewModeState.textDecision === 'restrict' ? null : 'restrict');
           return;
         }
         updateReviewTextVerdictUI(reviewModeState.textDecision === action ? null : action);
