@@ -1379,7 +1379,7 @@
 
     .cd-kv-row {
       display: grid;
-      grid-template-columns: 108px 1fr;
+      grid-template-columns: 112px 1fr;
       column-gap: 8px;
       align-items: baseline;
       font-size: 11.5px;
@@ -1790,25 +1790,25 @@
       font-weight: 500;
     }
 
-    /* TEXT section with H / T margin labels */
+    /* TEXT section with Title / Content margin labels */
     .cd-text-row {
       display: flex;
       align-items: stretch;
-      gap: 8px;
+      gap: 10px;
     }
 
     .cd-text-gutter {
-      width: 16px;
+      width: 54px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px 0 22px;
+      padding: 18px 2px 20px 0;
       font-size: 12px;
       font-weight: 500;
-      color: #b4bbf0;
+      color: #8c96d6;
       user-select: none;
-      text-align: center;
+      text-align: right;
     }
 
     .cd-text-box {
@@ -1816,12 +1816,12 @@
       border: 1px solid var(--border-base);
       border-radius: 5px;
       background-color: var(--bg-card);
-      padding: 18px 22px;
-      min-height: 162px;
+      padding: 16px 20px;
+      min-height: 124px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 28px;
+      gap: 24px;
       font-size: 12.5px;
       line-height: 1.65;
       color: var(--text-regular);
@@ -1830,7 +1830,7 @@
     .cd-text-header-block {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -1840,83 +1840,13 @@
       word-break: break-word;
     }
 
-    /* Collapsible Context Section */
-    .cd-context-section {
-      margin-top: 20px;
-      margin-left: 24px;
-      border-top: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .cd-context-toggle {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 14px 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    .cd-context-chevron {
-      width: 13px;
-      height: 13px;
-      color: var(--text-secondary);
-      transition: transform 0.2s ease;
-    }
-
-    .cd-context-section.collapsed .cd-context-chevron {
-      transform: rotate(-90deg);
-    }
-
-    .cd-context-body {
-      padding: 4px 4px 18px;
-    }
-
-    .cd-context-section.collapsed .cd-context-body {
-      display: none;
-    }
-
-    .cd-context-branch {
-      position: relative;
-      padding: 4px 0 18px 24px;
-      font-size: 12px;
-      color: var(--text-primary);
-      line-height: 1.5;
-    }
-
-    .cd-context-branch::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 12px;
-      bottom: 0;
-      width: 1px;
-      background-color: var(--border-base);
-    }
-
-    .cd-context-branch::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 12px;
-      width: 14px;
-      height: 1px;
-      background-color: var(--border-base);
-    }
-
     /* Bottom TEXT Verdict Box */
     .cd-verdict-box {
-      margin-top: 18px;
-      margin-left: 16px;
+      margin-top: 16px;
+      margin-left: 64px;
       background-color: #fafafa;
       border-radius: 6px;
-      padding: 16px 22px;
+      padding: 14px 20px;
     }
 
     body.dark-mode .cd-verdict-box {
@@ -3338,6 +3268,10 @@
                     <span class="cd-kv-value" id="cdReviewerName">roldan.m@</span>
                   </div>
                   <div class="cd-kv-row">
+                    <span class="cd-kv-label">Review Time Start:</span>
+                    <span class="cd-kv-value" id="cdReviewTimeStart">2026-12-04 15:46:48</span>
+                  </div>
+                  <div class="cd-kv-row">
                     <span class="cd-kv-label">Review Time:</span>
                     <span class="cd-kv-value" id="cdReviewTime">2026-12-04 15:47:10</span>
                   </div>
@@ -3417,8 +3351,8 @@
 
                 <div class="cd-text-row">
                   <div class="cd-text-gutter" aria-hidden="true">
-                    <span>H</span>
-                    <span>T</span>
+                    <span>Title</span>
+                    <span>Content</span>
                   </div>
                   <div class="cd-text-box">
                     <div class="cd-text-header-block" id="cdTextHeader">
@@ -3426,19 +3360,6 @@
                       <span>#WinMoFlexMo</span>
                     </div>
                     <div class="cd-text-body-block" id="cdTextBody">#WinMoFlexMo</div>
-                  </div>
-                </div>
-
-                <!-- Collapsible Context Section -->
-                <div class="cd-context-section" id="cdContextSection">
-                  <button type="button" class="cd-context-toggle" id="cdContextToggle" aria-expanded="true">
-                    <span>Context</span>
-                    <svg class="cd-context-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  </button>
-                  <div class="cd-context-body">
-                    <div class="cd-context-branch" id="cdContextText">Tara baka simula natu ng bigayan #WinMoFlexMo #WinMoFlexMo</div>
                   </div>
                 </div>
 
@@ -3718,6 +3639,7 @@
       const cdUserAvatar = document.getElementById('cdUserAvatar');
       const cdReviewerId = document.getElementById('cdReviewerId');
       const cdReviewerName = document.getElementById('cdReviewerName');
+      const cdReviewTimeStart = document.getElementById('cdReviewTimeStart');
       const cdReviewTime = document.getElementById('cdReviewTime');
       const cdAutoTextGroup = document.getElementById('cdAutoTextGroup');
       const cdAutoTextReqId = document.getElementById('cdAutoTextReqId');
@@ -3736,9 +3658,6 @@
       const cdTextCard = document.getElementById('cdTextCard');
       const cdTextHeader = document.getElementById('cdTextHeader');
       const cdTextBody = document.getElementById('cdTextBody');
-      const cdContextSection = document.getElementById('cdContextSection');
-      const cdContextToggle = document.getElementById('cdContextToggle');
-      const cdContextText = document.getElementById('cdContextText');
       const cdTextVerdicts = document.getElementById('cdTextVerdicts');
       const cdTextDecisionRow = document.getElementById('cdTextDecisionRow');
       const cdRemarkInput = document.getElementById('cdRemarkInput');
@@ -4996,6 +4915,7 @@
 
         cdReviewerId.textContent = sample.reviewerId;
         cdReviewerName.textContent = sample.reviewerName;
+        cdReviewTimeStart.textContent = formatNow();
         cdReviewTime.textContent = sample.reviewTime;
 
         cdAutoTextGroup.classList.toggle('hidden', !hasText);
@@ -5070,10 +4990,6 @@
         if (hasText) {
           cdTextHeader.innerHTML = sample.headerText ? `<span>${escapeHtml(sample.headerText)}</span>` : '<span>&nbsp;</span>';
           cdTextBody.textContent = sample.bodyText;
-          cdContextText.textContent = sample.contextText;
-
-          cdContextSection.classList.remove('collapsed');
-          cdContextToggle.setAttribute('aria-expanded', 'true');
         }
 
         // Reset text decision pills & remark
@@ -5119,6 +5035,7 @@
 
         cdReviewerId.textContent = '1896487219478691842';
         cdReviewerName.textContent = isFirstSample ? 'roldan.m@' : (item.publisher || 'roldan.m@');
+        cdReviewTimeStart.textContent = isFirstSample ? '2026-12-04 15:46:48' : item.publishTime;
         cdReviewTime.textContent = isFirstSample ? '2026-12-04 15:47:10' : item.publishTime;
 
         // Render Media & TEXT sections based on Content Type (Avatar = image-only, NickName = text-only)
@@ -5185,23 +5102,20 @@
           }
         }
 
-        // Render TEXT section (H + T + Context + Read-Only Verdicts) when applicable
+        // Render TEXT section (Title + Content + Read-Only Verdicts) when applicable
         if (hasText) {
           if (isFirstSample) {
             cdTextHeader.innerHTML = '<span>Tara baka simula natu ng bigayan</span><span>#WinMoFlexMo</span>';
             cdTextBody.textContent = '#WinMoFlexMo';
-            cdContextText.textContent = 'Tara baka simula natu ng bigayan #WinMoFlexMo #WinMoFlexMo';
           } else if (baseType === 'Comment' || isNickName) {
             const bodyText = isNickName ? (cdNickname.textContent || 'LuckySpinKing88') : (item.text || '10 Pacquiao Boxing Gloves');
             cdTextHeader.innerHTML = '<span>&nbsp;</span>';
             cdTextBody.textContent = bodyText;
-            cdContextText.textContent = bodyText;
           } else {
             const headerTitle = item.title || 'Tara baka simula natu ng bigayan';
             const bodyText = item.text || '#WinMoFlexMo';
             cdTextHeader.innerHTML = `<span>${escapeHtml(headerTitle)}</span><span>#WinMoFlexMo</span>`;
             cdTextBody.textContent = bodyText;
-            cdContextText.textContent = `${headerTitle} ${bodyText}`.trim();
           }
 
           cdTextVerdicts.innerHTML = `
@@ -5216,10 +5130,6 @@
               <span class="cd-verdict-danger">detail.bettingAdvertising</span>
             </li>
           `;
-
-          // Ensure Context starts expanded
-          cdContextSection.classList.remove('collapsed');
-          cdContextToggle.setAttribute('aria-expanded', 'true');
         }
 
         // Disable review-mode and switch views
@@ -5421,11 +5331,6 @@
         } else {
           returnToQueueDetailView();
         }
-      });
-
-      cdContextToggle.addEventListener('click', () => {
-        const collapsed = cdContextSection.classList.toggle('collapsed');
-        cdContextToggle.setAttribute('aria-expanded', String(!collapsed));
       });
 
       cdUserAvatarBox.addEventListener('click', () => {
