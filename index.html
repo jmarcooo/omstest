@@ -1360,8 +1360,8 @@
 
     .cd-grid {
       display: grid;
-      grid-template-columns: 295px minmax(0, 1fr);
-      gap: 14px;
+      grid-template-columns: 268px 295px minmax(0, 1fr);
+      gap: 12px;
       align-items: stretch;
       margin-top: 6px;
       flex: 1;
@@ -1369,8 +1369,18 @@
       overflow: hidden;
     }
 
+    .cd-grid.no-media,
+    .cd-grid.no-text {
+      grid-template-columns: 268px minmax(0, 1fr);
+    }
+
     .content-details-view.review-mode .cd-grid {
-      grid-template-columns: 295px minmax(0, 1fr) 260px;
+      grid-template-columns: 268px 295px minmax(0, 1fr) 284px;
+    }
+
+    .content-details-view.review-mode .cd-grid.no-media,
+    .content-details-view.review-mode .cd-grid.no-text {
+      grid-template-columns: 268px minmax(0, 1fr) 284px;
     }
 
     .cd-left-col {
@@ -1390,18 +1400,29 @@
       display: none;
     }
 
-    .cd-right-col {
+    .cd-media-col,
+    .cd-text-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
       min-width: 0;
       min-height: 0;
       height: 100%;
       overflow-y: auto;
       overflow-x: hidden;
-      padding-right: 4px;
-      padding-bottom: 16px;
       scrollbar-width: thin;
+    }
+
+    .cd-media-col.hidden,
+    .cd-text-col.hidden {
+      display: none;
+    }
+
+    .cd-media-col > .cd-media-card,
+    .cd-text-col > .cd-media-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
 
     .cd-decision-panel {
@@ -1423,24 +1444,211 @@
       height: 100%;
     }
 
-    .cd-global-actions {
+    .cd-radio-decision-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .cd-global-actions .cd-decision-btn {
-      width: 100%;
-      min-width: 0;
+    .cd-radio-option {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       height: 36px;
+      padding: 0 10px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-base);
+      background-color: var(--bg-card);
       font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-regular);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .cd-radio-option input[type="radio"] {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .cd-radio-option.approve input[type="radio"] {
+      accent-color: #22c55e;
+    }
+
+    .cd-radio-option.reject input[type="radio"] {
+      accent-color: #ef4444;
+    }
+
+    .cd-radio-option.approve:hover {
+      border-color: #86efac;
+      background-color: #f0fdf4;
+      color: #16a34a;
+    }
+
+    .cd-radio-option.approve.is-checked {
+      border-color: #22c55e;
+      background-color: #f0fdf4;
+      color: #15803d;
+    }
+
+    .cd-radio-option.reject:hover {
+      border-color: #fca5a5;
+      background-color: #fff2f2;
+      color: #dc2626;
+    }
+
+    .cd-radio-option.reject.is-checked {
+      border-color: #ef4444;
+      background-color: #fff2f2;
+      color: #dc2626;
+    }
+
+    body.dark-mode .cd-radio-option.approve.is-checked {
+      background-color: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
+
+    body.dark-mode .cd-radio-option.reject.is-checked {
+      background-color: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+    }
+
+    /* Nested Primary -> Secondary Reject Category Radio Tree */
+    .cd-reject-tree {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 8px 6px 6px 8px;
+      border-radius: 5px;
+      background-color: #fafafa;
+      border: 1px solid var(--border-light);
+      scrollbar-width: thin;
+    }
+
+    body.dark-mode .cd-reject-tree {
+      background-color: #252a36;
+    }
+
+    .cd-reject-tree.open {
+      display: flex;
+    }
+
+    .cd-reject-tree-heading {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .cd-primary-cat-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cd-primary-radio-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 7px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .cd-primary-radio-label:hover {
+      background-color: rgba(239, 68, 68, 0.06);
+    }
+
+    .cd-primary-radio-label.is-checked {
+      background-color: #fff2f2;
+      color: #dc2626;
       font-weight: 600;
     }
 
-    .cd-decision-divider {
-      height: 1px;
-      background-color: var(--border-lighter);
-      margin: 2px 0;
+    body.dark-mode .cd-primary-radio-label.is-checked {
+      background-color: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .cd-primary-radio-label input[type="radio"],
+    .cd-secondary-radio-label input[type="radio"] {
+      width: 13px;
+      height: 13px;
+      margin: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: #ef4444;
+    }
+
+    .cd-secondary-list {
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      margin-left: 12px;
+      padding-left: 10px;
+      border-left: 2px solid #fecaca;
+    }
+
+    body.dark-mode .cd-secondary-list {
+      border-left-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .cd-primary-cat-group.is-expanded .cd-secondary-list {
+      display: flex;
+    }
+
+    .cd-secondary-radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--text-regular);
+      cursor: pointer;
+      word-break: break-word;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .cd-secondary-radio-label:hover {
+      background-color: rgba(239, 68, 68, 0.06);
+      color: #dc2626;
+    }
+
+    .cd-secondary-radio-label.is-checked {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    body.dark-mode .cd-secondary-radio-label.is-checked {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    .cd-decision-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-lighter);
+      flex-shrink: 0;
     }
 
     .cd-info-card {
@@ -1480,17 +1688,17 @@
     .cd-decision-card .cd-info-card-body {
       flex: 1;
       min-height: 0;
-      padding: 14px 12px 12px;
-      gap: 14px;
-      overflow-y: auto;
+      padding: 12px;
+      gap: 10px;
+      overflow: hidden;
     }
 
     .cd-kv-row {
       display: grid;
-      grid-template-columns: 104px 1fr;
+      grid-template-columns: 100px 1fr;
       column-gap: 6px;
       align-items: baseline;
-      font-size: 10.8px;
+      font-size: 10.6px;
       line-height: 1.3;
     }
 
@@ -1689,63 +1897,80 @@
       color: var(--primary);
     }
 
-    .cd-pictures-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .cd-media-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cd-media-nav-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid var(--border-base);
+      background: var(--bg-card);
+      color: var(--text-regular);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+      transition: all 0.14s ease;
+    }
+
+    .cd-media-nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--tag-bg);
+    }
+
+    .cd-media-stage-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 10px;
+      flex: 1;
+      min-height: 0;
     }
 
-    .cd-pictures-grid.single-item {
-      grid-template-columns: minmax(0, 240px);
-    }
-
-    .cd-pic-card {
-      width: 100%;
+    .cd-stage-card {
+      width: 212px;
+      max-width: 100%;
       background-color: var(--bg-card);
       border: 1.5px solid var(--border-light);
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.055);
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       overflow: hidden;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+      transition: border-color 0.16s ease;
     }
 
-    .cd-pic-card.is-selected {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2), 0 4px 10px rgba(0, 0, 0, 0.08);
+    .cd-stage-card.is-approved {
+      border-color: #86efac;
     }
 
-    .cd-pic-card.is-approved:not(.is-selected) {
-      border-color: #bbf7d0;
+    .cd-stage-card.is-rejected {
+      border-color: #fca5a5;
     }
 
-    .cd-pic-card.is-rejected:not(.is-selected) {
-      border-color: #fecaca;
-    }
-
-    .cd-pic-img-wrap {
+    .cd-stage-9x16 {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      height: auto;
+      aspect-ratio: 9 / 16;
       overflow: hidden;
-      background: #1b1533;
+      background: #0f172a;
       cursor: zoom-in;
       position: relative;
     }
 
-    .cd-pictures-grid.single-item .cd-pic-img-wrap {
-      aspect-ratio: 1 / 1;
-      height: auto;
-    }
-
     .cd-pic-index-badge {
       position: absolute;
-      left: 6px;
-      top: 6px;
-      padding: 1px 5px;
-      border-radius: 3px;
-      background: rgba(15, 23, 42, 0.68);
+      left: 7px;
+      top: 7px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.72);
       color: #ffffff;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.2px;
       z-index: 2;
@@ -1760,23 +1985,116 @@
       transition: transform 0.2s ease;
     }
 
-    .cd-pic-img-wrap:hover .cd-pic-img {
-      transform: scale(1.03);
+    .cd-stage-9x16:hover .cd-pic-img {
+      transform: scale(1.02);
+    }
+
+    .cd-thumb-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cd-thumb-strip.hidden {
+      display: none;
+    }
+
+    .cd-thumb-item {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid var(--border-light);
+      background: #0f172a;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .cd-thumb-item:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    .cd-thumb-item.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.22);
+    }
+
+    .cd-thumb-item.is-approved:not(.active) {
+      border-color: #86efac;
+    }
+
+    .cd-thumb-item.is-rejected:not(.active) {
+      border-color: #fca5a5;
+    }
+
+    .cd-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cd-thumb-num {
+      position: absolute;
+      left: 3px;
+      bottom: 2px;
+      padding: 0 3px;
+      border-radius: 2px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.3;
+      pointer-events: none;
+    }
+
+    .cd-thumb-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+
+    .cd-thumb-dot.pass {
+      background-color: #22c55e;
+    }
+
+    .cd-thumb-dot.warn {
+      background-color: #f59e0b;
+    }
+
+    .cd-thumb-dot.danger {
+      background-color: #ef4444;
     }
 
     .cd-pic-verdicts {
-      padding: 7px 9px 8px 10px;
-      background-color: var(--bg-card);
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background-color: #fafafa;
+      border: 1px solid var(--border-lighter);
+    }
+
+    body.dark-mode .cd-pic-verdicts {
+      background-color: #252a36;
     }
 
     .cd-pic-verdicts .cd-timeline {
-      gap: 5px;
+      gap: 6px;
     }
 
     .cd-pic-verdicts .cd-timeline-item {
       padding-left: 16px;
-      font-size: 10.5px;
-      line-height: 1.3;
+      font-size: 11px;
+      line-height: 1.35;
     }
 
     .cd-pic-verdicts .cd-timeline-dot {
@@ -1795,13 +2113,9 @@
       display: none;
     }
 
-    .cd-pictures-grid.video-mode {
-      grid-template-columns: minmax(0, 360px);
-    }
-
     .cd-video-wrap {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 9 / 16;
       position: relative;
       overflow: hidden;
       background: #0f172a;
@@ -2222,16 +2536,16 @@
 
     .cd-remark-textarea {
       width: 100%;
-      height: 100px;
-      padding: 8px 10px;
+      height: 68px;
+      padding: 7px 9px;
       border: 1px solid var(--border-base);
       border-radius: 4px;
       background-color: var(--bg-card);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.45;
-      resize: vertical;
+      resize: none;
       outline: none;
       transition: border-color 0.2s ease;
     }
@@ -2244,8 +2558,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: auto;
-      padding-top: 12px;
     }
 
     .cd-btn-submit-exit {
@@ -2310,7 +2622,7 @@
       color: var(--text-secondary);
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1120px) {
       body.in-content-details,
       body.in-content-details .app-shell,
       body.in-content-details .main-container,
@@ -2321,18 +2633,22 @@
       }
 
       .cd-grid,
-      .content-details-view.review-mode .cd-grid {
+      .cd-grid.no-media,
+      .cd-grid.no-text,
+      .content-details-view.review-mode .cd-grid,
+      .content-details-view.review-mode .cd-grid.no-media,
+      .content-details-view.review-mode .cd-grid.no-text {
         grid-template-columns: 1fr;
         overflow: visible;
       }
 
       .cd-left-col,
-      .cd-right-col,
+      .cd-media-col,
+      .cd-text-col,
       .cd-decision-panel {
         position: static;
         height: auto;
         overflow: visible;
-        padding-right: 0;
       }
     }
 
@@ -3363,8 +3679,8 @@
             <span class="cd-banner-timer review-only" id="cdBannerTimer" aria-label="Review timer">4:44</span>
           </div>
 
-          <!-- Two-Column Content Details Grid -->
-          <div class="cd-grid">
+          <!-- Four-Column Content Details Grid -->
+          <div class="cd-grid" id="cdGrid">
             <!-- Left Column: Content Info, User Info, Moderation Info, Automated Review Info -->
             <div class="cd-left-col">
               <!-- Content Info Card -->
@@ -3491,21 +3807,34 @@
               </section>
             </div>
 
-            <!-- Middle Column (Scrollable): Media & TEXT -->
-            <div class="cd-right-col" id="cdMiddleCol">
-              <!-- Media Card (up to 9 pictures or Video) -->
+            <!-- Column 2: Media (9:16 main viewer + small square thumbnails) -->
+            <div class="cd-media-col" id="cdMediaCol">
               <section class="cd-media-card" id="cdMediaCard" aria-label="Media">
                 <div class="cd-media-header-row">
                   <div class="cd-media-title-group">
                     <h2 class="cd-section-heading">Media</h2>
                     <span class="cd-media-count-pill" id="cdMediaCountPill">9 items</span>
                   </div>
+                  <div class="cd-media-nav-group" id="cdMediaNavGroup">
+                    <button type="button" class="cd-media-nav-btn" id="cdMediaPrevBtn" title="Previous image" aria-label="Previous image">&lsaquo;</button>
+                    <button type="button" class="cd-media-nav-btn" id="cdMediaNextBtn" title="Next image" aria-label="Next image">&rsaquo;</button>
+                  </div>
                 </div>
 
-                <div class="cd-pictures-grid" id="cdPicturesGrid"></div>
+                <div class="cd-media-stage-box" id="cdMediaStageBox">
+                  <div class="cd-stage-card" id="cdStageCard">
+                    <div id="cdStageMount"></div>
+                  </div>
+                  <div class="cd-thumb-strip" id="cdThumbStrip" aria-label="Media thumbnails"></div>
+                  <div class="cd-pic-verdicts" id="cdMediaVerdictsWrap">
+                    <ul class="cd-timeline" id="cdMediaVerdicts"></ul>
+                  </div>
+                </div>
               </section>
+            </div>
 
-              <!-- TEXT Card -->
+            <!-- Column 3: TEXT (Side-by-side with Media) -->
+            <div class="cd-text-col" id="cdTextCol">
               <section class="cd-media-card" id="cdTextCard" aria-label="Text">
                 <h2 class="cd-section-heading">TEXT</h2>
 
@@ -3541,26 +3870,38 @@
               </section>
             </div>
 
-            <!-- Third Column (Sticky): Global Moderation Decision -->
+            <!-- Column 4 (Sticky): Redesigned Radio Moderation Decision -->
             <aside class="cd-decision-panel review-only is-flex" id="cdDecisionPanel" aria-label="Moderation Decision">
               <section class="cd-info-card cd-decision-card">
                 <div class="cd-info-card-header">Moderation Decision</div>
                 <div class="cd-info-card-body">
-                  <div class="cd-global-actions" id="cdGlobalDecisionRow">
-                    <button type="button" class="cd-decision-btn approve" data-global-action="approve">Approve</button>
-                    <button type="button" class="cd-decision-btn reject" data-global-action="reject">Reject</button>
+                  <div class="cd-radio-decision-group" id="cdGlobalDecisionRow" role="radiogroup" aria-label="Moderation Decision">
+                    <label class="cd-radio-option approve" id="cdApproveRadioLabel">
+                      <input type="radio" name="globalDecision" value="approve" id="cdApproveRadio" />
+                      <span>Approve</span>
+                    </label>
+                    <label class="cd-radio-option reject" id="cdRejectRadioLabel">
+                      <input type="radio" name="globalDecision" value="reject" id="cdRejectRadio" />
+                      <span>Reject</span>
+                    </label>
                   </div>
 
-                  <div class="cd-decision-divider" aria-hidden="true"></div>
-
-                  <div class="cd-remark-section" id="cdRemarkSection">
-                    <label class="cd-remark-label" for="cdRemarkInput">Remark</label>
-                    <textarea class="cd-remark-textarea" id="cdRemarkInput" placeholder="Optional moderator note..." aria-label="Remark"></textarea>
+                  <!-- Nested Primary -> Secondary Reject Category Sub-Radios -->
+                  <div class="cd-reject-tree" id="cdRejectTree" aria-label="Reject Reason Categories">
+                    <div class="cd-reject-tree-heading">Primary Category</div>
+                    <div id="cdRejectTreeList"></div>
                   </div>
 
-                  <div class="cd-submit-bar">
-                    <button type="button" class="cd-btn-submit-exit" id="cdSubmitExitBtn">Submit &amp; Exit</button>
-                    <button type="button" class="cd-btn-submit-next" id="cdSubmitNextBtn">Submit &amp; Next</button>
+                  <div class="cd-decision-bottom">
+                    <div class="cd-remark-section" id="cdRemarkSection">
+                      <label class="cd-remark-label" for="cdRemarkInput">Remark</label>
+                      <textarea class="cd-remark-textarea" id="cdRemarkInput" placeholder="Optional moderator note..." aria-label="Remark"></textarea>
+                    </div>
+
+                    <div class="cd-submit-bar">
+                      <button type="button" class="cd-btn-submit-exit" id="cdSubmitExitBtn">Submit &amp; Exit</button>
+                      <button type="button" class="cd-btn-submit-next" id="cdSubmitNextBtn">Submit &amp; Next</button>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -3816,15 +4157,29 @@
       const cdAutoImgReqId = document.getElementById('cdAutoImgReqId');
       const cdAutoImgBizId = document.getElementById('cdAutoImgBizId');
       const cdAutoMediaType = document.getElementById('cdAutoMediaType');
+      const cdGrid = document.getElementById('cdGrid');
+      const cdMediaCol = document.getElementById('cdMediaCol');
       const cdMediaCard = document.getElementById('cdMediaCard');
-      const cdMiddleCol = document.getElementById('cdMiddleCol');
       const cdMediaCountPill = document.getElementById('cdMediaCountPill');
-      const cdPicturesGrid = document.getElementById('cdPicturesGrid');
+      const cdMediaNavGroup = document.getElementById('cdMediaNavGroup');
+      const cdMediaPrevBtn = document.getElementById('cdMediaPrevBtn');
+      const cdMediaNextBtn = document.getElementById('cdMediaNextBtn');
+      const cdStageCard = document.getElementById('cdStageCard');
+      const cdStageMount = document.getElementById('cdStageMount');
+      const cdThumbStrip = document.getElementById('cdThumbStrip');
+      const cdMediaVerdicts = document.getElementById('cdMediaVerdicts');
+      const cdTextCol = document.getElementById('cdTextCol');
       const cdTextCard = document.getElementById('cdTextCard');
       const cdTextHeader = document.getElementById('cdTextHeader');
       const cdTextBody = document.getElementById('cdTextBody');
       const cdTextVerdicts = document.getElementById('cdTextVerdicts');
       const cdGlobalDecisionRow = document.getElementById('cdGlobalDecisionRow');
+      const cdApproveRadioLabel = document.getElementById('cdApproveRadioLabel');
+      const cdApproveRadio = document.getElementById('cdApproveRadio');
+      const cdRejectRadioLabel = document.getElementById('cdRejectRadioLabel');
+      const cdRejectRadio = document.getElementById('cdRejectRadio');
+      const cdRejectTree = document.getElementById('cdRejectTree');
+      const cdRejectTreeList = document.getElementById('cdRejectTreeList');
       const cdRemarkInput = document.getElementById('cdRemarkInput');
       const cdSubmitExitBtn = document.getElementById('cdSubmitExitBtn');
       const cdSubmitNextBtn = document.getElementById('cdSubmitNextBtn');
@@ -4697,48 +5052,20 @@
         ];
       }
 
-      function buildVideoMediaCardHtml(item, idx, isReviewMode) {
-        const autoDot = item.autoType === 'pass' ? 'pass' : 'warn';
-        const autoCls = item.autoType === 'pass' ? 'cd-verdict-pass' : 'cd-verdict-warn';
+      function buildVideoStageHtml(item) {
         const duration = Number(item.duration) || 18;
-        const primaryItemHtml = isReviewMode
-          ? `
-              <li class="cd-timeline-item cd-pic-primary-item">
-                <span class="cd-timeline-dot neutral" aria-hidden="true"></span>
-                <span class="cd-verdict-prefix">&#21021;&#23457;</span>
-                <span class="cd-pic-primary-status"></span>
-              </li>
-            `
-          : `
-              <li class="cd-timeline-item">
-                <span class="cd-timeline-dot danger" aria-hidden="true"></span>
-                <span class="cd-verdict-prefix">&#21021;&#23457;</span><span class="cd-verdict-danger">detail.bettingAdvertising</span>
-              </li>
-            `;
-
         return `
-          <div class="cd-pic-card" data-media-index="${idx}">
-            <div class="cd-video-wrap" data-video-duration="${duration}">
-              <span class="cd-pic-index-badge">VIDEO</span>
-              <img src="${escapeHtml(item.src)}" alt="Video preview" class="cd-video-poster" />
-              <button type="button" class="cd-video-play-btn" aria-label="Play video" aria-pressed="false">
-                ${VIDEO_PLAY_ICON_SVG}
-              </button>
-              <div class="cd-video-controls">
-                <span class="cd-video-time">00:00 / ${formatVideoTime(duration)}</span>
-                <div class="cd-video-progress">
-                  <div class="cd-video-progress-fill"></div>
-                </div>
+          <div class="cd-video-wrap" data-video-duration="${duration}">
+            <span class="cd-pic-index-badge">VIDEO</span>
+            <img src="${escapeHtml(item.src)}" alt="Video preview" class="cd-video-poster" />
+            <button type="button" class="cd-video-play-btn" aria-label="Play video" aria-pressed="false">
+              ${VIDEO_PLAY_ICON_SVG}
+            </button>
+            <div class="cd-video-controls">
+              <span class="cd-video-time">00:00 / ${formatVideoTime(duration)}</span>
+              <div class="cd-video-progress">
+                <div class="cd-video-progress-fill"></div>
               </div>
-            </div>
-            <div class="cd-pic-verdicts">
-              <ul class="cd-timeline">
-                <li class="cd-timeline-item">
-                  <span class="cd-timeline-dot ${autoDot}" aria-hidden="true"></span>
-                  <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="${autoCls}">${escapeHtml(item.autoText)}</span>
-                </li>
-                ${primaryItemHtml}
-              </ul>
             </div>
           </div>
         `;
@@ -4800,7 +5127,9 @@
         queueName: 'BP_Comment_Review',
         taskIndex: 0,
         mediaItems: [],
+        activeMediaIndex: 0,
         globalDecision: null, // 'approve' | 'reject' | null
+        selectedPrimaryCategory: '',
         rejectReason: ''
       };
 
@@ -4809,17 +5138,116 @@
         index: 0
       };
 
-      function applyMediaCardDecision(cardEl, decision, rejectReason) {
-        cardEl.classList.toggle('is-approved', decision === 'approve');
-        cardEl.classList.toggle('is-rejected', decision === 'reject');
-        const li = cardEl.querySelector('.cd-pic-primary-item');
-        if (!li) return;
-        const dot = li.querySelector('.cd-timeline-dot');
-        const statusEl = li.querySelector('.cd-pic-primary-status');
-        if (!dot || !statusEl) return;
-        dot.className = 'cd-timeline-dot ' + (decision === 'approve' ? 'pass' : decision === 'reject' ? 'danger' : 'neutral');
-        statusEl.className = 'cd-pic-primary-status ' + (decision === 'approve' ? 'cd-verdict-pass' : decision === 'reject' ? 'cd-verdict-danger' : '');
-        statusEl.textContent = decision === 'approve' ? 'PASS' : decision === 'reject' ? (rejectReason || 'Rejected') : '';
+      function renderActiveMediaVerdicts() {
+        const items = reviewModeState.mediaItems || [];
+        const active = items[reviewModeState.activeMediaIndex];
+        if (!active) {
+          cdMediaVerdicts.innerHTML = '';
+          return;
+        }
+        const autoDot = active.autoType === 'pass' ? 'pass' : 'warn';
+        const autoCls = active.autoType === 'pass' ? 'cd-verdict-pass' : 'cd-verdict-warn';
+        let primaryDot = 'neutral';
+        let primaryCls = '';
+        let primaryText = '';
+
+        if (reviewModeState.mode === 'readonly') {
+          primaryDot = 'danger';
+          primaryCls = 'cd-verdict-danger';
+          primaryText = 'detail.bettingAdvertising';
+        } else if (reviewModeState.globalDecision === 'approve') {
+          primaryDot = 'pass';
+          primaryCls = 'cd-verdict-pass';
+          primaryText = 'PASS';
+        } else if (reviewModeState.globalDecision === 'reject') {
+          primaryDot = 'danger';
+          primaryCls = 'cd-verdict-danger';
+          primaryText = reviewModeState.rejectReason || 'Rejected';
+        }
+
+        cdMediaVerdicts.innerHTML = `
+          <li class="cd-timeline-item">
+            <span class="cd-timeline-dot ${autoDot}" aria-hidden="true"></span>
+            <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="${autoCls}">${escapeHtml(active.autoText)}</span>
+          </li>
+          <li class="cd-timeline-item cd-pic-primary-item">
+            <span class="cd-timeline-dot ${primaryDot}" aria-hidden="true"></span>
+            <span class="cd-verdict-prefix">&#21021;&#23457;</span><span class="cd-pic-primary-status ${primaryCls}">${escapeHtml(primaryText)}</span>
+          </li>
+        `;
+      }
+
+      function renderMediaGalleryView() {
+        stopVideoPreview();
+        videoPreviewState = { playing: false, elapsed: 0, duration: 18 };
+        const items = reviewModeState.mediaItems || [];
+        const total = items.length;
+        if (total === 0) {
+          cdStageMount.innerHTML = '';
+          cdThumbStrip.innerHTML = '';
+          cdThumbStrip.classList.add('hidden');
+          cdMediaNavGroup.style.display = 'none';
+          cdMediaVerdicts.innerHTML = '';
+          return;
+        }
+
+        const idx = Math.max(0, Math.min(reviewModeState.activeMediaIndex, total - 1));
+        reviewModeState.activeMediaIndex = idx;
+        const active = items[idx];
+        const isVideo = Boolean(active.isVideo);
+
+        cdMediaNavGroup.style.display = !isVideo && total > 1 ? 'inline-flex' : 'none';
+        cdMediaCountPill.textContent = isVideo
+          ? '1 video'
+          : (total > 1 ? `${idx + 1} / ${total} items` : '1 item');
+
+        cdStageCard.classList.toggle('is-approved', reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'approve');
+        cdStageCard.classList.toggle('is-rejected', reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'reject');
+
+        if (isVideo) {
+          cdStageMount.innerHTML = buildVideoStageHtml(active);
+          cdThumbStrip.innerHTML = '';
+          cdThumbStrip.classList.add('hidden');
+        } else {
+          cdStageMount.innerHTML = `
+            <div class="cd-stage-9x16" data-lightbox-index="${idx}">
+              <span class="cd-pic-index-badge">#${idx + 1}</span>
+              <img src="${escapeHtml(active.src)}" alt="Media item ${idx + 1}" class="cd-pic-img" />
+            </div>
+          `;
+          if (total > 1) {
+            cdThumbStrip.classList.remove('hidden');
+            cdThumbStrip.innerHTML = items.map((m, i) => {
+              const dotCls = reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'approve'
+                ? 'pass'
+                : reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'reject'
+                  ? 'danger'
+                  : (m.autoType === 'pass' ? 'pass' : 'warn');
+              const stateCls = reviewModeState.mode === 'review'
+                ? (reviewModeState.globalDecision === 'approve' ? ' is-approved' : reviewModeState.globalDecision === 'reject' ? ' is-rejected' : '')
+                : '';
+              return `
+                <button type="button" class="cd-thumb-item${i === idx ? ' active' : ''}${stateCls}" data-thumb-index="${i}" title="View image #${i + 1}" aria-label="View image #${i + 1}">
+                  <img src="${escapeHtml(m.src)}" alt="Thumbnail ${i + 1}" class="cd-thumb-img" />
+                  <span class="cd-thumb-num">#${i + 1}</span>
+                  <span class="cd-thumb-dot ${dotCls}" aria-hidden="true"></span>
+                </button>
+              `;
+            }).join('');
+          } else {
+            cdThumbStrip.innerHTML = '';
+            cdThumbStrip.classList.add('hidden');
+          }
+        }
+
+        renderActiveMediaVerdicts();
+      }
+
+      function selectActiveMedia(idx) {
+        const total = (reviewModeState.mediaItems || []).length;
+        if (total === 0) return;
+        reviewModeState.activeMediaIndex = ((idx % total) + total) % total;
+        renderMediaGalleryView();
       }
 
       function updateReviewTextVerdictUI(decision, extraNote) {
@@ -4840,28 +5268,88 @@
         `;
       }
 
+      function syncRejectTreeUI() {
+        const isReject = reviewModeState.globalDecision === 'reject';
+        cdApproveRadio.checked = reviewModeState.globalDecision === 'approve';
+        cdRejectRadio.checked = isReject;
+        cdApproveRadioLabel.classList.toggle('is-checked', reviewModeState.globalDecision === 'approve');
+        cdRejectRadioLabel.classList.toggle('is-checked', isReject);
+        cdRejectTree.classList.toggle('open', isReject);
+
+        cdRejectTreeList.querySelectorAll('.cd-primary-cat-group').forEach(group => {
+          const cat = group.dataset.primaryCategory;
+          const isSelectedPrimary = isReject && cat === reviewModeState.selectedPrimaryCategory;
+          group.classList.toggle('is-expanded', isSelectedPrimary);
+          const primaryLabel = group.querySelector('.cd-primary-radio-label');
+          const primaryInput = group.querySelector('input[name="rejectPrimary"]');
+          if (primaryLabel) primaryLabel.classList.toggle('is-checked', isSelectedPrimary);
+          if (primaryInput) primaryInput.checked = isSelectedPrimary;
+
+          group.querySelectorAll('.cd-secondary-radio-label').forEach(secLabel => {
+            const secInput = secLabel.querySelector('input[name="rejectSecondary"]');
+            const isSelectedSec = isSelectedPrimary && secInput && secInput.value === reviewModeState.rejectReason;
+            secLabel.classList.toggle('is-checked', isSelectedSec);
+            if (secInput) secInput.checked = isSelectedSec;
+          });
+        });
+      }
+
+      function renderRejectReasonTree() {
+        cdRejectTreeList.innerHTML = Object.entries(REJECT_REASON_TREE).map(([category, secondaries], pIdx) => {
+          const secHtml = secondaries.map((sec, sIdx) => `
+            <label class="cd-secondary-radio-label">
+              <input type="radio" name="rejectSecondary" value="${escapeHtml(sec)}" data-primary="${escapeHtml(category)}" id="rejectSec_${pIdx}_${sIdx}" />
+              <span>${escapeHtml(sec)}</span>
+            </label>
+          `).join('');
+          return `
+            <div class="cd-primary-cat-group" data-primary-category="${escapeHtml(category)}">
+              <label class="cd-primary-radio-label">
+                <input type="radio" name="rejectPrimary" value="${escapeHtml(category)}" id="rejectPrim_${pIdx}" />
+                <span>${escapeHtml(category)}</span>
+              </label>
+              <div class="cd-secondary-list" role="radiogroup" aria-label="${escapeHtml(category)} secondary categories">
+                ${secHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
       function applyGlobalDecision(decision, rejectReason = '', silent = false) {
         reviewModeState.globalDecision = decision;
-        reviewModeState.rejectReason = decision === 'reject' ? rejectReason : '';
+        if (decision !== 'reject') {
+          reviewModeState.selectedPrimaryCategory = '';
+          reviewModeState.rejectReason = '';
+        } else {
+          reviewModeState.rejectReason = rejectReason;
+        }
 
-        // Update all Media cards globally
-        cdPicturesGrid.querySelectorAll('.cd-pic-card').forEach(cardEl => {
-          applyMediaCardDecision(cardEl, decision, rejectReason);
+        // Update Media stage & thumbnails globally
+        cdStageCard.classList.toggle('is-approved', decision === 'approve');
+        cdStageCard.classList.toggle('is-rejected', decision === 'reject');
+        cdThumbStrip.querySelectorAll('.cd-thumb-item').forEach((thumb, i) => {
+          thumb.classList.toggle('is-approved', decision === 'approve');
+          thumb.classList.toggle('is-rejected', decision === 'reject');
+          const dot = thumb.querySelector('.cd-thumb-dot');
+          if (dot) {
+            const m = reviewModeState.mediaItems[i];
+            dot.className = 'cd-thumb-dot ' + (decision === 'approve' ? 'pass' : decision === 'reject' ? 'danger' : (m && m.autoType === 'pass' ? 'pass' : 'warn'));
+          }
         });
+        renderActiveMediaVerdicts();
 
         // Update TEXT verdicts globally
         updateReviewTextVerdictUI(decision, rejectReason);
 
-        // Update Column 3 global buttons
-        cdGlobalDecisionRow.querySelectorAll('.cd-decision-btn').forEach(btn => {
-          btn.classList.toggle('selected', btn.dataset.globalAction === decision);
-        });
+        // Sync Column 4 radios & nested Primary/Secondary tree
+        syncRejectTreeUI();
 
         if (!silent && decision) {
           if (decision === 'approve') {
             showToast('Approved all fields (Media & Text)');
-          } else {
-            showToast(`Rejected all fields (${rejectReason || 'Rejected'})`);
+          } else if (rejectReason) {
+            showToast(`Rejected all fields (${rejectReason})`);
           }
         }
       }
@@ -5049,7 +5537,9 @@
           queueName,
           taskIndex: taskIdx,
           mediaItems,
+          activeMediaIndex: 0,
           globalDecision: null,
+          selectedPrimaryCategory: '',
           rejectReason: ''
         };
 
@@ -5078,60 +5568,29 @@
           cdAutoMediaType.textContent = isVideo ? 'VIDEO' : 'IMAGE';
         }
 
-        // Show or hide Media card based on whether this task contains images or video
+        // Show or hide Media Column & TEXT Column cleanly (side-by-side when both present)
+        cdMediaCol.classList.toggle('hidden', !hasMedia);
         cdMediaCard.classList.toggle('hidden', !hasMedia);
-        cdPicturesGrid.classList.toggle('video-mode', isVideo);
-        cdPicturesGrid.classList.toggle('single-item', !isVideo && mediaItems.length === 1);
-
-        if (!hasMedia) {
-          cdPicturesGrid.innerHTML = '';
-          lightboxState.items = [];
-        } else if (isVideo) {
-          cdMediaCountPill.textContent = '1 video';
-          cdPicturesGrid.innerHTML = buildVideoMediaCardHtml(mediaItems[0], 0, true);
-          lightboxState.items = [];
-        } else {
-          cdMediaCountPill.textContent = `${mediaItems.length} ${mediaItems.length === 1 ? 'item' : 'items'}`;
-          cdPicturesGrid.innerHTML = mediaItems.map((m, idx) => {
-            const autoDot = m.autoType === 'pass' ? 'pass' : 'warn';
-            const autoCls = m.autoType === 'pass' ? 'cd-verdict-pass' : 'cd-verdict-warn';
-            return `
-              <div class="cd-pic-card" data-media-index="${idx}">
-                <div class="cd-pic-img-wrap" data-lightbox-index="${idx}">
-                  <span class="cd-pic-index-badge">#${idx + 1}</span>
-                  <img src="${escapeHtml(m.src)}" alt="Media item ${idx + 1}" class="cd-pic-img" />
-                </div>
-                <div class="cd-pic-verdicts">
-                  <ul class="cd-timeline">
-                    <li class="cd-timeline-item">
-                      <span class="cd-timeline-dot ${autoDot}" aria-hidden="true"></span>
-                      <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="${autoCls}">${escapeHtml(m.autoText)}</span>
-                    </li>
-                    <li class="cd-timeline-item cd-pic-primary-item">
-                      <span class="cd-timeline-dot neutral" aria-hidden="true"></span>
-                      <span class="cd-verdict-prefix">&#21021;&#23457;</span>
-                      <span class="cd-pic-primary-status"></span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          lightboxState.items = mediaItems.map((m, idx) => ({
-            src: m.src,
-            title: `Media #${idx + 1} — ${sample.contentId}`
-          }));
-        }
-
-        // Show or hide TEXT section (Avatar is image-only; Nickname is text-only)
+        cdTextCol.classList.toggle('hidden', !hasText);
         cdTextCard.classList.toggle('hidden', !hasText);
+        cdGrid.classList.toggle('no-media', !hasMedia);
+        cdGrid.classList.toggle('no-text', !hasText);
+
+        lightboxState.items = (!hasMedia || isVideo)
+          ? []
+          : mediaItems.map((m, idx) => ({
+              src: m.src,
+              title: `Media #${idx + 1} — ${sample.contentId}`
+            }));
+
+        renderMediaGalleryView();
+
         if (hasText) {
           cdTextHeader.innerHTML = sample.headerText ? `<span>${escapeHtml(sample.headerText)}</span>` : '<span>&nbsp;</span>';
           cdTextBody.textContent = sample.bodyText;
         }
 
-        // Reset global moderation decision & remark
+        // Reset global moderation decision radios & remark
         applyGlobalDecision(null, '', true);
         cdRemarkInput.value = '';
 
@@ -5144,7 +5603,8 @@
         setBreadcrumbForView(false);
         startReviewTimer(284);
         window.scrollTo({ top: 0 });
-        cdMiddleCol.scrollTop = 0;
+        cdMediaCol.scrollTop = 0;
+        cdTextCol.scrollTop = 0;
       }
 
       function openContentDetailsView(itemNo) {
@@ -5157,7 +5617,6 @@
 
         state.currentView = 'content-details';
         state.selectedDetailItem = item;
-        reviewModeState.mode = 'readonly';
 
         const queueMeta = QUEUE_DATA.find(q => q.queueName === state.activeQueueName);
         const contentType = resolveContentType(state.activeQueueName, queueMeta ? queueMeta.queueType : 'Dynamic');
@@ -5193,56 +5652,54 @@
         const hasMedia = isVideo || picCount > 0;
         const hasText = !isAvatar;
 
-        cdMediaCard.classList.toggle('hidden', !hasMedia);
-        cdTextCard.classList.toggle('hidden', !hasText);
-        cdPicturesGrid.classList.toggle('video-mode', isVideo);
-        cdPicturesGrid.classList.toggle('single-item', !isVideo && picCount === 1);
-        cdPicturesGrid.innerHTML = '';
-        lightboxState.items = [];
-
+        const readonlyMediaItems = [];
         if (isVideo) {
-          cdMediaCountPill.textContent = '1 video';
-          cdPicturesGrid.innerHTML = buildVideoMediaCardHtml(
-            {
-              isVideo: true,
-              src: item.no % 2 === 1 ? 'assets/fishing-arcade.jpg' : 'assets/slot-win.jpg',
-              duration: Number(item.videoDuration) || 18,
-              autoType: 'warn',
-              autoText: 'ad APPjietuguanggao shoujijiepingguanggao'
-            },
-            0,
-            false
-          );
-        } else if (picCount > 0) {
-          cdMediaCountPill.textContent = `${picCount} ${picCount === 1 ? 'item' : 'items'}`;
+          readonlyMediaItems.push({
+            isVideo: true,
+            src: item.no % 2 === 1 ? 'assets/fishing-arcade.jpg' : 'assets/slot-win.jpg',
+            duration: Number(item.videoDuration) || 18,
+            autoType: 'warn',
+            autoText: 'ad APPjietuguanggao shoujijiepingguanggao'
+          });
+        } else {
           for (let i = 0; i < picCount; i++) {
             const src = isAvatar
               ? MEDIA_GALLERY_ITEMS[(i + 1) % MEDIA_GALLERY_ITEMS.length].src
               : (i === 0 ? 'assets/slot-win.jpg' : MEDIA_GALLERY_ITEMS[i % MEDIA_GALLERY_ITEMS.length].src);
-            lightboxState.items.push({ src, title: `Media #${i + 1} — ${cdContentId.textContent}` });
-            const card = document.createElement('div');
-            card.className = 'cd-pic-card';
-            card.innerHTML = `
-              <div class="cd-pic-img-wrap" data-lightbox-index="${i}">
-                <span class="cd-pic-index-badge">#${i + 1}</span>
-                <img src="${src}" alt="Uploaded media item ${i + 1}" class="cd-pic-img" />
-              </div>
-              <div class="cd-pic-verdicts">
-                <ul class="cd-timeline">
-                  <li class="cd-timeline-item">
-                    <span class="cd-timeline-dot warn" aria-hidden="true"></span>
-                    <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="cd-verdict-warn">ad APPjietuguanggao shoujijiepingguanggao</span>
-                  </li>
-                  <li class="cd-timeline-item">
-                    <span class="cd-timeline-dot danger" aria-hidden="true"></span>
-                    <span class="cd-verdict-prefix">&#21021;&#23457;</span><span class="cd-verdict-danger">detail.bettingAdvertising</span>
-                  </li>
-                </ul>
-              </div>
-            `;
-            cdPicturesGrid.appendChild(card);
+            readonlyMediaItems.push({
+              src,
+              autoType: 'warn',
+              autoText: 'ad APPjietuguanggao shoujijiepingguanggao'
+            });
           }
         }
+
+        reviewModeState = {
+          mode: 'readonly',
+          queueName: state.activeQueueName,
+          taskIndex: 0,
+          mediaItems: readonlyMediaItems,
+          activeMediaIndex: 0,
+          globalDecision: null,
+          selectedPrimaryCategory: '',
+          rejectReason: ''
+        };
+
+        cdMediaCol.classList.toggle('hidden', !hasMedia);
+        cdMediaCard.classList.toggle('hidden', !hasMedia);
+        cdTextCol.classList.toggle('hidden', !hasText);
+        cdTextCard.classList.toggle('hidden', !hasText);
+        cdGrid.classList.toggle('no-media', !hasMedia);
+        cdGrid.classList.toggle('no-text', !hasText);
+
+        lightboxState.items = (!hasMedia || isVideo)
+          ? []
+          : readonlyMediaItems.map((m, i) => ({
+              src: m.src,
+              title: `Media #${i + 1} — ${cdContentId.textContent}`
+            }));
+
+        renderMediaGalleryView();
 
         // Render TEXT section (Title + Content + Read-Only Verdicts) when applicable
         if (hasText) {
@@ -5282,7 +5739,8 @@
         contentDetailsView.classList.remove('hidden');
         setBreadcrumbForView(false);
         window.scrollTo({ top: 0 });
-        cdMiddleCol.scrollTop = 0;
+        cdMediaCol.scrollTop = 0;
+        cdTextCol.scrollTop = 0;
       }
 
       function renderLightboxSlide() {
@@ -5484,7 +5942,7 @@
         queueModal.classList.add('open');
       });
 
-      cdPicturesGrid.addEventListener('click', (e) => {
+      cdStageMount.addEventListener('click', (e) => {
         const videoWrap = e.target.closest('.cd-video-wrap');
         if (videoWrap) {
           toggleVideoPreview(videoWrap);
@@ -5496,16 +5954,43 @@
         }
       });
 
-      cdGlobalDecisionRow.addEventListener('click', (e) => {
-        const btn = e.target.closest('.cd-decision-btn');
-        if (!btn) return;
-        const action = btn.dataset.globalAction;
-        if (action === 'reject') {
-          openRejectReasonModal('global');
-          return;
+      cdThumbStrip.addEventListener('click', (e) => {
+        const thumb = e.target.closest('[data-thumb-index]');
+        if (!thumb) return;
+        selectActiveMedia(Number(thumb.dataset.thumbIndex));
+      });
+
+      cdMediaPrevBtn.addEventListener('click', () => {
+        selectActiveMedia(reviewModeState.activeMediaIndex - 1);
+      });
+
+      cdMediaNextBtn.addEventListener('click', () => {
+        selectActiveMedia(reviewModeState.activeMediaIndex + 1);
+      });
+
+      cdApproveRadio.addEventListener('change', () => {
+        if (!cdApproveRadio.checked) return;
+        applyGlobalDecision('approve');
+      });
+
+      cdRejectRadio.addEventListener('change', () => {
+        if (!cdRejectRadio.checked) return;
+        reviewModeState.globalDecision = 'reject';
+        applyGlobalDecision('reject', reviewModeState.rejectReason, true);
+      });
+
+      cdRejectTreeList.addEventListener('change', (e) => {
+        const input = e.target;
+        if (input.name === 'rejectPrimary') {
+          reviewModeState.globalDecision = 'reject';
+          reviewModeState.selectedPrimaryCategory = input.value;
+          reviewModeState.rejectReason = '';
+          applyGlobalDecision('reject', '', true);
+        } else if (input.name === 'rejectSecondary') {
+          reviewModeState.globalDecision = 'reject';
+          reviewModeState.selectedPrimaryCategory = input.dataset.primary || reviewModeState.selectedPrimaryCategory;
+          applyGlobalDecision('reject', input.value);
         }
-        const nextDecision = reviewModeState.globalDecision === 'approve' ? null : 'approve';
-        applyGlobalDecision(nextDecision);
       });
 
       queueModalBody.addEventListener('click', (e) => {
@@ -5572,6 +6057,7 @@
           return;
         }
         closeRejectReasonModal();
+        reviewModeState.selectedPrimaryCategory = category;
         applyGlobalDecision('reject', detail);
       });
 
@@ -5660,6 +6146,7 @@
       });
 
       // Initial render (PrimaryReview queue list; scroll sidebar to match PrimaryReview view)
+      renderRejectReasonTree();
       renderTags();
       renderTable();
       // Position sidebar so Daily Tasks..Content Management are visible initially, while Operation is cleanly scrollable above
