@@ -1320,29 +1320,30 @@
 
     .cd-grid {
       display: grid;
-      grid-template-columns: 44.8% 1fr;
-      gap: 20px;
+      grid-template-columns: 325px 1fr;
+      gap: 16px;
       align-items: start;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .cd-left-col {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 12px;
     }
 
     .cd-right-col {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 16px;
+      min-width: 0;
     }
 
     .cd-info-card {
       background-color: var(--bg-card);
       border: 1px solid #f0f2f5;
       border-radius: 6px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
       overflow: hidden;
     }
 
@@ -1352,8 +1353,8 @@
 
     .cd-info-card-header {
       background-color: #f8f9fa;
-      padding: 11px 16px;
-      font-size: 13px;
+      padding: 8px 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-primary);
       border-bottom: 1px solid #f2f4f7;
@@ -1365,29 +1366,32 @@
     }
 
     .cd-info-card-body {
-      padding: 16px 16px 18px;
+      padding: 11px 13px 12px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 7px;
     }
 
     .cd-kv-row {
       display: grid;
-      grid-template-columns: 158px 1fr;
+      grid-template-columns: 100px 1fr;
+      column-gap: 8px;
       align-items: baseline;
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 11.5px;
+      line-height: 1.4;
     }
 
     .cd-kv-label {
       color: var(--text-secondary);
       font-weight: 400;
+      white-space: nowrap;
     }
 
     .cd-kv-value {
       color: var(--text-primary);
       font-weight: 400;
-      word-break: break-all;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .cd-media-card {
@@ -1395,44 +1399,121 @@
       border: 1px solid #f2f4f7;
       border-radius: 6px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
-      padding: 18px 20px 24px;
+      padding: 15px 18px 18px;
     }
 
     body.dark-mode .cd-media-card {
       border-color: var(--border-light);
     }
 
+    .cd-media-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cd-media-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .cd-section-heading {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #4ad1cc;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+    }
+
+    .cd-media-header-row .cd-section-heading {
+      margin-bottom: 0;
+    }
+
+    .cd-media-count-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background-color: var(--bg-tabs);
+      border: 1px solid var(--border-light);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .cd-media-selection-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background-color: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
     }
 
     .cd-pictures-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cd-pictures-grid.single-item {
+      grid-template-columns: minmax(0, 290px);
     }
 
     .cd-pic-card {
-      width: 282px;
+      width: 100%;
       background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+      border: 1.5px solid var(--border-light);
+      border-radius: 7px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    .cd-pic-card.is-selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .cd-pic-card.is-approved:not(.is-selected) {
+      border-color: #bbf7d0;
+    }
+
+    .cd-pic-card.is-rejected:not(.is-selected) {
+      border-color: #fecaca;
     }
 
     .cd-pic-img-wrap {
       width: 100%;
-      height: 282px;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       background: #1b1533;
       cursor: zoom-in;
       position: relative;
+    }
+
+    .cd-pic-index-badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.68);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .cd-pic-img {
@@ -1444,12 +1525,34 @@
     }
 
     .cd-pic-img-wrap:hover .cd-pic-img {
-      transform: scale(1.02);
+      transform: scale(1.03);
     }
 
     .cd-pic-verdicts {
-      padding: 14px 16px 16px 18px;
+      padding: 9px 11px 10px 13px;
       background-color: var(--bg-card);
+    }
+
+    .cd-pic-verdicts .cd-timeline {
+      gap: 7px;
+    }
+
+    .cd-pic-verdicts .cd-timeline-item {
+      padding-left: 19px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .cd-pic-verdicts .cd-timeline-dot {
+      top: 4px;
+      width: 7px;
+      height: 7px;
+    }
+
+    .cd-pic-verdicts .cd-timeline-item::before {
+      left: 3px;
+      top: 10px;
+      bottom: -11px;
     }
 
     /* Element UI Vertical Timeline for Moderation Verdicts */
@@ -1950,14 +2053,41 @@
     /* Lightbox image preview */
     .lightbox-img {
       width: 100%;
-      max-height: 70vh;
+      max-height: 66vh;
       object-fit: contain;
       display: block;
       border-radius: 4px;
+      background: #0f172a;
     }
 
-    @media (max-width: 1120px) {
+    .lightbox-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      gap: 10px;
+    }
+
+    .lightbox-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 1220px) {
+      .cd-pictures-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
       .cd-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cd-pictures-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -2900,16 +3030,18 @@
               </section>
             </div>
 
-            <!-- Right Column: PICTURES, TEXT, Remark & Submit -->
+            <!-- Right Column: Media, TEXT, Remark & Submit -->
             <div class="cd-right-col">
-              <!-- PICTURES Card -->
-              <section class="cd-media-card" aria-label="Pictures">
-                <h2 class="cd-section-heading">PICTURES</h2>
-                <div class="cd-pictures-grid" id="cdPicturesGrid"></div>
+              <!-- Media Card (up to 9 pictures) -->
+              <section class="cd-media-card" aria-label="Media">
+                <div class="cd-media-header-row">
+                  <div class="cd-media-title-group">
+                    <h2 class="cd-section-heading">Media</h2>
+                    <span class="cd-media-count-pill" id="cdMediaCountPill">9 items</span>
+                    <span class="cd-media-selection-pill review-only is-inline-flex" id="cdMediaSelectionPill">0 / 9 selected</span>
+                  </div>
 
-                <!-- Select All & Picture Approve / Reject (Pending Review Mode) -->
-                <div class="cd-select-all-row review-only is-flex">
-                  <button type="button" class="cd-select-all-btn" id="cdSelectAllPicsBtn">
+                  <button type="button" class="cd-select-all-btn review-only is-inline-flex" id="cdSelectAllPicsBtn">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <circle cx="12" cy="12" r="9.5" />
                       <polyline points="8.5 12.2 11 14.7 15.8 9.8" />
@@ -2917,6 +3049,8 @@
                     <span>Select All</span>
                   </button>
                 </div>
+
+                <div class="cd-pictures-grid" id="cdPicturesGrid"></div>
 
                 <div class="cd-decision-row review-only is-flex" id="cdPicDecisionRow">
                   <button type="button" class="cd-decision-btn approve" data-pic-action="approve">Approve</button>
@@ -3192,6 +3326,8 @@
       const cdAutoTextBizId = document.getElementById('cdAutoTextBizId');
       const cdAutoImgReqId = document.getElementById('cdAutoImgReqId');
       const cdAutoImgBizId = document.getElementById('cdAutoImgBizId');
+      const cdMediaCountPill = document.getElementById('cdMediaCountPill');
+      const cdMediaSelectionPill = document.getElementById('cdMediaSelectionPill');
       const cdPicturesGrid = document.getElementById('cdPicturesGrid');
       const cdSelectAllPicsBtn = document.getElementById('cdSelectAllPicsBtn');
       const cdPicDecisionRow = document.getElementById('cdPicDecisionRow');
@@ -3689,6 +3825,18 @@
       }
 
       // ================= VIEW 3: CONTENT DETAILS ("View The Details" & Pending Review Action) =================
+      const MEDIA_GALLERY_ITEMS = [
+        { src: 'assets/card-slot.jpg', autoType: 'warn', autoText: 'ban weijinxingwei dubo' },
+        { src: 'assets/boxing-gloves.jpg', autoType: 'pass', autoText: 'PASS' },
+        { src: 'assets/slot-win.jpg', autoType: 'warn', autoText: 'ad APPjietuguanggao' },
+        { src: 'assets/bingo-win.jpg', autoType: 'warn', autoText: 'ban weijinxingwei dubo' },
+        { src: 'assets/lucky-wheel.jpg', autoType: 'pass', autoText: 'PASS' },
+        { src: 'assets/jackpot-coins.jpg', autoType: 'warn', autoText: 'ad shoujijiepingguanggao' },
+        { src: 'assets/fishing-arcade.jpg', autoType: 'pass', autoText: 'PASS' },
+        { src: 'assets/daily-bonus.jpg', autoType: 'pass', autoText: 'PASS' },
+        { src: 'assets/leaderboard-rank.jpg', autoType: 'warn', autoText: 'ad APPjietuguanggao' }
+      ];
+
       const PENDING_REVIEW_SAMPLES = [
         {
           contentId: '8935141660710666130',
@@ -3706,8 +3854,7 @@
           textBizId: '',
           imgReqId: '1217ad39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb',
           imgBizId: 'cc93e29ce41a62c178eb',
-          imageSrc: 'assets/card-slot.jpg',
-          picAutoVerdict: 'ban weijinxingwei dubo',
+          mediaItems: MEDIA_GALLERY_ITEMS.slice(0, 9),
           headerText: '',
           bodyText: '10 Pacquiao Boxing Gloves',
           contextText: '10 Pacquiao Boxing Gloves'
@@ -3728,8 +3875,14 @@
           textBizId: '',
           imgReqId: '1217be10f3ca91a44d7281ada60bcf91_aa84e19ce41a62c179fa',
           imgBizId: 'aa84e19ce41a62c179fa',
-          imageSrc: 'assets/slot-win.jpg',
-          picAutoVerdict: 'ad APPjietuguanggao shoujijiepingguanggao',
+          mediaItems: [
+            MEDIA_GALLERY_ITEMS[2],
+            MEDIA_GALLERY_ITEMS[3],
+            MEDIA_GALLERY_ITEMS[4],
+            MEDIA_GALLERY_ITEMS[5],
+            MEDIA_GALLERY_ITEMS[6],
+            MEDIA_GALLERY_ITEMS[8]
+          ],
           headerText: 'Win mo flex mo',
           bodyText: 'Tara laro mga ka-BP! #WinMoFlexMo',
           contextText: 'Win mo flex mo Tara laro mga ka-BP! #WinMoFlexMo'
@@ -3740,29 +3893,70 @@
         mode: 'readonly', // 'readonly' | 'review'
         queueName: 'BP_Comment_Review',
         taskIndex: 0,
-        picDecision: null, // 'approve' | 'reject' | null
+        mediaItems: [],
+        picDecisions: [], // per-card 'approve' | 'reject' | null
         textDecision: null // 'approve' | 'restrict' | 'reject' | null
       };
 
+      let lightboxState = {
+        items: [],
+        index: 0
+      };
+
       function syncSelectAllBtnState() {
-        const btns = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-select-btn'));
-        const allSelected = btns.length > 0 && btns.every(b => b.classList.contains('selected'));
+        const cards = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-card'));
+        const selectedCards = cards.filter(c => c.classList.contains('is-selected'));
+        const total = cards.length;
+        const selectedCount = selectedCards.length;
+        const allSelected = total > 0 && selectedCount === total;
+
         cdSelectAllPicsBtn.classList.toggle('all-selected', allSelected);
+        cdMediaSelectionPill.textContent = `${selectedCount} / ${total} selected`;
       }
 
-      function updateReviewPicVerdictUI(decision) {
-        reviewModeState.picDecision = decision;
+      function applyMediaCardDecision(cardEl, idx, decision) {
+        reviewModeState.picDecisions[idx] = decision;
+        cardEl.classList.toggle('is-approved', decision === 'approve');
+        cardEl.classList.toggle('is-rejected', decision === 'reject');
+        const li = cardEl.querySelector('.cd-pic-primary-item');
+        if (!li) return;
+        const dot = li.querySelector('.cd-timeline-dot');
+        const statusEl = li.querySelector('.cd-pic-primary-status');
+        if (!dot || !statusEl) return;
+        dot.className = 'cd-timeline-dot ' + (decision === 'approve' ? 'pass' : decision === 'reject' ? 'danger' : 'neutral');
+        statusEl.className = 'cd-pic-primary-status ' + (decision === 'approve' ? 'cd-verdict-pass' : decision === 'reject' ? 'cd-verdict-danger' : '');
+        statusEl.textContent = decision === 'approve' ? 'PASS' : decision === 'reject' ? 'Rejected' : '';
+      }
+
+      function syncPicDecisionButtonsUI() {
+        const decisions = reviewModeState.picDecisions;
+        const allApproved = decisions.length > 0 && decisions.every(d => d === 'approve');
+        const allRejected = decisions.length > 0 && decisions.every(d => d === 'reject');
         cdPicDecisionRow.querySelectorAll('.cd-decision-btn').forEach(btn => {
-          btn.classList.toggle('selected', btn.dataset.picAction === decision);
+          const act = btn.dataset.picAction;
+          btn.classList.toggle('selected', (act === 'approve' && allApproved) || (act === 'reject' && allRejected));
         });
-        cdPicturesGrid.querySelectorAll('.cd-pic-primary-item').forEach(li => {
-          const dot = li.querySelector('.cd-timeline-dot');
-          const statusEl = li.querySelector('.cd-pic-primary-status');
-          if (!dot || !statusEl) return;
-          dot.className = 'cd-timeline-dot ' + (decision === 'approve' ? 'pass' : decision === 'reject' ? 'danger' : 'neutral');
-          statusEl.className = 'cd-pic-primary-status ' + (decision === 'approve' ? 'cd-verdict-pass' : decision === 'reject' ? 'cd-verdict-danger' : '');
-          statusEl.textContent = decision === 'approve' ? 'PASS' : decision === 'reject' ? 'Rejected' : '';
+      }
+
+      function applyBatchPicDecision(action) {
+        const cards = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-card'));
+        if (cards.length === 0) return;
+
+        const selectedCards = cards.filter(c => c.classList.contains('is-selected'));
+        const targets = selectedCards.length > 0 ? selectedCards : cards;
+        const allTargetsAlreadySame = targets.every(c => reviewModeState.picDecisions[Number(c.dataset.mediaIndex)] === action);
+        const nextDecision = allTargetsAlreadySame ? null : action;
+
+        targets.forEach(cardEl => {
+          applyMediaCardDecision(cardEl, Number(cardEl.dataset.mediaIndex), nextDecision);
         });
+        syncPicDecisionButtonsUI();
+
+        if (nextDecision) {
+          const verb = nextDecision === 'approve' ? 'Approved' : 'Rejected';
+          const scope = selectedCards.length > 0 ? `${targets.length} selected` : `all ${targets.length}`;
+          showToast(`${verb} ${scope} media item${targets.length === 1 ? '' : 's'}`);
+        }
       }
 
       function updateReviewTextVerdictUI(decision, extraNote) {
@@ -3790,15 +3984,18 @@
       function openPendingReviewContentView(queueName, taskIdx = 0) {
         stopReviewTimer();
         state.currentView = 'content-details';
+        const sample = PENDING_REVIEW_SAMPLES[taskIdx % PENDING_REVIEW_SAMPLES.length];
+        const mediaItems = sample.mediaItems.slice(0, 9);
+
         reviewModeState = {
           mode: 'review',
           queueName,
           taskIndex: taskIdx,
-          picDecision: null,
+          mediaItems,
+          picDecisions: mediaItems.map(() => null),
           textDecision: null
         };
 
-        const sample = PENDING_REVIEW_SAMPLES[taskIdx % PENDING_REVIEW_SAMPLES.length];
         const queueMeta = PENDING_REVIEW_DATA.find(q => q.queueName === queueName);
         const resolvedContentType = taskIdx === 0 && queueMeta ? queueMeta.queueType : sample.contentType;
 
@@ -3821,33 +4018,47 @@
         cdAutoImgReqId.textContent = sample.imgReqId;
         cdAutoImgBizId.textContent = sample.imgBizId;
 
-        // Render selectable PICTURE card matching Pending Review screenshot
-        cdPicturesGrid.innerHTML = `
-          <div class="cd-pic-card">
-            <div class="cd-pic-img-wrap" data-lightbox-src="${escapeHtml(sample.imageSrc)}" data-lightbox-title="Picture 1 — ${escapeHtml(sample.contentId)}">
-              <img src="${escapeHtml(sample.imageSrc)}" alt="Pending review picture" class="cd-pic-img" />
-              <button type="button" class="cd-pic-select-btn" title="Select picture" aria-label="Select picture" aria-pressed="false">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </button>
+        // Render up to 9 selectable Media cards in a clean 3x3 grid
+        cdMediaCountPill.textContent = `${mediaItems.length} ${mediaItems.length === 1 ? 'item' : 'items'}`;
+        cdPicturesGrid.classList.toggle('single-item', mediaItems.length === 1);
+        cdPicturesGrid.innerHTML = mediaItems.map((m, idx) => {
+          const autoDot = m.autoType === 'pass' ? 'pass' : 'warn';
+          const autoCls = m.autoType === 'pass' ? 'cd-verdict-pass' : 'cd-verdict-warn';
+          return `
+            <div class="cd-pic-card" data-media-index="${idx}">
+              <div class="cd-pic-img-wrap" data-lightbox-index="${idx}">
+                <span class="cd-pic-index-badge">#${idx + 1}</span>
+                <img src="${escapeHtml(m.src)}" alt="Media item ${idx + 1}" class="cd-pic-img" />
+                <button type="button" class="cd-pic-select-btn" title="Select media #${idx + 1}" aria-label="Select media #${idx + 1}" aria-pressed="false">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </button>
+              </div>
+              <div class="cd-pic-verdicts">
+                <ul class="cd-timeline">
+                  <li class="cd-timeline-item">
+                    <span class="cd-timeline-dot ${autoDot}" aria-hidden="true"></span>
+                    <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="${autoCls}">${escapeHtml(m.autoText)}</span>
+                  </li>
+                  <li class="cd-timeline-item cd-pic-primary-item">
+                    <span class="cd-timeline-dot neutral" aria-hidden="true"></span>
+                    <span class="cd-verdict-prefix">&#21021;&#23457;</span>
+                    <span class="cd-pic-primary-status"></span>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div class="cd-pic-verdicts">
-              <ul class="cd-timeline">
-                <li class="cd-timeline-item">
-                  <span class="cd-timeline-dot warn" aria-hidden="true"></span>
-                  <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="cd-verdict-warn">${escapeHtml(sample.picAutoVerdict)}</span>
-                </li>
-                <li class="cd-timeline-item cd-pic-primary-item">
-                  <span class="cd-timeline-dot neutral" aria-hidden="true"></span>
-                  <span class="cd-verdict-prefix">&#21021;&#23457;</span>
-                  <span class="cd-pic-primary-status"></span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        `;
+          `;
+        }).join('');
+
+        lightboxState.items = mediaItems.map((m, idx) => ({
+          src: m.src,
+          title: `Media #${idx + 1} — ${sample.contentId}`
+        }));
+
         syncSelectAllBtnState();
+        syncPicDecisionButtonsUI();
 
         // Render TEXT section
         cdTextHeader.innerHTML = sample.headerText ? `<span>${escapeHtml(sample.headerText)}</span>` : '<span>&nbsp;</span>';
@@ -3857,8 +4068,7 @@
         cdContextSection.classList.remove('collapsed');
         cdContextToggle.setAttribute('aria-expanded', 'true');
 
-        // Reset decision pills & remark
-        updateReviewPicVerdictUI(null);
+        // Reset text decision pills & remark
         updateReviewTextVerdictUI(null);
         cdRemarkInput.value = '';
 
@@ -3904,15 +4114,22 @@
         cdReviewerName.textContent = isFirstSample ? 'roldan.m@' : (item.publisher || 'roldan.m@');
         cdReviewTime.textContent = isFirstSample ? '2026-12-04 15:47:10' : item.publishTime;
 
-        // Render PICTURES cards
-        const picCount = Math.max(1, item.pictureNum || 1);
+        // Render Media cards (up to 9)
+        const picCount = Math.min(9, Math.max(1, item.pictureNum || 1));
+        cdMediaCountPill.textContent = `${picCount} ${picCount === 1 ? 'item' : 'items'}`;
+        cdPicturesGrid.classList.toggle('single-item', picCount === 1);
         cdPicturesGrid.innerHTML = '';
+        lightboxState.items = [];
+
         for (let i = 0; i < picCount; i++) {
+          const src = i === 0 ? 'assets/slot-win.jpg' : MEDIA_GALLERY_ITEMS[i % MEDIA_GALLERY_ITEMS.length].src;
+          lightboxState.items.push({ src, title: `Media #${i + 1} — ${cdContentId.textContent}` });
           const card = document.createElement('div');
           card.className = 'cd-pic-card';
           card.innerHTML = `
-            <div class="cd-pic-img-wrap" data-lightbox-src="assets/slot-win.jpg" data-lightbox-title="Picture ${i + 1} — ${escapeHtml(cdContentId.textContent)}">
-              <img src="assets/slot-win.jpg" alt="Uploaded content picture ${i + 1}" class="cd-pic-img" />
+            <div class="cd-pic-img-wrap" data-lightbox-index="${i}">
+              <span class="cd-pic-index-badge">#${i + 1}</span>
+              <img src="${src}" alt="Uploaded media item ${i + 1}" class="cd-pic-img" />
             </div>
             <div class="cd-pic-verdicts">
               <ul class="cd-timeline">
@@ -3969,9 +4186,28 @@
         window.scrollTo({ top: 0 });
       }
 
-      function openImageLightbox(src, title) {
-        queueModalTitle.textContent = title || 'Image Preview';
-        queueModalBody.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(title || 'Preview')}" class="lightbox-img" />`;
+      function renderLightboxSlide() {
+        const total = lightboxState.items.length;
+        if (total === 0) return;
+        const current = lightboxState.items[lightboxState.index];
+        queueModalTitle.textContent = current.title || 'Media Preview';
+        const showNav = total > 1;
+        queueModalBody.innerHTML = `
+          <img src="${escapeHtml(current.src)}" alt="${escapeHtml(current.title || 'Preview')}" class="lightbox-img" />
+          ${showNav ? `
+            <div class="lightbox-nav-bar">
+              <button type="button" class="el-btn-default" id="lightboxPrevBtn">&lt; Prev</button>
+              <span class="lightbox-counter">${lightboxState.index + 1} / ${total}</span>
+              <button type="button" class="el-btn-default" id="lightboxNextBtn">Next &gt;</button>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function openMediaLightbox(index) {
+        if (lightboxState.items.length === 0) return;
+        lightboxState.index = Math.max(0, Math.min(Number(index) || 0, lightboxState.items.length - 1));
+        renderLightboxSlide();
         queueModal.classList.add('open');
       }
 
@@ -4151,23 +4387,29 @@
         const selectBtn = e.target.closest('.cd-pic-select-btn');
         if (selectBtn) {
           e.stopPropagation();
+          const card = selectBtn.closest('.cd-pic-card');
           const isSelected = selectBtn.classList.toggle('selected');
           selectBtn.setAttribute('aria-pressed', String(isSelected));
+          if (card) card.classList.toggle('is-selected', isSelected);
           syncSelectAllBtnState();
           return;
         }
-        const wrap = e.target.closest('[data-lightbox-src]');
+        const wrap = e.target.closest('[data-lightbox-index]');
         if (wrap) {
-          openImageLightbox(wrap.dataset.lightboxSrc, wrap.dataset.lightboxTitle);
+          openMediaLightbox(wrap.dataset.lightboxIndex);
         }
       });
 
       cdSelectAllPicsBtn.addEventListener('click', () => {
-        const btns = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-select-btn'));
-        const shouldSelectAll = !btns.every(b => b.classList.contains('selected'));
-        btns.forEach(b => {
-          b.classList.toggle('selected', shouldSelectAll);
-          b.setAttribute('aria-pressed', String(shouldSelectAll));
+        const cards = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-card'));
+        const shouldSelectAll = !cards.every(c => c.classList.contains('is-selected'));
+        cards.forEach(card => {
+          card.classList.toggle('is-selected', shouldSelectAll);
+          const b = card.querySelector('.cd-pic-select-btn');
+          if (b) {
+            b.classList.toggle('selected', shouldSelectAll);
+            b.setAttribute('aria-pressed', String(shouldSelectAll));
+          }
         });
         syncSelectAllBtnState();
       });
@@ -4175,8 +4417,30 @@
       cdPicDecisionRow.addEventListener('click', (e) => {
         const btn = e.target.closest('.cd-decision-btn');
         if (!btn) return;
-        const action = btn.dataset.picAction;
-        updateReviewPicVerdictUI(reviewModeState.picDecision === action ? null : action);
+        applyBatchPicDecision(btn.dataset.picAction);
+      });
+
+      queueModalBody.addEventListener('click', (e) => {
+        if (e.target.closest('#lightboxPrevBtn') && lightboxState.items.length > 1) {
+          lightboxState.index = (lightboxState.index - 1 + lightboxState.items.length) % lightboxState.items.length;
+          renderLightboxSlide();
+        } else if (e.target.closest('#lightboxNextBtn') && lightboxState.items.length > 1) {
+          lightboxState.index = (lightboxState.index + 1) % lightboxState.items.length;
+          renderLightboxSlide();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!queueModal.classList.contains('open')) return;
+        if (e.key === 'Escape') {
+          closeQueueModal();
+        } else if (e.key === 'ArrowLeft' && lightboxState.items.length > 1) {
+          lightboxState.index = (lightboxState.index - 1 + lightboxState.items.length) % lightboxState.items.length;
+          renderLightboxSlide();
+        } else if (e.key === 'ArrowRight' && lightboxState.items.length > 1) {
+          lightboxState.index = (lightboxState.index + 1) % lightboxState.items.length;
+          renderLightboxSlide();
+        }
       });
 
       cdTextDecisionRow.addEventListener('click', (e) => {
