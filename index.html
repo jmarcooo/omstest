@@ -1323,25 +1323,177 @@
       color: var(--text-primary);
     }
 
+    /* Viewport-locked 3-column layout when inside Content Details */
+    body.in-content-details {
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    body.in-content-details .app-shell {
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    body.in-content-details .main-container {
+      height: calc(100vh - var(--topbar-height));
+      overflow: hidden;
+    }
+
+    body.in-content-details .content-body {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      padding-bottom: 12px;
+    }
+
+    body.in-content-details .content-details-view {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    body.in-content-details .content-details-banner {
+      flex-shrink: 0;
+    }
+
     .cd-grid {
       display: grid;
-      grid-template-columns: 325px 1fr;
-      gap: 16px;
-      align-items: start;
+      grid-template-columns: 295px minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
       margin-top: 6px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .content-details-view.review-mode .cd-grid {
+      grid-template-columns: 295px minmax(0, 1fr) 260px;
     }
 
     .cd-left-col {
+      position: sticky;
+      top: 0;
+      align-self: stretch;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 6px;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+
+    .cd-left-col::-webkit-scrollbar {
+      display: none;
     }
 
     .cd-right-col {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
+      min-height: 0;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 4px;
+      padding-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
+    .cd-decision-panel {
+      position: sticky;
+      top: 0;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+    }
+
+    .cd-decision-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cd-decision-scope-note {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .cd-decision-status-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 5px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border-light);
+    }
+
+    body.dark-mode .cd-decision-status-box {
+      background-color: #252a36;
+    }
+
+    .cd-decision-status-label {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      font-weight: 600;
+    }
+
+    .cd-decision-status-value {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .cd-decision-status-value.is-approved {
+      color: #16a34a;
+    }
+
+    .cd-decision-status-value.is-rejected {
+      color: #dc2626;
+    }
+
+    .cd-decision-reason-text {
+      font-size: 11px;
+      color: #ef4444;
+      word-break: break-word;
+      display: none;
+    }
+
+    .cd-decision-reason-text.show {
+      display: block;
+    }
+
+    .cd-global-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .cd-global-actions .cd-decision-btn {
+      width: 100%;
+      min-width: 0;
+      height: 34px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .cd-decision-divider {
+      height: 1px;
+      background-color: var(--border-lighter);
+      margin: 4px 0;
     }
 
     .cd-info-card {
@@ -1350,6 +1502,7 @@
       border-radius: 6px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     body.dark-mode .cd-info-card {
@@ -1358,8 +1511,8 @@
 
     .cd-info-card-header {
       background-color: #f8f9fa;
-      padding: 8px 13px;
-      font-size: 12.5px;
+      padding: 5px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-primary);
       border-bottom: 1px solid #f2f4f7;
@@ -1371,24 +1524,29 @@
     }
 
     .cd-info-card-body {
-      padding: 11px 13px 12px;
+      padding: 6px 10px 7px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 3.5px;
+    }
+
+    .cd-decision-card .cd-info-card-body {
+      padding: 12px;
+      gap: 12px;
     }
 
     .cd-kv-row {
       display: grid;
-      grid-template-columns: 112px 1fr;
-      column-gap: 8px;
+      grid-template-columns: 104px 1fr;
+      column-gap: 6px;
       align-items: baseline;
-      font-size: 11.5px;
-      line-height: 1.4;
+      font-size: 10.8px;
+      line-height: 1.3;
     }
 
     .cd-kv-row.is-avatar-row {
       align-items: center;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .cd-kv-label {
@@ -1491,9 +1649,9 @@
     }
 
     .cd-user-avatar-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 5px;
       overflow: hidden;
       border: 1px solid var(--border-light);
       background-color: #f3f5f8;
@@ -1583,7 +1741,7 @@
 
     .cd-pictures-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 220px));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -2096,30 +2254,31 @@
       font-weight: 600;
     }
 
-    /* Remark Section & Bottom Submit Controls */
+    /* Remark Section & Submit Controls inside Column 3 */
     .cd-remark-section {
-      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .cd-remark-label {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 10px;
       display: block;
     }
 
     .cd-remark-textarea {
       width: 100%;
-      height: 76px;
-      padding: 10px 12px;
+      height: 100px;
+      padding: 8px 10px;
       border: 1px solid var(--border-base);
       border-radius: 4px;
       background-color: var(--bg-card);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.45;
       resize: vertical;
       outline: none;
       transition: border-color 0.2s ease;
@@ -2130,25 +2289,24 @@
     }
 
     .cd-submit-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 14px;
-      padding-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
     }
 
     .cd-btn-submit-exit {
-      height: 30px;
-      padding: 0 16px;
+      height: 32px;
+      padding: 0 10px;
       background-color: #67c23a;
       border: 1px solid #67c23a;
-      border-radius: 3px;
+      border-radius: 4px;
       color: #ffffff;
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 0.15s ease, opacity 0.15s ease;
     }
 
@@ -2157,16 +2315,17 @@
     }
 
     .cd-btn-submit-next {
-      height: 30px;
-      padding: 0 16px;
+      height: 32px;
+      padding: 0 10px;
       background-color: #000000;
       border: 1px solid #000000;
-      border-radius: 3px;
+      border-radius: 4px;
       color: #ffffff;
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 0.15s ease, opacity 0.15s ease;
     }
 
@@ -2199,8 +2358,28 @@
     }
 
     @media (max-width: 1024px) {
-      .cd-grid {
+      body.in-content-details,
+      body.in-content-details .app-shell,
+      body.in-content-details .main-container,
+      body.in-content-details .content-body,
+      body.in-content-details .content-details-view {
+        height: auto;
+        overflow: visible;
+      }
+
+      .cd-grid,
+      .content-details-view.review-mode .cd-grid {
         grid-template-columns: 1fr;
+        overflow: visible;
+      }
+
+      .cd-left-col,
+      .cd-right-col,
+      .cd-decision-panel {
+        position: static;
+        height: auto;
+        overflow: visible;
+        padding-right: 0;
       }
     }
 
@@ -3359,32 +3538,18 @@
               </section>
             </div>
 
-            <!-- Right Column: Media, TEXT, Remark & Submit -->
-            <div class="cd-right-col">
+            <!-- Middle Column (Scrollable): Media & TEXT -->
+            <div class="cd-right-col" id="cdMiddleCol">
               <!-- Media Card (up to 9 pictures or Video) -->
               <section class="cd-media-card" id="cdMediaCard" aria-label="Media">
                 <div class="cd-media-header-row">
                   <div class="cd-media-title-group">
                     <h2 class="cd-section-heading">Media</h2>
                     <span class="cd-media-count-pill" id="cdMediaCountPill">9 items</span>
-                    <span class="cd-media-selection-pill review-only is-inline-flex" id="cdMediaSelectionPill">0 / 9 selected</span>
                   </div>
-
-                  <button type="button" class="cd-select-all-btn review-only is-inline-flex" id="cdSelectAllPicsBtn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9.5" />
-                      <polyline points="8.5 12.2 11 14.7 15.8 9.8" />
-                    </svg>
-                    <span>Select All</span>
-                  </button>
                 </div>
 
                 <div class="cd-pictures-grid" id="cdPicturesGrid"></div>
-
-                <div class="cd-decision-row review-only is-flex" id="cdPicDecisionRow">
-                  <button type="button" class="cd-decision-btn approve" data-pic-action="approve">Approve</button>
-                  <button type="button" class="cd-decision-btn reject" data-pic-action="reject">Reject</button>
-                </div>
               </section>
 
               <!-- TEXT Card -->
@@ -3420,24 +3585,41 @@
                     </li>
                   </ul>
                 </div>
-
-                <!-- Text Approve / Reject (Pending Review Mode) -->
-                <div class="cd-decision-row review-only is-flex" id="cdTextDecisionRow">
-                  <button type="button" class="cd-decision-btn approve" data-text-action="approve">Approve</button>
-                  <button type="button" class="cd-decision-btn reject" data-text-action="reject">Reject</button>
-                </div>
-              </section>
-
-              <!-- Remark & Bottom Submit Bar (Pending Review Mode) -->
-              <section class="cd-remark-section review-only" id="cdRemarkSection" aria-label="Remark and submit">
-                <label class="cd-remark-label" for="cdRemarkInput">Remark</label>
-                <textarea class="cd-remark-textarea" id="cdRemarkInput" aria-label="Remark"></textarea>
-                <div class="cd-submit-bar">
-                  <button type="button" class="cd-btn-submit-exit" id="cdSubmitExitBtn">Submit &amp; Exit</button>
-                  <button type="button" class="cd-btn-submit-next" id="cdSubmitNextBtn">Submit &amp; Next</button>
-                </div>
               </section>
             </div>
+
+            <!-- Third Column (Sticky): Global Moderation Decision -->
+            <aside class="cd-decision-panel review-only is-flex" id="cdDecisionPanel" aria-label="Moderation Decision">
+              <section class="cd-info-card cd-decision-card">
+                <div class="cd-info-card-header">Moderation Decision</div>
+                <div class="cd-info-card-body">
+                  <p class="cd-decision-scope-note">Applies globally to all Media &amp; Text fields in this task.</p>
+
+                  <div class="cd-decision-status-box">
+                    <span class="cd-decision-status-label">Decision Status</span>
+                    <span class="cd-decision-status-value" id="cdGlobalDecisionStatus">Pending</span>
+                    <span class="cd-decision-reason-text" id="cdGlobalDecisionReason"></span>
+                  </div>
+
+                  <div class="cd-global-actions" id="cdGlobalDecisionRow">
+                    <button type="button" class="cd-decision-btn approve" data-global-action="approve">Approve</button>
+                    <button type="button" class="cd-decision-btn reject" data-global-action="reject">Reject</button>
+                  </div>
+
+                  <div class="cd-decision-divider" aria-hidden="true"></div>
+
+                  <div class="cd-remark-section" id="cdRemarkSection">
+                    <label class="cd-remark-label" for="cdRemarkInput">Remark</label>
+                    <textarea class="cd-remark-textarea" id="cdRemarkInput" placeholder="Optional moderator note..." aria-label="Remark"></textarea>
+                  </div>
+
+                  <div class="cd-submit-bar">
+                    <button type="button" class="cd-btn-submit-exit" id="cdSubmitExitBtn">Submit &amp; Exit</button>
+                    <button type="button" class="cd-btn-submit-next" id="cdSubmitNextBtn">Submit &amp; Next</button>
+                  </div>
+                </div>
+              </section>
+            </aside>
           </div>
         </div>
       </div>
@@ -3689,16 +3871,16 @@
       const cdAutoImgBizId = document.getElementById('cdAutoImgBizId');
       const cdAutoMediaType = document.getElementById('cdAutoMediaType');
       const cdMediaCard = document.getElementById('cdMediaCard');
+      const cdMiddleCol = document.getElementById('cdMiddleCol');
       const cdMediaCountPill = document.getElementById('cdMediaCountPill');
-      const cdMediaSelectionPill = document.getElementById('cdMediaSelectionPill');
       const cdPicturesGrid = document.getElementById('cdPicturesGrid');
-      const cdSelectAllPicsBtn = document.getElementById('cdSelectAllPicsBtn');
-      const cdPicDecisionRow = document.getElementById('cdPicDecisionRow');
       const cdTextCard = document.getElementById('cdTextCard');
       const cdTextHeader = document.getElementById('cdTextHeader');
       const cdTextBody = document.getElementById('cdTextBody');
       const cdTextVerdicts = document.getElementById('cdTextVerdicts');
-      const cdTextDecisionRow = document.getElementById('cdTextDecisionRow');
+      const cdGlobalDecisionStatus = document.getElementById('cdGlobalDecisionStatus');
+      const cdGlobalDecisionReason = document.getElementById('cdGlobalDecisionReason');
+      const cdGlobalDecisionRow = document.getElementById('cdGlobalDecisionRow');
       const cdRemarkInput = document.getElementById('cdRemarkInput');
       const cdSubmitExitBtn = document.getElementById('cdSubmitExitBtn');
       const cdSubmitNextBtn = document.getElementById('cdSubmitNextBtn');
@@ -3822,6 +4004,7 @@
       function showQueueListView() {
         stopReviewTimer();
         stopVideoPreview();
+        document.body.classList.remove('in-content-details');
         state.currentView = 'list';
         contentDetailsView.classList.add('hidden');
         contentDetailsView.classList.remove('review-mode');
@@ -3835,6 +4018,7 @@
       function returnToQueueDetailView() {
         stopReviewTimer();
         stopVideoPreview();
+        document.body.classList.remove('in-content-details');
         state.currentView = 'detail';
         contentDetailsView.classList.add('hidden');
         contentDetailsView.classList.remove('review-mode');
@@ -4587,15 +4771,6 @@
                 <span class="cd-verdict-prefix">&#21021;&#23457;</span><span class="cd-verdict-danger">detail.bettingAdvertising</span>
               </li>
             `;
-        const selectBtnHtml = isReviewMode
-          ? `
-              <button type="button" class="cd-pic-select-btn" title="Select video" aria-label="Select video" aria-pressed="false">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </button>
-            `
-          : '';
 
         return `
           <div class="cd-pic-card" data-media-index="${idx}">
@@ -4605,7 +4780,6 @@
               <button type="button" class="cd-video-play-btn" aria-label="Play video" aria-pressed="false">
                 ${VIDEO_PLAY_ICON_SVG}
               </button>
-              ${selectBtnHtml}
               <div class="cd-video-controls">
                 <span class="cd-video-time">00:00 / ${formatVideoTime(duration)}</span>
                 <div class="cd-video-progress">
@@ -4682,8 +4856,8 @@
         queueName: 'BP_Comment_Review',
         taskIndex: 0,
         mediaItems: [],
-        picDecisions: [], // per-card 'approve' | 'reject' | null
-        textDecision: null // 'approve' | 'restrict' | 'reject' | null
+        globalDecision: null, // 'approve' | 'reject' | null
+        rejectReason: ''
       };
 
       let lightboxState = {
@@ -4691,19 +4865,7 @@
         index: 0
       };
 
-      function syncSelectAllBtnState() {
-        const cards = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-card'));
-        const selectedCards = cards.filter(c => c.classList.contains('is-selected'));
-        const total = cards.length;
-        const selectedCount = selectedCards.length;
-        const allSelected = total > 0 && selectedCount === total;
-
-        cdSelectAllPicsBtn.classList.toggle('all-selected', allSelected);
-        cdMediaSelectionPill.textContent = `${selectedCount} / ${total} selected`;
-      }
-
-      function applyMediaCardDecision(cardEl, idx, decision, rejectReason) {
-        reviewModeState.picDecisions[idx] = decision;
+      function applyMediaCardDecision(cardEl, decision, rejectReason) {
         cardEl.classList.toggle('is-approved', decision === 'approve');
         cardEl.classList.toggle('is-rejected', decision === 'reject');
         const li = cardEl.querySelector('.cd-pic-primary-item');
@@ -4716,46 +4878,10 @@
         statusEl.textContent = decision === 'approve' ? 'PASS' : decision === 'reject' ? (rejectReason || 'Rejected') : '';
       }
 
-      function syncPicDecisionButtonsUI() {
-        const decisions = reviewModeState.picDecisions;
-        const allApproved = decisions.length > 0 && decisions.every(d => d === 'approve');
-        const allRejected = decisions.length > 0 && decisions.every(d => d === 'reject');
-        cdPicDecisionRow.querySelectorAll('.cd-decision-btn').forEach(btn => {
-          const act = btn.dataset.picAction;
-          btn.classList.toggle('selected', (act === 'approve' && allApproved) || (act === 'reject' && allRejected));
-        });
-      }
-
-      function applyBatchPicDecision(action, rejectReason) {
-        const cards = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-card'));
-        if (cards.length === 0) return;
-
-        const selectedCards = cards.filter(c => c.classList.contains('is-selected'));
-        const targets = selectedCards.length > 0 ? selectedCards : cards;
-        const allTargetsAlreadySame = !rejectReason && targets.every(c => reviewModeState.picDecisions[Number(c.dataset.mediaIndex)] === action);
-        const nextDecision = allTargetsAlreadySame ? null : action;
-
-        targets.forEach(cardEl => {
-          applyMediaCardDecision(cardEl, Number(cardEl.dataset.mediaIndex), nextDecision, rejectReason);
-        });
-        syncPicDecisionButtonsUI();
-
-        if (nextDecision) {
-          const verb = nextDecision === 'approve' ? 'Approved' : 'Rejected';
-          const scope = selectedCards.length > 0 ? `${targets.length} selected` : `all ${targets.length}`;
-          const suffix = nextDecision === 'reject' && rejectReason ? ` (${rejectReason})` : '';
-          showToast(`${verb} ${scope} media item${targets.length === 1 ? '' : 's'}${suffix}`);
-        }
-      }
-
       function updateReviewTextVerdictUI(decision, extraNote) {
-        reviewModeState.textDecision = decision;
-        cdTextDecisionRow.querySelectorAll('.cd-decision-btn').forEach(btn => {
-          btn.classList.toggle('selected', btn.dataset.textAction === decision);
-        });
-        const dotClass = decision === 'approve' ? 'pass' : decision === 'restrict' ? 'warn' : decision === 'reject' ? 'danger' : 'neutral';
-        const valClass = decision === 'approve' ? 'cd-verdict-pass' : decision === 'restrict' ? 'cd-verdict-warn' : decision === 'reject' ? 'cd-verdict-danger' : '';
-        const valText = decision === 'approve' ? 'PASS' : decision === 'restrict' ? (extraNote || 'Restricted') : decision === 'reject' ? (extraNote || 'Rejected') : '';
+        const dotClass = decision === 'approve' ? 'pass' : decision === 'reject' ? 'danger' : 'neutral';
+        const valClass = decision === 'approve' ? 'cd-verdict-pass' : decision === 'reject' ? 'cd-verdict-danger' : '';
+        const valText = decision === 'approve' ? 'PASS' : decision === 'reject' ? (extraNote || 'Rejected') : '';
         cdTextVerdicts.innerHTML = `
           <li class="cd-timeline-item">
             <span class="cd-timeline-dot pass" aria-hidden="true"></span>
@@ -4768,6 +4894,48 @@
             <span class="${valClass}">${escapeHtml(valText)}</span>
           </li>
         `;
+      }
+
+      function applyGlobalDecision(decision, rejectReason = '', silent = false) {
+        reviewModeState.globalDecision = decision;
+        reviewModeState.rejectReason = decision === 'reject' ? rejectReason : '';
+
+        // Update all Media cards globally
+        cdPicturesGrid.querySelectorAll('.cd-pic-card').forEach(cardEl => {
+          applyMediaCardDecision(cardEl, decision, rejectReason);
+        });
+
+        // Update TEXT verdicts globally
+        updateReviewTextVerdictUI(decision, rejectReason);
+
+        // Update Column 3 global buttons & status box
+        cdGlobalDecisionRow.querySelectorAll('.cd-decision-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.globalAction === decision);
+        });
+
+        cdGlobalDecisionStatus.classList.toggle('is-approved', decision === 'approve');
+        cdGlobalDecisionStatus.classList.toggle('is-rejected', decision === 'reject');
+        cdGlobalDecisionStatus.textContent = decision === 'approve'
+          ? 'Approved (All Fields)'
+          : decision === 'reject'
+            ? 'Rejected (All Fields)'
+            : 'Pending';
+
+        if (decision === 'reject' && rejectReason) {
+          cdGlobalDecisionReason.textContent = rejectReason;
+          cdGlobalDecisionReason.classList.add('show');
+        } else {
+          cdGlobalDecisionReason.textContent = '';
+          cdGlobalDecisionReason.classList.remove('show');
+        }
+
+        if (!silent && decision) {
+          if (decision === 'approve') {
+            showToast('Approved all fields (Media & Text)');
+          } else {
+            showToast(`Rejected all fields (${rejectReason || 'Rejected'})`);
+          }
+        }
       }
 
       const REJECT_REASON_TREE = {
@@ -4953,8 +5121,8 @@
           queueName,
           taskIndex: taskIdx,
           mediaItems,
-          picDecisions: mediaItems.map(() => null),
-          textDecision: null
+          globalDecision: null,
+          rejectReason: ''
         };
 
         cdContentId.textContent = sample.contentId;
@@ -5003,11 +5171,6 @@
                 <div class="cd-pic-img-wrap" data-lightbox-index="${idx}">
                   <span class="cd-pic-index-badge">#${idx + 1}</span>
                   <img src="${escapeHtml(m.src)}" alt="Media item ${idx + 1}" class="cd-pic-img" />
-                  <button type="button" class="cd-pic-select-btn" title="Select media #${idx + 1}" aria-label="Select media #${idx + 1}" aria-pressed="false">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </button>
                 </div>
                 <div class="cd-pic-verdicts">
                   <ul class="cd-timeline">
@@ -5032,9 +5195,6 @@
           }));
         }
 
-        syncSelectAllBtnState();
-        syncPicDecisionButtonsUI();
-
         // Show or hide TEXT section (Avatar is image-only; Nickname is text-only)
         cdTextCard.classList.toggle('hidden', !hasText);
         if (hasText) {
@@ -5042,11 +5202,12 @@
           cdTextBody.textContent = sample.bodyText;
         }
 
-        // Reset text decision pills & remark
-        updateReviewTextVerdictUI(null);
+        // Reset global moderation decision & remark
+        applyGlobalDecision(null, '', true);
         cdRemarkInput.value = '';
 
-        // Enable review-mode and show View 3
+        // Enable review-mode, lock viewport scroll, and show View 3
+        document.body.classList.add('in-content-details');
         contentDetailsView.classList.add('review-mode');
         queueListView.classList.add('hidden');
         queueDetailView.classList.add('hidden');
@@ -5054,6 +5215,7 @@
         setBreadcrumbForView(false);
         startReviewTimer(284);
         window.scrollTo({ top: 0 });
+        cdMiddleCol.scrollTop = 0;
       }
 
       function openContentDetailsView(itemNo) {
@@ -5182,13 +5344,15 @@
           `;
         }
 
-        // Disable review-mode and switch views
+        // Disable review-mode, lock viewport scroll, and switch views
+        document.body.classList.add('in-content-details');
         contentDetailsView.classList.remove('review-mode');
         queueListView.classList.add('hidden');
         queueDetailView.classList.add('hidden');
         contentDetailsView.classList.remove('hidden');
         setBreadcrumbForView(false);
         window.scrollTo({ top: 0 });
+        cdMiddleCol.scrollTop = 0;
       }
 
       function renderLightboxSlide() {
@@ -5391,16 +5555,6 @@
       });
 
       cdPicturesGrid.addEventListener('click', (e) => {
-        const selectBtn = e.target.closest('.cd-pic-select-btn');
-        if (selectBtn) {
-          e.stopPropagation();
-          const card = selectBtn.closest('.cd-pic-card');
-          const isSelected = selectBtn.classList.toggle('selected');
-          selectBtn.setAttribute('aria-pressed', String(isSelected));
-          if (card) card.classList.toggle('is-selected', isSelected);
-          syncSelectAllBtnState();
-          return;
-        }
         const videoWrap = e.target.closest('.cd-video-wrap');
         if (videoWrap) {
           toggleVideoPreview(videoWrap);
@@ -5412,29 +5566,16 @@
         }
       });
 
-      cdSelectAllPicsBtn.addEventListener('click', () => {
-        const cards = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-card'));
-        const shouldSelectAll = !cards.every(c => c.classList.contains('is-selected'));
-        cards.forEach(card => {
-          card.classList.toggle('is-selected', shouldSelectAll);
-          const b = card.querySelector('.cd-pic-select-btn');
-          if (b) {
-            b.classList.toggle('selected', shouldSelectAll);
-            b.setAttribute('aria-pressed', String(shouldSelectAll));
-          }
-        });
-        syncSelectAllBtnState();
-      });
-
-      cdPicDecisionRow.addEventListener('click', (e) => {
+      cdGlobalDecisionRow.addEventListener('click', (e) => {
         const btn = e.target.closest('.cd-decision-btn');
         if (!btn) return;
-        const action = btn.dataset.picAction;
+        const action = btn.dataset.globalAction;
         if (action === 'reject') {
-          openRejectReasonModal('media');
+          openRejectReasonModal('global');
           return;
         }
-        applyBatchPicDecision(action);
+        const nextDecision = reviewModeState.globalDecision === 'approve' ? null : 'approve';
+        applyGlobalDecision(nextDecision);
       });
 
       queueModalBody.addEventListener('click', (e) => {
@@ -5462,17 +5603,6 @@
           lightboxState.index = (lightboxState.index + 1) % lightboxState.items.length;
           renderLightboxSlide();
         }
-      });
-
-      cdTextDecisionRow.addEventListener('click', (e) => {
-        const btn = e.target.closest('.cd-decision-btn');
-        if (!btn) return;
-        const action = btn.dataset.textAction;
-        if (action === 'reject') {
-          openRejectReasonModal('text');
-          return;
-        }
-        updateReviewTextVerdictUI(reviewModeState.textDecision === action ? null : action);
       });
 
       // Reject Reason Modal handlers
@@ -5511,14 +5641,8 @@
           showToast('Please select the reject reason');
           return;
         }
-        const target = rejectModalTarget;
         closeRejectReasonModal();
-        if (target === 'media') {
-          applyBatchPicDecision('reject', detail);
-        } else if (target === 'text') {
-          updateReviewTextVerdictUI('reject', detail);
-          showToast(`Rejected text (${detail})`);
-        }
+        applyGlobalDecision('reject', detail);
       });
 
       cdSubmitExitBtn.addEventListener('click', () => {
