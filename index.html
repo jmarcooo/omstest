@@ -1410,82 +1410,29 @@
       align-self: stretch;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      height: 100%;
       min-height: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scrollbar-width: thin;
+      overflow: hidden;
     }
 
     .cd-decision-card {
       display: flex;
       flex-direction: column;
-    }
-
-    .cd-decision-scope-note {
-      font-size: 11px;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-
-    .cd-decision-status-box {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 8px 10px;
-      border-radius: 5px;
-      background-color: #f8fafc;
-      border: 1px solid var(--border-light);
-    }
-
-    body.dark-mode .cd-decision-status-box {
-      background-color: #252a36;
-    }
-
-    .cd-decision-status-label {
-      font-size: 10.5px;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.35px;
-      font-weight: 600;
-    }
-
-    .cd-decision-status-value {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .cd-decision-status-value.is-approved {
-      color: #16a34a;
-    }
-
-    .cd-decision-status-value.is-rejected {
-      color: #dc2626;
-    }
-
-    .cd-decision-reason-text {
-      font-size: 11px;
-      color: #ef4444;
-      word-break: break-word;
-      display: none;
-    }
-
-    .cd-decision-reason-text.show {
-      display: block;
+      flex: 1;
+      min-height: 0;
+      height: 100%;
     }
 
     .cd-global-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 2px;
     }
 
     .cd-global-actions .cd-decision-btn {
       width: 100%;
       min-width: 0;
-      height: 34px;
+      height: 36px;
       font-size: 12.5px;
       font-weight: 600;
     }
@@ -1493,7 +1440,7 @@
     .cd-decision-divider {
       height: 1px;
       background-color: var(--border-lighter);
-      margin: 4px 0;
+      margin: 2px 0;
     }
 
     .cd-info-card {
@@ -1531,8 +1478,11 @@
     }
 
     .cd-decision-card .cd-info-card-body {
-      padding: 12px;
-      gap: 12px;
+      flex: 1;
+      min-height: 0;
+      padding: 14px 12px 12px;
+      gap: 14px;
+      overflow-y: auto;
     }
 
     .cd-kv-row {
@@ -1774,7 +1724,8 @@
 
     .cd-pic-img-wrap {
       width: 100%;
-      height: 145px;
+      aspect-ratio: 1 / 1;
+      height: auto;
       overflow: hidden;
       background: #1b1533;
       cursor: zoom-in;
@@ -1782,7 +1733,8 @@
     }
 
     .cd-pictures-grid.single-item .cd-pic-img-wrap {
-      height: 190px;
+      aspect-ratio: 1 / 1;
+      height: auto;
     }
 
     .cd-pic-index-badge {
@@ -2292,7 +2244,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: auto;
+      padding-top: 12px;
     }
 
     .cd-btn-submit-exit {
@@ -3405,7 +3358,7 @@
                   <polyline points="15 18 9 12 15 6" />
                 </svg>
               </button>
-              <span class="cd-banner-title">Content Details</span>
+              <span class="cd-banner-title" id="cdBannerTitle">BP_Dynamic_Review</span>
             </div>
             <span class="cd-banner-timer review-only" id="cdBannerTimer" aria-label="Review timer">4:44</span>
           </div>
@@ -3593,14 +3546,6 @@
               <section class="cd-info-card cd-decision-card">
                 <div class="cd-info-card-header">Moderation Decision</div>
                 <div class="cd-info-card-body">
-                  <p class="cd-decision-scope-note">Applies globally to all Media &amp; Text fields in this task.</p>
-
-                  <div class="cd-decision-status-box">
-                    <span class="cd-decision-status-label">Decision Status</span>
-                    <span class="cd-decision-status-value" id="cdGlobalDecisionStatus">Pending</span>
-                    <span class="cd-decision-reason-text" id="cdGlobalDecisionReason"></span>
-                  </div>
-
                   <div class="cd-global-actions" id="cdGlobalDecisionRow">
                     <button type="button" class="cd-decision-btn approve" data-global-action="approve">Approve</button>
                     <button type="button" class="cd-decision-btn reject" data-global-action="reject">Reject</button>
@@ -3845,6 +3790,7 @@
 
       // View 3 (Content Details) elements
       const backToQueueDetailBtn = document.getElementById('backToQueueDetailBtn');
+      const cdBannerTitle = document.getElementById('cdBannerTitle');
       const cdBannerTimer = document.getElementById('cdBannerTimer');
       const cdContentId = document.getElementById('cdContentId');
       const cdPublishedTime = document.getElementById('cdPublishedTime');
@@ -3878,8 +3824,6 @@
       const cdTextHeader = document.getElementById('cdTextHeader');
       const cdTextBody = document.getElementById('cdTextBody');
       const cdTextVerdicts = document.getElementById('cdTextVerdicts');
-      const cdGlobalDecisionStatus = document.getElementById('cdGlobalDecisionStatus');
-      const cdGlobalDecisionReason = document.getElementById('cdGlobalDecisionReason');
       const cdGlobalDecisionRow = document.getElementById('cdGlobalDecisionRow');
       const cdRemarkInput = document.getElementById('cdRemarkInput');
       const cdSubmitExitBtn = document.getElementById('cdSubmitExitBtn');
@@ -4908,26 +4852,10 @@
         // Update TEXT verdicts globally
         updateReviewTextVerdictUI(decision, rejectReason);
 
-        // Update Column 3 global buttons & status box
+        // Update Column 3 global buttons
         cdGlobalDecisionRow.querySelectorAll('.cd-decision-btn').forEach(btn => {
           btn.classList.toggle('selected', btn.dataset.globalAction === decision);
         });
-
-        cdGlobalDecisionStatus.classList.toggle('is-approved', decision === 'approve');
-        cdGlobalDecisionStatus.classList.toggle('is-rejected', decision === 'reject');
-        cdGlobalDecisionStatus.textContent = decision === 'approve'
-          ? 'Approved (All Fields)'
-          : decision === 'reject'
-            ? 'Rejected (All Fields)'
-            : 'Pending';
-
-        if (decision === 'reject' && rejectReason) {
-          cdGlobalDecisionReason.textContent = rejectReason;
-          cdGlobalDecisionReason.classList.add('show');
-        } else {
-          cdGlobalDecisionReason.textContent = '';
-          cdGlobalDecisionReason.classList.remove('show');
-        }
 
         if (!silent && decision) {
           if (decision === 'approve') {
@@ -5125,6 +5053,7 @@
           rejectReason: ''
         };
 
+        cdBannerTitle.textContent = queueName;
         cdContentId.textContent = sample.contentId;
         cdPublishedTime.textContent = sample.publishedTime;
         cdContentType.textContent = sample.contentType;
@@ -5239,6 +5168,7 @@
         const baseContentId = 8935141660706643728n - BigInt((item.no - 1) * 137);
         const baseUserId = 7493939779946075169n - BigInt((item.no - 1) * 91);
 
+        cdBannerTitle.textContent = state.activeQueueName || 'Content Details';
         cdContentId.textContent = isFirstSample ? '8935141660706643728' : String(baseContentId);
         cdPublishedTime.textContent = isFirstSample ? '2026-12-04 15:46:43' : item.publishTime;
         cdContentType.textContent = contentType;
