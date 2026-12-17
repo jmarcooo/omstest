@@ -1564,6 +1564,101 @@
       bottom: -9px;
     }
 
+    .cd-media-card.hidden {
+      display: none;
+    }
+
+    .cd-pictures-grid.video-mode {
+      grid-template-columns: minmax(0, 360px);
+    }
+
+    .cd-video-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: #0f172a;
+      cursor: pointer;
+    }
+
+    .cd-video-poster {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.88);
+      transition: transform 0.25s ease, filter 0.2s ease;
+    }
+
+    .cd-video-wrap:hover .cd-video-poster {
+      filter: brightness(0.95);
+    }
+
+    .cd-video-play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: rgba(15, 23, 42, 0.62);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+      z-index: 2;
+    }
+
+    .cd-video-play-btn:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+      background: rgba(64, 158, 255, 0.85);
+    }
+
+    .cd-video-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 10px 8px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      z-index: 2;
+    }
+
+    .cd-video-progress {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+    }
+
+    .cd-video-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #409eff;
+      transition: width 0.25s linear;
+    }
+
+    .cd-video-wrap .cd-pic-select-btn {
+      top: 8px;
+      right: 8px;
+      bottom: auto;
+    }
+
+    .cd-auto-media-group.hidden {
+      display: none;
+    }
+
     /* Element UI Vertical Timeline for Moderation Verdicts */
     .cd-timeline {
       list-style: none;
@@ -3016,19 +3111,21 @@
                     <span class="cd-kv-value">TEXT</span>
                   </div>
 
-                  <div class="cd-kv-group-spacer" aria-hidden="true"></div>
+                  <div class="cd-auto-media-group" id="cdAutoMediaGroup">
+                    <div class="cd-kv-group-spacer" aria-hidden="true"></div>
 
-                  <div class="cd-kv-row">
-                    <span class="cd-kv-label">Request ID:</span>
-                    <span class="cd-kv-value" id="cdAutoImgReqId">1217ad39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb</span>
-                  </div>
-                  <div class="cd-kv-row">
-                    <span class="cd-kv-label">Business ID:</span>
-                    <span class="cd-kv-value" id="cdAutoImgBizId">cc93e29ce41a62c178eb</span>
-                  </div>
-                  <div class="cd-kv-row">
-                    <span class="cd-kv-label">Content Type:</span>
-                    <span class="cd-kv-value">IMAGE</span>
+                    <div class="cd-kv-row">
+                      <span class="cd-kv-label">Request ID:</span>
+                      <span class="cd-kv-value" id="cdAutoImgReqId">1217ad39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb</span>
+                    </div>
+                    <div class="cd-kv-row">
+                      <span class="cd-kv-label">Business ID:</span>
+                      <span class="cd-kv-value" id="cdAutoImgBizId">cc93e29ce41a62c178eb</span>
+                    </div>
+                    <div class="cd-kv-row">
+                      <span class="cd-kv-label">Content Type:</span>
+                      <span class="cd-kv-value" id="cdAutoMediaType">IMAGE</span>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -3036,8 +3133,8 @@
 
             <!-- Right Column: Media, TEXT, Remark & Submit -->
             <div class="cd-right-col">
-              <!-- Media Card (up to 9 pictures) -->
-              <section class="cd-media-card" aria-label="Media">
+              <!-- Media Card (up to 9 pictures or Video) -->
+              <section class="cd-media-card" id="cdMediaCard" aria-label="Media">
                 <div class="cd-media-header-row">
                   <div class="cd-media-title-group">
                     <h2 class="cd-section-heading">Media</h2>
@@ -3336,8 +3433,11 @@
       const cdReviewTime = document.getElementById('cdReviewTime');
       const cdAutoTextReqId = document.getElementById('cdAutoTextReqId');
       const cdAutoTextBizId = document.getElementById('cdAutoTextBizId');
+      const cdAutoMediaGroup = document.getElementById('cdAutoMediaGroup');
       const cdAutoImgReqId = document.getElementById('cdAutoImgReqId');
       const cdAutoImgBizId = document.getElementById('cdAutoImgBizId');
+      const cdAutoMediaType = document.getElementById('cdAutoMediaType');
+      const cdMediaCard = document.getElementById('cdMediaCard');
       const cdMediaCountPill = document.getElementById('cdMediaCountPill');
       const cdMediaSelectionPill = document.getElementById('cdMediaSelectionPill');
       const cdPicturesGrid = document.getElementById('cdPicturesGrid');
@@ -3401,6 +3501,44 @@
         }, 1000);
       }
 
+      let videoPreviewTimer = null;
+      let videoPreviewState = { playing: false, elapsed: 0, duration: 18 };
+
+      function formatVideoTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mins = String(Math.floor(s / 60)).padStart(2, '0');
+        const rem = String(s % 60).padStart(2, '0');
+        return `${mins}:${rem}`;
+      }
+
+      function stopVideoPreview() {
+        if (videoPreviewTimer) {
+          clearInterval(videoPreviewTimer);
+          videoPreviewTimer = null;
+        }
+        videoPreviewState.playing = false;
+      }
+
+      function resolveContentType(queueName, fallbackType) {
+        const name = String(queueName || '');
+        let base = fallbackType || 'Dynamic';
+        if (/Video/i.test(name)) {
+          base = 'Video';
+        } else if (/Comment/i.test(name)) {
+          base = 'Comment';
+        } else if (/Dynamic/i.test(name)) {
+          base = 'Dynamic';
+        } else if (/GameRate/i.test(name)) {
+          base = 'GameRate';
+        } else if (/Profile/i.test(name)) {
+          base = 'Profile';
+        } else if (/User|NickName|Avatar/i.test(name)) {
+          base = 'User';
+        }
+        const isReport = /Report/i.test(name);
+        return isReport && !/Report$/i.test(base) ? `${base} Report` : base;
+      }
+
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -3428,6 +3566,7 @@
       // ================= VIEW SWITCHING =================
       function showQueueListView() {
         stopReviewTimer();
+        stopVideoPreview();
         state.currentView = 'list';
         contentDetailsView.classList.add('hidden');
         contentDetailsView.classList.remove('review-mode');
@@ -3440,6 +3579,7 @@
 
       function returnToQueueDetailView() {
         stopReviewTimer();
+        stopVideoPreview();
         state.currentView = 'detail';
         contentDetailsView.classList.add('hidden');
         contentDetailsView.classList.remove('review-mode');
@@ -3852,57 +3992,379 @@
         { src: 'assets/leaderboard-rank.jpg', autoType: 'warn', autoText: 'ad APPjietuguanggao' }
       ];
 
-      const PENDING_REVIEW_SAMPLES = [
-        {
-          contentId: '8935141660710666130',
-          publishedTime: '2026-12-17 10:08:47',
-          contentType: 'Comment',
-          userId: '5476377146885802580',
-          userLevel: '',
-          registerTime: '2026-01-26 18:09:09',
-          violationHistory: '1',
-          followers: '0',
-          reviewerId: '1964932973378347009',
-          reviewerName: 'jon.odono@',
-          reviewTime: '',
-          textReqId: '121724a5e7300a9747cc403b0c1bb14c',
-          textBizId: '',
-          imgReqId: '1217ad39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb',
-          imgBizId: 'cc93e29ce41a62c178eb',
-          mediaItems: MEDIA_GALLERY_ITEMS.slice(0, 9),
-          headerText: '',
-          bodyText: '10 Pacquiao Boxing Gloves',
-          contextText: '10 Pacquiao Boxing Gloves'
-        },
-        {
-          contentId: '8935141660710666149',
-          publishedTime: '2026-12-17 10:11:22',
-          contentType: 'Dynamic',
-          userId: '5476377146885802914',
-          userLevel: '',
-          registerTime: '2025-11-14 09:42:18',
-          violationHistory: '0',
-          followers: '12',
-          reviewerId: '1964932973378347009',
-          reviewerName: 'jon.odono@',
-          reviewTime: '',
-          textReqId: '121759b2d8103a8841cc912f0a7cc42e',
-          textBizId: '',
-          imgReqId: '1217be10f3ca91a44d7281ada60bcf91_aa84e19ce41a62c179fa',
-          imgBizId: 'aa84e19ce41a62c179fa',
-          mediaItems: [
-            MEDIA_GALLERY_ITEMS[2],
-            MEDIA_GALLERY_ITEMS[3],
-            MEDIA_GALLERY_ITEMS[4],
-            MEDIA_GALLERY_ITEMS[5],
-            MEDIA_GALLERY_ITEMS[6],
-            MEDIA_GALLERY_ITEMS[8]
-          ],
-          headerText: 'Win mo flex mo',
-          bodyText: 'Tara laro mga ka-BP! #WinMoFlexMo',
-          contextText: 'Win mo flex mo Tara laro mga ka-BP! #WinMoFlexMo'
+      const VIDEO_PLAY_ICON_SVG = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="7 4 20 12 7 20 7 4" />
+        </svg>
+      `;
+
+      const VIDEO_PAUSE_ICON_SVG = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4.5" height="16" rx="1" />
+          <rect x="13.5" y="4" width="4.5" height="16" rx="1" />
+        </svg>
+      `;
+
+      function getPendingTasksForQueue(queueName) {
+        const queueMeta = PENDING_REVIEW_DATA.find(q => q.queueName === queueName);
+        const contentType = resolveContentType(queueName, queueMeta ? queueMeta.queueType : 'Dynamic');
+        const baseType = contentType.replace(/\s+Report$/i, '');
+        const isReport = /\s+Report$/i.test(contentType);
+
+        if (baseType === 'Video') {
+          return [
+            {
+              contentId: isReport ? '8935141660710884101' : '8935141660710668201',
+              publishedTime: '2026-12-17 10:09:15',
+              contentType,
+              userId: '5476377146885804412',
+              userLevel: '',
+              registerTime: '2026-01-12 14:22:30',
+              violationHistory: isReport ? '3' : '1',
+              followers: '18',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121749e1c4102a8847dd403b0c1bb88a',
+              textBizId: '',
+              imgReqId: '1217vd88b2ea45c91f1204bdb40bef2d_aa12e29ce41a62c178ef',
+              imgBizId: 'aa12e29ce41a62c178ef',
+              mediaItems: [
+                { isVideo: true, src: 'assets/fishing-arcade.jpg', duration: 18, autoType: 'warn', autoText: 'ban weijinxingwei dubo' }
+              ],
+              headerText: 'Big Win Gameplay Highlight',
+              bodyText: 'Panoorin ang lucky spin ko ngayong gabi! #WinMoFlexMo',
+              contextText: 'Big Win Gameplay Highlight Panoorin ang lucky spin ko ngayong gabi! #WinMoFlexMo'
+            },
+            {
+              contentId: isReport ? '8935141660710884129' : '8935141660710668245',
+              publishedTime: '2026-12-17 10:12:04',
+              contentType,
+              userId: '5476377146885805108',
+              userLevel: '',
+              registerTime: '2025-12-03 19:05:11',
+              violationHistory: '0',
+              followers: '42',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121799a7e4102b7714cc403b0c1bb12d',
+              textBizId: '',
+              imgReqId: '1217vd39a6de78b61c7526bdb40bef2d_bb93e29ce41a62c191ab',
+              imgBizId: 'bb93e29ce41a62c191ab',
+              mediaItems: [
+                { isVideo: true, src: 'assets/slot-win.jpg', duration: 24, autoType: 'warn', autoText: 'ad APPjietuguanggao' }
+              ],
+              headerText: 'Jackpot Moment Replay',
+              bodyText: 'Sunod-sunod ang scatter sa BingoPlus! #BingoPlusCommunity',
+              contextText: 'Jackpot Moment Replay Sunod-sunod ang scatter sa BingoPlus! #BingoPlusCommunity'
+            }
+          ];
         }
-      ];
+
+        if (baseType === 'Comment') {
+          return [
+            {
+              contentId: isReport ? '8935141660710881010' : '8935141660710666130',
+              publishedTime: '2026-12-17 10:08:47',
+              contentType,
+              userId: '5476377146885802580',
+              userLevel: '',
+              registerTime: '2026-01-26 18:09:09',
+              violationHistory: isReport ? '2' : '1',
+              followers: '0',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121724a5e7300a9747cc403b0c1bb14c',
+              textBizId: '',
+              imgReqId: '',
+              imgBizId: '',
+              mediaItems: [],
+              headerText: '',
+              bodyText: '10 Pacquiao Boxing Gloves',
+              contextText: '10 Pacquiao Boxing Gloves'
+            },
+            {
+              contentId: isReport ? '8935141660710881038' : '8935141660710666174',
+              publishedTime: '2026-12-17 10:10:33',
+              contentType,
+              userId: '5476377146885802711',
+              userLevel: '',
+              registerTime: '2026-02-04 11:30:44',
+              violationHistory: '1',
+              followers: '4',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121735c1e7300a9747cc403b0c1bb92f',
+              textBizId: '',
+              imgReqId: '1217ad39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb',
+              imgBizId: 'cc93e29ce41a62c178eb',
+              mediaItems: [MEDIA_GALLERY_ITEMS[0]],
+              headerText: '',
+              bodyText: '10 Pacquiao Boxing Gloves — attached screenshot',
+              contextText: '10 Pacquiao Boxing Gloves — attached screenshot'
+            },
+            {
+              contentId: isReport ? '8935141660710881062' : '8935141660710666198',
+              publishedTime: '2026-12-17 10:13:05',
+              contentType,
+              userId: '5476377146885803029',
+              userLevel: '',
+              registerTime: '2025-10-19 08:15:22',
+              violationHistory: '0',
+              followers: '3',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121788f2a7300a9747cc403b0c1bb31e',
+              textBizId: '',
+              imgReqId: '',
+              imgBizId: '',
+              mediaItems: [],
+              headerText: '',
+              bodyText: 'Sana makatanggap ng bonus\uD83D\uDC97 Good luck mga ka-BP!',
+              contextText: 'Sana makatanggap ng bonus\uD83D\uDC97 Good luck mga ka-BP!'
+            }
+          ];
+        }
+
+        if (baseType === 'GameRate') {
+          return [
+            {
+              contentId: '8935141660710992004',
+              publishedTime: '2026-12-17 10:14:19',
+              contentType,
+              userId: '5476377146885809912',
+              userLevel: '',
+              registerTime: '2025-09-10 16:40:00',
+              violationHistory: '0',
+              followers: '15',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121771b5e7300a9747cc403b0c1bb44d',
+              textBizId: '',
+              imgReqId: '1217gr39a6de78b61c7526bdb40bef2d_dd93e29ce41a62c178eb',
+              imgBizId: 'dd93e29ce41a62c178eb',
+              mediaItems: [MEDIA_GALLERY_ITEMS[2]],
+              headerText: 'Super Ace — 5/5 Rating',
+              bodyText: 'Solid ang graphics at mabilis ang bonus rounds! #GameRate',
+              contextText: 'Super Ace — 5/5 Rating Solid ang graphics at mabilis ang bonus rounds! #GameRate'
+            }
+          ];
+        }
+
+        if (baseType === 'User' || baseType === 'Profile') {
+          const isAvatar = /Avatar/i.test(queueName);
+          return [
+            {
+              contentId: '8935141660710773015',
+              publishedTime: '2026-12-17 10:07:12',
+              contentType,
+              userId: '5476377146885801122',
+              userLevel: '',
+              registerTime: '2026-01-05 12:10:09',
+              violationHistory: '0',
+              followers: '8',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121711a5e7300a9747cc403b0c1bb90a',
+              textBizId: '',
+              imgReqId: isAvatar ? '1217av39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb' : '',
+              imgBizId: isAvatar ? 'cc93e29ce41a62c178eb' : '',
+              mediaItems: isAvatar ? [MEDIA_GALLERY_ITEMS[1]] : [],
+              headerText: isAvatar ? 'User Avatar Update' : (baseType === 'Profile' ? 'Profile Bio' : 'Nickname Submission'),
+              bodyText: isAvatar ? 'Avatar upload review' : (baseType === 'Profile' ? 'Lucky BingoPlus player since 2025' : 'LuckySpinKing88'),
+              contextText: isAvatar ? 'User Avatar Update Avatar upload review' : (baseType === 'Profile' ? 'Profile Bio Lucky BingoPlus player since 2025' : 'Nickname Submission LuckySpinKing88')
+            }
+          ];
+        }
+
+        // Dynamic / Dynamic Report (Image or Text only)
+        return [
+          {
+            contentId: isReport ? '8935141660710883001' : '8935141660710666149',
+            publishedTime: '2026-12-17 10:11:22',
+            contentType,
+            userId: '5476377146885802914',
+            userLevel: '',
+            registerTime: '2025-11-14 09:42:18',
+            violationHistory: isReport ? '4' : '1',
+            followers: '12',
+            reviewerId: '1964932973378347009',
+            reviewerName: 'jon.odono@',
+            reviewTime: '',
+            textReqId: '121759b2d8103a8841cc912f0a7cc42e',
+            textBizId: '',
+            imgReqId: '1217be10f3ca91a44d7281ada60bcf91_aa84e19ce41a62c179fa',
+            imgBizId: 'aa84e19ce41a62c179fa',
+            mediaItems: MEDIA_GALLERY_ITEMS.slice(0, 9),
+            headerText: 'Win mo flex mo',
+            bodyText: 'Tara laro mga ka-BP! #WinMoFlexMo',
+            contextText: 'Win mo flex mo Tara laro mga ka-BP! #WinMoFlexMo'
+          },
+          {
+            contentId: isReport ? '8935141660710883044' : '8935141660710666188',
+            publishedTime: '2026-12-17 10:14:02',
+            contentType,
+            userId: '5476377146885803510',
+            userLevel: '',
+            registerTime: '2025-12-20 15:18:40',
+            violationHistory: '0',
+            followers: '5',
+            reviewerId: '1964932973378347009',
+            reviewerName: 'jon.odono@',
+            reviewTime: '',
+            textReqId: '121763d9f1204b1284ee112f0a7cc55b',
+            textBizId: '',
+            imgReqId: '',
+            imgBizId: '',
+            mediaItems: [],
+            headerText: 'SANA MAKATANGGAP NG BONUS',
+            bodyText: 'Sana makatanggap ng bonus\uD83D\uDC97 #BingoPlusCommunity',
+            contextText: 'SANA MAKATANGGAP NG BONUS Sana makatanggap ng bonus\uD83D\uDC97 #BingoPlusCommunity'
+          },
+          {
+            contentId: isReport ? '8935141660710883079' : '8935141660710666215',
+            publishedTime: '2026-12-17 10:16:39',
+            contentType,
+            userId: '5476377146885804002',
+            userLevel: '',
+            registerTime: '2026-01-09 20:11:05',
+            violationHistory: '2',
+            followers: '24',
+            reviewerId: '1964932973378347009',
+            reviewerName: 'jon.odono@',
+            reviewTime: '',
+            textReqId: '121778a1d8103a8841cc912f0a7cc78c',
+            textBizId: '',
+            imgReqId: '1217cf22f3ca91a44d7281ada60bcf91_cc84e19ce41a62c179fb',
+            imgBizId: 'cc84e19ce41a62c179fb',
+            mediaItems: [
+              MEDIA_GALLERY_ITEMS[2],
+              MEDIA_GALLERY_ITEMS[3],
+              MEDIA_GALLERY_ITEMS[4],
+              MEDIA_GALLERY_ITEMS[5],
+              MEDIA_GALLERY_ITEMS[6],
+              MEDIA_GALLERY_ITEMS[8]
+            ],
+            headerText: 'BIG WIN! [Super Ace]!',
+            bodyText: 'Tumaya lang ako ng maliit, nanalo agad ng malaki! #WinMoFlexMo',
+            contextText: 'BIG WIN! [Super Ace]! Tumaya lang ako ng maliit, nanalo agad ng malaki! #WinMoFlexMo'
+          }
+        ];
+      }
+
+      function buildVideoMediaCardHtml(item, idx, isReviewMode) {
+        const autoDot = item.autoType === 'pass' ? 'pass' : 'warn';
+        const autoCls = item.autoType === 'pass' ? 'cd-verdict-pass' : 'cd-verdict-warn';
+        const duration = Number(item.duration) || 18;
+        const primaryItemHtml = isReviewMode
+          ? `
+              <li class="cd-timeline-item cd-pic-primary-item">
+                <span class="cd-timeline-dot neutral" aria-hidden="true"></span>
+                <span class="cd-verdict-prefix">&#21021;&#23457;</span>
+                <span class="cd-pic-primary-status"></span>
+              </li>
+            `
+          : `
+              <li class="cd-timeline-item">
+                <span class="cd-timeline-dot danger" aria-hidden="true"></span>
+                <span class="cd-verdict-prefix">&#21021;&#23457;</span><span class="cd-verdict-danger">detail.bettingAdvertising</span>
+              </li>
+            `;
+        const selectBtnHtml = isReviewMode
+          ? `
+              <button type="button" class="cd-pic-select-btn" title="Select video" aria-label="Select video" aria-pressed="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </button>
+            `
+          : '';
+
+        return `
+          <div class="cd-pic-card" data-media-index="${idx}">
+            <div class="cd-video-wrap" data-video-duration="${duration}">
+              <span class="cd-pic-index-badge">VIDEO</span>
+              <img src="${escapeHtml(item.src)}" alt="Video preview" class="cd-video-poster" />
+              <button type="button" class="cd-video-play-btn" aria-label="Play video" aria-pressed="false">
+                ${VIDEO_PLAY_ICON_SVG}
+              </button>
+              ${selectBtnHtml}
+              <div class="cd-video-controls">
+                <span class="cd-video-time">00:00 / ${formatVideoTime(duration)}</span>
+                <div class="cd-video-progress">
+                  <div class="cd-video-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <div class="cd-pic-verdicts">
+              <ul class="cd-timeline">
+                <li class="cd-timeline-item">
+                  <span class="cd-timeline-dot ${autoDot}" aria-hidden="true"></span>
+                  <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="${autoCls}">${escapeHtml(item.autoText)}</span>
+                </li>
+                ${primaryItemHtml}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      function toggleVideoPreview(wrapEl) {
+        const playBtn = wrapEl.querySelector('.cd-video-play-btn');
+        const timeEl = wrapEl.querySelector('.cd-video-time');
+        const fillEl = wrapEl.querySelector('.cd-video-progress-fill');
+        const duration = Number(wrapEl.dataset.videoDuration) || 18;
+
+        if (videoPreviewState.playing) {
+          stopVideoPreview();
+          if (playBtn) {
+            playBtn.innerHTML = VIDEO_PLAY_ICON_SVG;
+            playBtn.setAttribute('aria-label', 'Play video');
+            playBtn.setAttribute('aria-pressed', 'false');
+          }
+          return;
+        }
+
+        if (videoPreviewState.duration !== duration || videoPreviewState.elapsed >= duration) {
+          videoPreviewState.elapsed = 0;
+          videoPreviewState.duration = duration;
+        }
+        videoPreviewState.playing = true;
+        if (playBtn) {
+          playBtn.innerHTML = VIDEO_PAUSE_ICON_SVG;
+          playBtn.setAttribute('aria-label', 'Pause video');
+          playBtn.setAttribute('aria-pressed', 'true');
+        }
+
+        const updateVideoUI = () => {
+          const pct = Math.min(100, (videoPreviewState.elapsed / duration) * 100);
+          if (fillEl) fillEl.style.width = `${pct}%`;
+          if (timeEl) timeEl.textContent = `${formatVideoTime(videoPreviewState.elapsed)} / ${formatVideoTime(duration)}`;
+        };
+
+        updateVideoUI();
+        videoPreviewTimer = setInterval(() => {
+          videoPreviewState.elapsed += 0.25;
+          if (videoPreviewState.elapsed >= duration) {
+            videoPreviewState.elapsed = duration;
+            updateVideoUI();
+            stopVideoPreview();
+            if (playBtn) {
+              playBtn.innerHTML = VIDEO_PLAY_ICON_SVG;
+              playBtn.setAttribute('aria-label', 'Play video');
+              playBtn.setAttribute('aria-pressed', 'false');
+            }
+            return;
+          }
+          updateVideoUI();
+        }, 250);
+      }
 
       let reviewModeState = {
         mode: 'readonly', // 'readonly' | 'review'
@@ -3998,9 +4460,15 @@
 
       function openPendingReviewContentView(queueName, taskIdx = 0) {
         stopReviewTimer();
+        stopVideoPreview();
+        videoPreviewState = { playing: false, elapsed: 0, duration: 18 };
         state.currentView = 'content-details';
-        const sample = PENDING_REVIEW_SAMPLES[taskIdx % PENDING_REVIEW_SAMPLES.length];
+
+        const tasks = getPendingTasksForQueue(queueName);
+        const sample = tasks[taskIdx % tasks.length];
         const mediaItems = sample.mediaItems.slice(0, 9);
+        const hasMedia = mediaItems.length > 0;
+        const isVideo = hasMedia && Boolean(mediaItems[0].isVideo);
 
         reviewModeState = {
           mode: 'review',
@@ -4011,12 +4479,9 @@
           textDecision: null
         };
 
-        const queueMeta = PENDING_REVIEW_DATA.find(q => q.queueName === queueName);
-        const resolvedContentType = taskIdx === 0 && queueMeta ? queueMeta.queueType : sample.contentType;
-
         cdContentId.textContent = sample.contentId;
         cdPublishedTime.textContent = sample.publishedTime;
-        cdContentType.textContent = resolvedContentType;
+        cdContentType.textContent = sample.contentType;
 
         cdUserId.textContent = sample.userId;
         cdUserLevel.textContent = sample.userLevel;
@@ -4030,47 +4495,63 @@
 
         cdAutoTextReqId.textContent = sample.textReqId;
         cdAutoTextBizId.textContent = sample.textBizId;
-        cdAutoImgReqId.textContent = sample.imgReqId;
-        cdAutoImgBizId.textContent = sample.imgBizId;
+        cdAutoMediaGroup.classList.toggle('hidden', !hasMedia);
+        if (hasMedia) {
+          cdAutoImgReqId.textContent = sample.imgReqId;
+          cdAutoImgBizId.textContent = sample.imgBizId;
+          cdAutoMediaType.textContent = isVideo ? 'VIDEO' : 'IMAGE';
+        }
 
-        // Render up to 9 selectable Media cards in a clean 3x3 grid
-        cdMediaCountPill.textContent = `${mediaItems.length} ${mediaItems.length === 1 ? 'item' : 'items'}`;
-        cdPicturesGrid.classList.toggle('single-item', mediaItems.length === 1);
-        cdPicturesGrid.innerHTML = mediaItems.map((m, idx) => {
-          const autoDot = m.autoType === 'pass' ? 'pass' : 'warn';
-          const autoCls = m.autoType === 'pass' ? 'cd-verdict-pass' : 'cd-verdict-warn';
-          return `
-            <div class="cd-pic-card" data-media-index="${idx}">
-              <div class="cd-pic-img-wrap" data-lightbox-index="${idx}">
-                <span class="cd-pic-index-badge">#${idx + 1}</span>
-                <img src="${escapeHtml(m.src)}" alt="Media item ${idx + 1}" class="cd-pic-img" />
-                <button type="button" class="cd-pic-select-btn" title="Select media #${idx + 1}" aria-label="Select media #${idx + 1}" aria-pressed="false">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </button>
-              </div>
-              <div class="cd-pic-verdicts">
-                <ul class="cd-timeline">
-                  <li class="cd-timeline-item">
-                    <span class="cd-timeline-dot ${autoDot}" aria-hidden="true"></span>
-                    <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="${autoCls}">${escapeHtml(m.autoText)}</span>
-                  </li>
-                  <li class="cd-timeline-item cd-pic-primary-item">
-                    <span class="cd-timeline-dot neutral" aria-hidden="true"></span>
-                    <span class="cd-verdict-prefix">&#21021;&#23457;</span>
-                    <span class="cd-pic-primary-status"></span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          `;
-        }).join('');
+        // Show or hide Media card based on whether this task contains images or video
+        cdMediaCard.classList.toggle('hidden', !hasMedia);
+        cdPicturesGrid.classList.toggle('video-mode', isVideo);
+        cdPicturesGrid.classList.toggle('single-item', !isVideo && mediaItems.length === 1);
 
-        lightboxState.items = mediaItems.map((m, idx) => ({
-          src: m.src,
-          title: `Media #${idx + 1} — ${sample.contentId}`
-        }));
+        if (!hasMedia) {
+          cdPicturesGrid.innerHTML = '';
+          lightboxState.items = [];
+        } else if (isVideo) {
+          cdMediaCountPill.textContent = '1 video';
+          cdPicturesGrid.innerHTML = buildVideoMediaCardHtml(mediaItems[0], 0, true);
+          lightboxState.items = [];
+        } else {
+          cdMediaCountPill.textContent = `${mediaItems.length} ${mediaItems.length === 1 ? 'item' : 'items'}`;
+          cdPicturesGrid.innerHTML = mediaItems.map((m, idx) => {
+            const autoDot = m.autoType === 'pass' ? 'pass' : 'warn';
+            const autoCls = m.autoType === 'pass' ? 'cd-verdict-pass' : 'cd-verdict-warn';
+            return `
+              <div class="cd-pic-card" data-media-index="${idx}">
+                <div class="cd-pic-img-wrap" data-lightbox-index="${idx}">
+                  <span class="cd-pic-index-badge">#${idx + 1}</span>
+                  <img src="${escapeHtml(m.src)}" alt="Media item ${idx + 1}" class="cd-pic-img" />
+                  <button type="button" class="cd-pic-select-btn" title="Select media #${idx + 1}" aria-label="Select media #${idx + 1}" aria-pressed="false">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="cd-pic-verdicts">
+                  <ul class="cd-timeline">
+                    <li class="cd-timeline-item">
+                      <span class="cd-timeline-dot ${autoDot}" aria-hidden="true"></span>
+                      <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="${autoCls}">${escapeHtml(m.autoText)}</span>
+                    </li>
+                    <li class="cd-timeline-item cd-pic-primary-item">
+                      <span class="cd-timeline-dot neutral" aria-hidden="true"></span>
+                      <span class="cd-verdict-prefix">&#21021;&#23457;</span>
+                      <span class="cd-pic-primary-status"></span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          lightboxState.items = mediaItems.map((m, idx) => ({
+            src: m.src,
+            title: `Media #${idx + 1} — ${sample.contentId}`
+          }));
+        }
 
         syncSelectAllBtnState();
         syncPicDecisionButtonsUI();
@@ -4099,6 +4580,8 @@
 
       function openContentDetailsView(itemNo) {
         stopReviewTimer();
+        stopVideoPreview();
+        videoPreviewState = { playing: false, elapsed: 0, duration: 18 };
         const dataset = getQueueDataset(state.activeQueueName);
         const item = dataset.items.find(i => i.no === Number(itemNo));
         if (!item) return;
@@ -4108,7 +4591,8 @@
         reviewModeState.mode = 'readonly';
 
         const queueMeta = QUEUE_DATA.find(q => q.queueName === state.activeQueueName);
-        const contentType = queueMeta ? queueMeta.queueType : 'Dynamic';
+        const contentType = resolveContentType(state.activeQueueName, queueMeta ? queueMeta.queueType : 'Dynamic');
+        const baseType = contentType.replace(/\s+Report$/i, '');
 
         // Populate exact screenshot sample details for Row 1, or tailored fields for any other row
         const isFirstSample = state.activeQueueName === 'BP_Dynamic_Review' && item.no === 1;
@@ -4129,37 +4613,58 @@
         cdReviewerName.textContent = isFirstSample ? 'roldan.m@' : (item.publisher || 'roldan.m@');
         cdReviewTime.textContent = isFirstSample ? '2026-12-04 15:47:10' : item.publishTime;
 
-        // Render Media cards (up to 9)
-        const picCount = Math.min(9, Math.max(1, item.pictureNum || 1));
-        cdMediaCountPill.textContent = `${picCount} ${picCount === 1 ? 'item' : 'items'}`;
-        cdPicturesGrid.classList.toggle('single-item', picCount === 1);
+        // Render Media section based on Content Type (Video / Image / Text-only)
+        const isVideo = baseType === 'Video' || Number(item.videoDuration) > 0;
+        const isNickNameOrProfile = /NickName|Profile/i.test(state.activeQueueName);
+        const picCount = isVideo || isNickNameOrProfile ? 0 : Math.min(9, Math.max(0, Number(item.pictureNum) || 0));
+        const hasMedia = isVideo || picCount > 0;
+
+        cdMediaCard.classList.toggle('hidden', !hasMedia);
+        cdPicturesGrid.classList.toggle('video-mode', isVideo);
+        cdPicturesGrid.classList.toggle('single-item', !isVideo && picCount === 1);
         cdPicturesGrid.innerHTML = '';
         lightboxState.items = [];
 
-        for (let i = 0; i < picCount; i++) {
-          const src = i === 0 ? 'assets/slot-win.jpg' : MEDIA_GALLERY_ITEMS[i % MEDIA_GALLERY_ITEMS.length].src;
-          lightboxState.items.push({ src, title: `Media #${i + 1} — ${cdContentId.textContent}` });
-          const card = document.createElement('div');
-          card.className = 'cd-pic-card';
-          card.innerHTML = `
-            <div class="cd-pic-img-wrap" data-lightbox-index="${i}">
-              <span class="cd-pic-index-badge">#${i + 1}</span>
-              <img src="${src}" alt="Uploaded media item ${i + 1}" class="cd-pic-img" />
-            </div>
-            <div class="cd-pic-verdicts">
-              <ul class="cd-timeline">
-                <li class="cd-timeline-item">
-                  <span class="cd-timeline-dot warn" aria-hidden="true"></span>
-                  <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="cd-verdict-warn">ad APPjietuguanggao shoujijiepingguanggao</span>
-                </li>
-                <li class="cd-timeline-item">
-                  <span class="cd-timeline-dot danger" aria-hidden="true"></span>
-                  <span class="cd-verdict-prefix">&#21021;&#23457;</span><span class="cd-verdict-danger">detail.bettingAdvertising</span>
-                </li>
-              </ul>
-            </div>
-          `;
-          cdPicturesGrid.appendChild(card);
+        if (isVideo) {
+          cdMediaCountPill.textContent = '1 video';
+          cdPicturesGrid.innerHTML = buildVideoMediaCardHtml(
+            {
+              isVideo: true,
+              src: item.no % 2 === 1 ? 'assets/fishing-arcade.jpg' : 'assets/slot-win.jpg',
+              duration: Number(item.videoDuration) || 18,
+              autoType: 'warn',
+              autoText: 'ad APPjietuguanggao shoujijiepingguanggao'
+            },
+            0,
+            false
+          );
+        } else if (picCount > 0) {
+          cdMediaCountPill.textContent = `${picCount} ${picCount === 1 ? 'item' : 'items'}`;
+          for (let i = 0; i < picCount; i++) {
+            const src = i === 0 ? 'assets/slot-win.jpg' : MEDIA_GALLERY_ITEMS[i % MEDIA_GALLERY_ITEMS.length].src;
+            lightboxState.items.push({ src, title: `Media #${i + 1} — ${cdContentId.textContent}` });
+            const card = document.createElement('div');
+            card.className = 'cd-pic-card';
+            card.innerHTML = `
+              <div class="cd-pic-img-wrap" data-lightbox-index="${i}">
+                <span class="cd-pic-index-badge">#${i + 1}</span>
+                <img src="${src}" alt="Uploaded media item ${i + 1}" class="cd-pic-img" />
+              </div>
+              <div class="cd-pic-verdicts">
+                <ul class="cd-timeline">
+                  <li class="cd-timeline-item">
+                    <span class="cd-timeline-dot warn" aria-hidden="true"></span>
+                    <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="cd-verdict-warn">ad APPjietuguanggao shoujijiepingguanggao</span>
+                  </li>
+                  <li class="cd-timeline-item">
+                    <span class="cd-timeline-dot danger" aria-hidden="true"></span>
+                    <span class="cd-verdict-prefix">&#21021;&#23457;</span><span class="cd-verdict-danger">detail.bettingAdvertising</span>
+                  </li>
+                </ul>
+              </div>
+            `;
+            cdPicturesGrid.appendChild(card);
+          }
         }
 
         // Render TEXT section (H + T + Context + Read-Only Verdicts)
@@ -4167,6 +4672,11 @@
           cdTextHeader.innerHTML = '<span>Tara baka simula natu ng bigayan</span><span>#WinMoFlexMo</span>';
           cdTextBody.textContent = '#WinMoFlexMo';
           cdContextText.textContent = 'Tara baka simula natu ng bigayan #WinMoFlexMo #WinMoFlexMo';
+        } else if (baseType === 'Comment') {
+          const bodyText = item.text || '10 Pacquiao Boxing Gloves';
+          cdTextHeader.innerHTML = '<span>&nbsp;</span>';
+          cdTextBody.textContent = bodyText;
+          cdContextText.textContent = bodyText;
         } else {
           const headerTitle = item.title || 'Tara baka simula natu ng bigayan';
           const bodyText = item.text || '#WinMoFlexMo';
@@ -4407,6 +4917,11 @@
           selectBtn.setAttribute('aria-pressed', String(isSelected));
           if (card) card.classList.toggle('is-selected', isSelected);
           syncSelectAllBtnState();
+          return;
+        }
+        const videoWrap = e.target.closest('.cd-video-wrap');
+        if (videoWrap) {
+          toggleVideoPreview(videoWrap);
           return;
         }
         const wrap = e.target.closest('[data-lightbox-index]');
