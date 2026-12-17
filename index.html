@@ -1379,11 +1379,16 @@
 
     .cd-kv-row {
       display: grid;
-      grid-template-columns: 100px 1fr;
+      grid-template-columns: 108px 1fr;
       column-gap: 8px;
       align-items: baseline;
       font-size: 11.5px;
       line-height: 1.4;
+    }
+
+    .cd-kv-row.is-avatar-row {
+      align-items: center;
+      margin-top: 2px;
     }
 
     .cd-kv-label {
@@ -1397,6 +1402,51 @@
       font-weight: 400;
       overflow-wrap: anywhere;
       word-break: break-word;
+    }
+
+    .cd-vip-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #b45309;
+      background-color: #fef3c7;
+      border: 1px solid #fde68a;
+      line-height: 1.35;
+    }
+
+    body.dark-mode .cd-vip-badge {
+      color: #fcd34d;
+      background-color: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .cd-user-avatar-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background-color: #f3f5f8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .cd-user-avatar-box:hover {
+      border-color: var(--primary-blue);
+      transform: scale(1.03);
+    }
+
+    .cd-user-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .cd-media-card {
@@ -3057,20 +3107,32 @@
                     <span class="cd-kv-value" id="cdUserId">7493939779946075169</span>
                   </div>
                   <div class="cd-kv-row">
-                    <span class="cd-kv-label">User Level:</span>
-                    <span class="cd-kv-value" id="cdUserLevel"></span>
+                    <span class="cd-kv-label">Username:</span>
+                    <span class="cd-kv-value" id="cdUsername">bingoplusqplrz5a</span>
                   </div>
                   <div class="cd-kv-row">
-                    <span class="cd-kv-label">Register Time:</span>
-                    <span class="cd-kv-value" id="cdRegisterTime">2025-10-31 01:28:10</span>
+                    <span class="cd-kv-label">Nickname:</span>
+                    <span class="cd-kv-value" id="cdNickname">LuckyJuan88</span>
                   </div>
                   <div class="cd-kv-row">
-                    <span class="cd-kv-label">Violation History:</span>
-                    <span class="cd-kv-value" id="cdViolationHistory">22</span>
+                    <span class="cd-kv-label">User Badge Level:</span>
+                    <span class="cd-kv-value"><span class="cd-vip-badge" id="cdUserBadgeLevel">VIP 3</span></span>
                   </div>
                   <div class="cd-kv-row">
-                    <span class="cd-kv-label">Followers:</span>
-                    <span class="cd-kv-value" id="cdFollowers">6</span>
+                    <span class="cd-kv-label">Following Count:</span>
+                    <span class="cd-kv-value" id="cdFollowingCount">42</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Follower Count:</span>
+                    <span class="cd-kv-value" id="cdFollowerCount">128</span>
+                  </div>
+                  <div class="cd-kv-row is-avatar-row">
+                    <span class="cd-kv-label">Avatar:</span>
+                    <span class="cd-kv-value">
+                      <span class="cd-user-avatar-box" id="cdUserAvatarBox" title="Preview user avatar">
+                        <img class="cd-user-avatar-img" id="cdUserAvatar" alt="User avatar" />
+                      </span>
+                    </span>
                   </div>
                 </div>
               </section>
@@ -3424,10 +3486,13 @@
       const cdPublishedTime = document.getElementById('cdPublishedTime');
       const cdContentType = document.getElementById('cdContentType');
       const cdUserId = document.getElementById('cdUserId');
-      const cdUserLevel = document.getElementById('cdUserLevel');
-      const cdRegisterTime = document.getElementById('cdRegisterTime');
-      const cdViolationHistory = document.getElementById('cdViolationHistory');
-      const cdFollowers = document.getElementById('cdFollowers');
+      const cdUsername = document.getElementById('cdUsername');
+      const cdNickname = document.getElementById('cdNickname');
+      const cdUserBadgeLevel = document.getElementById('cdUserBadgeLevel');
+      const cdFollowingCount = document.getElementById('cdFollowingCount');
+      const cdFollowerCount = document.getElementById('cdFollowerCount');
+      const cdUserAvatarBox = document.getElementById('cdUserAvatarBox');
+      const cdUserAvatar = document.getElementById('cdUserAvatar');
       const cdReviewerId = document.getElementById('cdReviewerId');
       const cdReviewerName = document.getElementById('cdReviewerName');
       const cdReviewTime = document.getElementById('cdReviewTime');
@@ -4458,6 +4523,90 @@
         `;
       }
 
+      const RANDOM_NICKNAMES = [
+        'LuckyJuan88', 'QueenB_PH', 'KuyaSpin', 'AteGanda_BP',
+        'AceMaster24', 'MannyFan10', 'BingoBossPH', 'SwerteKing',
+        'PinoyJackpot', 'StarPlayer99', 'TitoLucky', 'JessaWins',
+        'CarloFlex', 'Mikaela_PH', 'RicoScatter', 'NicaBonus',
+        'DanteSpin', 'LizaBingo', 'KevWinPH', 'MaritesLucky',
+        'PogiBet88', 'ChinitaPlay', 'BossGelo', 'BebeJackpot'
+      ];
+
+      const AVATAR_THEMES = [
+        { bg1: '#3b82f6', bg2: '#1d4ed8', shirt: '#e0f2fe', skin: '#fde6c4', hair: '#1e293b' },
+        { bg1: '#f97316', bg2: '#ea580c', shirt: '#ffedd5', skin: '#f5d0a9', hair: '#27272a' },
+        { bg1: '#10b981', bg2: '#047857', shirt: '#d1fae5', skin: '#fbd9b4', hair: '#3f2a1d' },
+        { bg1: '#8b5cf6', bg2: '#6d28d9', shirt: '#ede9fe', skin: '#f3c69f', hair: '#18181b' },
+        { bg1: '#ec4899', bg2: '#be185d', shirt: '#fce7f3', skin: '#fde2c8', hair: '#312e81' },
+        { bg1: '#06b6d4', bg2: '#0e7490', shirt: '#cffafe', skin: '#e8b991', hair: '#1f2937' },
+        { bg1: '#eab308', bg2: '#b45309', shirt: '#fef9c3', skin: '#f7cfa9', hair: '#292524' },
+        { bg1: '#ef4444', bg2: '#b91c1c', shirt: '#fee2e2', skin: '#fbdcc4', hair: '#111827' }
+      ];
+
+      function generateRandomUsername() {
+        const letters = 'abcdefghijklmnopqrstuvwxyz';
+        const digits = '0123456789';
+        const alnum = letters + digits;
+        const chars = [
+          letters[Math.floor(Math.random() * letters.length)],
+          digits[Math.floor(Math.random() * digits.length)]
+        ];
+        for (let i = 0; i < 4; i++) {
+          chars.push(alnum[Math.floor(Math.random() * alnum.length)]);
+        }
+        for (let i = chars.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = chars[i];
+          chars[i] = chars[j];
+          chars[j] = tmp;
+        }
+        return 'bingoplusq' + chars.join('');
+      }
+
+      function buildUserAvatarDataUri(nickname) {
+        const theme = AVATAR_THEMES[Math.floor(Math.random() * AVATAR_THEMES.length)];
+        const initial = String(nickname || 'U').replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase() || 'U';
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${theme.bg1}" />
+                <stop offset="100%" stop-color="${theme.bg2}" />
+              </linearGradient>
+            </defs>
+            <rect width="96" height="96" fill="url(#g)" />
+            <circle cx="78" cy="18" r="22" fill="rgba(255,255,255,0.12)" />
+            <path d="M16 96 C18 72 32 64 48 64 C64 64 78 72 80 96 Z" fill="${theme.shirt}" />
+            <circle cx="48" cy="40" r="17" fill="${theme.skin}" />
+            <path d="M31 37 C32 23 40 19 48 19 C56 19 64 23 65 37 C60 31 54 29 48 29 C42 29 36 31 31 37 Z" fill="${theme.hair}" />
+            <circle cx="42.5" cy="41" r="1.8" fill="#1e293b" />
+            <circle cx="53.5" cy="41" r="1.8" fill="#1e293b" />
+            <path d="M43 48 Q48 52 53 48" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round" />
+            <rect x="64" y="66" width="24" height="22" rx="6" fill="rgba(15,23,42,0.72)" />
+            <text x="76" y="81.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">${initial}</text>
+          </svg>
+        `.trim();
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      function populateUserInfoCard(userId) {
+        const username = generateRandomUsername();
+        const nickname = RANDOM_NICKNAMES[Math.floor(Math.random() * RANDOM_NICKNAMES.length)];
+        const vipLevel = `VIP ${Math.floor(Math.random() * 9) + 1}`;
+        const followingCount = Math.floor(Math.random() * 350) + 1;
+        const followerCount = Math.floor(Math.random() * 1800) + 1;
+        const avatarUri = buildUserAvatarDataUri(nickname);
+
+        cdUserId.textContent = String(userId);
+        cdUsername.textContent = username;
+        cdNickname.textContent = nickname;
+        cdUserBadgeLevel.textContent = vipLevel;
+        cdFollowingCount.textContent = String(followingCount);
+        cdFollowerCount.textContent = String(followerCount);
+        cdUserAvatar.src = avatarUri;
+        cdUserAvatar.alt = `${nickname} avatar`;
+      }
+
       function openPendingReviewContentView(queueName, taskIdx = 0) {
         stopReviewTimer();
         stopVideoPreview();
@@ -4483,11 +4632,7 @@
         cdPublishedTime.textContent = sample.publishedTime;
         cdContentType.textContent = sample.contentType;
 
-        cdUserId.textContent = sample.userId;
-        cdUserLevel.textContent = sample.userLevel;
-        cdRegisterTime.textContent = sample.registerTime;
-        cdViolationHistory.textContent = sample.violationHistory;
-        cdFollowers.textContent = sample.followers;
+        populateUserInfoCard(sample.userId);
 
         cdReviewerId.textContent = sample.reviewerId;
         cdReviewerName.textContent = sample.reviewerName;
@@ -4603,11 +4748,7 @@
         cdPublishedTime.textContent = isFirstSample ? '2026-12-04 15:46:43' : item.publishTime;
         cdContentType.textContent = contentType;
 
-        cdUserId.textContent = isFirstSample ? '7493939779946075169' : String(baseUserId);
-        cdUserLevel.textContent = '';
-        cdRegisterTime.textContent = '2025-10-31 01:28:10';
-        cdViolationHistory.textContent = isFirstSample ? '22' : String((item.no * 3) % 25);
-        cdFollowers.textContent = isFirstSample ? '6' : String((item.no * 2 + 4) % 30);
+        populateUserInfoCard(isFirstSample ? '7493939779946075169' : String(baseUserId));
 
         cdReviewerId.textContent = '1896487219478691842';
         cdReviewerName.textContent = isFirstSample ? 'roldan.m@' : (item.publisher || 'roldan.m@');
@@ -4906,6 +5047,13 @@
       cdContextToggle.addEventListener('click', () => {
         const collapsed = cdContextSection.classList.toggle('collapsed');
         cdContextToggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      cdUserAvatarBox.addEventListener('click', () => {
+        if (!cdUserAvatar.src) return;
+        queueModalTitle.textContent = `User Avatar — ${cdNickname.textContent} (${cdUsername.textContent})`;
+        queueModalBody.innerHTML = `<img src="${escapeHtml(cdUserAvatar.src)}" alt="${escapeHtml(cdUserAvatar.alt)}" class="lightbox-img" style="max-width:260px;border-radius:10px;" />`;
+        queueModal.classList.add('open');
       });
 
       cdPicturesGrid.addEventListener('click', (e) => {
