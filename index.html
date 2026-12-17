@@ -966,6 +966,11 @@
       background-color: rgba(255, 255, 255, 0.02);
     }
 
+    .queue-table tbody tr.queue-row-new td {
+      color: #ef4444;
+      font-weight: 500;
+    }
+
     .action-link {
       color: var(--primary);
       text-decoration: none;
@@ -2645,6 +2650,7 @@
                   <option value="Dynamic">Dynamic</option>
                   <option value="User">User</option>
                   <option value="Profile">Profile</option>
+                  <option value="GameRate">GameRate</option>
                 </select>
                 <svg class="el-select-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="6 9 12 15 18 9" />
@@ -2740,13 +2746,13 @@
 
               <!-- Pagination Footer -->
               <div class="pagination-bar" aria-label="Table pagination">
-                <span class="pagination-total" id="paginationTotal">Total 9</span>
+                <span class="pagination-total" id="paginationTotal">Total 13</span>
 
                 <div class="page-size-wrap">
                   <select class="page-size-select" id="pageSizeSelect" aria-label="Items per page">
-                    <option value="10" selected>10/page</option>
+                    <option value="10">10/page</option>
                     <option value="5">5/page</option>
-                    <option value="20">20/page</option>
+                    <option value="20" selected>20/page</option>
                     <option value="50">50/page</option>
                   </select>
                   <svg class="page-size-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -3158,7 +3164,11 @@
         { no: 6, queueName: 'Comm_User_Avatar_Review', queueType: 'User', aht: '00:00:00', latency: '00:06:30', uncompletedTasks: 0, allTasks: 93197 },
         { no: 7, queueName: 'Comm_User_Profile_Review', queueType: 'Profile', aht: '00:00:00', latency: '00:00:07', uncompletedTasks: 0, allTasks: 986 },
         { no: 8, queueName: 'BP_Video_Review', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:03', uncompletedTasks: 0, allTasks: 24895 },
-        { no: 9, queueName: 'GP_Video_Review', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 0 }
+        { no: 9, queueName: 'GP_Video_Review', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 0 },
+        { no: 10, queueName: 'BP_Comment_Report', queueType: 'Comment', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 0, isNew: true },
+        { no: 11, queueName: 'BP_Dynamic_Report', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 0, isNew: true },
+        { no: 12, queueName: 'BP_Video_Report', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 0, isNew: true },
+        { no: 13, queueName: 'BP_GameRate_Review', queueType: 'GameRate', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 0, isNew: true }
       ];
 
       const PENDING_REVIEW_DATA = [
@@ -3170,7 +3180,11 @@
         { no: 6, queueName: 'Comm_User_Avatar_Review', queueType: 'User', latency: '00:05:26', tasks: '-' },
         { no: 7, queueName: 'Comm_User_Profile_Review', queueType: 'Profile', latency: '00:00:07', tasks: '-' },
         { no: 8, queueName: 'BP_Video_Review', queueType: 'Dynamic', latency: '00:00:03', tasks: '-' },
-        { no: 9, queueName: 'GP_Video_Review', queueType: 'Dynamic', latency: '00:00:00', tasks: '-' }
+        { no: 9, queueName: 'GP_Video_Review', queueType: 'Dynamic', latency: '00:00:00', tasks: '-' },
+        { no: 10, queueName: 'BP_Comment_Report', queueType: 'Comment', latency: '00:00:00', tasks: '-', isNew: true },
+        { no: 11, queueName: 'BP_Dynamic_Report', queueType: 'Dynamic', latency: '00:00:00', tasks: '-', isNew: true },
+        { no: 12, queueName: 'BP_Video_Report', queueType: 'Dynamic', latency: '00:00:00', tasks: '-', isNew: true },
+        { no: 13, queueName: 'BP_GameRate_Review', queueType: 'GameRate', latency: '00:00:00', tasks: '-', isNew: true }
       ];
 
       const BP_DYNAMIC_ITEMS = [
@@ -3241,7 +3255,7 @@
         sortField: null,
         sortDir: null,
         currentPage: 1,
-        pageSize: 10,
+        pageSize: 20,
 
         // View 2 (Queue Detail) state
         detailKeyword: '',
@@ -3582,7 +3596,10 @@
           pageRows.forEach((row, idx) => {
             const tr = document.createElement('tr');
             if (state.activeTab === 'Total' && row.no === 9 && !state.sortField) {
-              tr.className = 'row-subtle-highlight';
+              tr.classList.add('row-subtle-highlight');
+            }
+            if (row.isNew) {
+              tr.classList.add('queue-row-new');
             }
             const displayNo = state.sortField ? startIdx + idx + 1 : row.no;
             if (isPending) {
