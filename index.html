@@ -1705,7 +1705,9 @@
       bottom: auto;
     }
 
-    .cd-auto-media-group.hidden {
+    .cd-auto-text-group.hidden,
+    .cd-auto-media-group.hidden,
+    .cd-kv-group-spacer.hidden {
       display: none;
     }
 
@@ -3160,22 +3162,24 @@
               <section class="cd-info-card review-only" id="cdAutoReviewCard" aria-label="Automated Review Info">
                 <div class="cd-info-card-header">Automated Review Info</div>
                 <div class="cd-info-card-body">
-                  <div class="cd-kv-row">
-                    <span class="cd-kv-label">Request ID:</span>
-                    <span class="cd-kv-value" id="cdAutoTextReqId">121724a5e7300a9747cc403b0c1bb14c</span>
+                  <div class="cd-auto-text-group" id="cdAutoTextGroup">
+                    <div class="cd-kv-row">
+                      <span class="cd-kv-label">Request ID:</span>
+                      <span class="cd-kv-value" id="cdAutoTextReqId">121724a5e7300a9747cc403b0c1bb14c</span>
+                    </div>
+                    <div class="cd-kv-row">
+                      <span class="cd-kv-label">Business ID:</span>
+                      <span class="cd-kv-value" id="cdAutoTextBizId"></span>
+                    </div>
+                    <div class="cd-kv-row">
+                      <span class="cd-kv-label">Content Type:</span>
+                      <span class="cd-kv-value">TEXT</span>
+                    </div>
                   </div>
-                  <div class="cd-kv-row">
-                    <span class="cd-kv-label">Business ID:</span>
-                    <span class="cd-kv-value" id="cdAutoTextBizId"></span>
-                  </div>
-                  <div class="cd-kv-row">
-                    <span class="cd-kv-label">Content Type:</span>
-                    <span class="cd-kv-value">TEXT</span>
-                  </div>
+
+                  <div class="cd-kv-group-spacer" id="cdAutoGroupSpacer" aria-hidden="true"></div>
 
                   <div class="cd-auto-media-group" id="cdAutoMediaGroup">
-                    <div class="cd-kv-group-spacer" aria-hidden="true"></div>
-
                     <div class="cd-kv-row">
                       <span class="cd-kv-label">Request ID:</span>
                       <span class="cd-kv-value" id="cdAutoImgReqId">1217ad39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb</span>
@@ -3222,7 +3226,7 @@
               </section>
 
               <!-- TEXT Card -->
-              <section class="cd-media-card" aria-label="Text">
+              <section class="cd-media-card" id="cdTextCard" aria-label="Text">
                 <h2 class="cd-section-heading">TEXT</h2>
 
                 <div class="cd-text-row">
@@ -3496,8 +3500,10 @@
       const cdReviewerId = document.getElementById('cdReviewerId');
       const cdReviewerName = document.getElementById('cdReviewerName');
       const cdReviewTime = document.getElementById('cdReviewTime');
+      const cdAutoTextGroup = document.getElementById('cdAutoTextGroup');
       const cdAutoTextReqId = document.getElementById('cdAutoTextReqId');
       const cdAutoTextBizId = document.getElementById('cdAutoTextBizId');
+      const cdAutoGroupSpacer = document.getElementById('cdAutoGroupSpacer');
       const cdAutoMediaGroup = document.getElementById('cdAutoMediaGroup');
       const cdAutoImgReqId = document.getElementById('cdAutoImgReqId');
       const cdAutoImgBizId = document.getElementById('cdAutoImgBizId');
@@ -3508,6 +3514,7 @@
       const cdPicturesGrid = document.getElementById('cdPicturesGrid');
       const cdSelectAllPicsBtn = document.getElementById('cdSelectAllPicsBtn');
       const cdPicDecisionRow = document.getElementById('cdPicDecisionRow');
+      const cdTextCard = document.getElementById('cdTextCard');
       const cdTextHeader = document.getElementById('cdTextHeader');
       const cdTextBody = document.getElementById('cdTextBody');
       const cdContextSection = document.getElementById('cdContextSection');
@@ -4223,27 +4230,83 @@
 
         if (baseType === 'User' || baseType === 'Profile') {
           const isAvatar = /Avatar/i.test(queueName);
+          if (isAvatar) {
+            return [
+              {
+                contentId: '8935141660710773015',
+                publishedTime: '2026-12-17 10:07:12',
+                contentType,
+                userId: '5476377146885801122',
+                reviewerId: '1964932973378347009',
+                reviewerName: 'jon.odono@',
+                reviewTime: '',
+                hasText: false,
+                textReqId: '',
+                textBizId: '',
+                imgReqId: '1217av39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb',
+                imgBizId: 'cc93e29ce41a62c178eb',
+                mediaItems: [MEDIA_GALLERY_ITEMS[1]],
+                headerText: '',
+                bodyText: '',
+                contextText: ''
+              },
+              {
+                contentId: '8935141660710773049',
+                publishedTime: '2026-12-17 10:09:44',
+                contentType,
+                userId: '5476377146885801456',
+                reviewerId: '1964932973378347009',
+                reviewerName: 'jon.odono@',
+                reviewTime: '',
+                hasText: false,
+                textReqId: '',
+                textBizId: '',
+                imgReqId: '1217av82f3ca91a44d7281ada60bcf91_ee93e29ce41a62c178fa',
+                imgBizId: 'ee93e29ce41a62c178fa',
+                mediaItems: [MEDIA_GALLERY_ITEMS[4]],
+                headerText: '',
+                bodyText: '',
+                contextText: ''
+              }
+            ];
+          }
+          const isProfile = baseType === 'Profile';
           return [
             {
               contentId: '8935141660710773015',
               publishedTime: '2026-12-17 10:07:12',
               contentType,
               userId: '5476377146885801122',
-              userLevel: '',
-              registerTime: '2026-01-05 12:10:09',
-              violationHistory: '0',
-              followers: '8',
               reviewerId: '1964932973378347009',
               reviewerName: 'jon.odono@',
               reviewTime: '',
+              hasText: true,
               textReqId: '121711a5e7300a9747cc403b0c1bb90a',
               textBizId: '',
-              imgReqId: isAvatar ? '1217av39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb' : '',
-              imgBizId: isAvatar ? 'cc93e29ce41a62c178eb' : '',
-              mediaItems: isAvatar ? [MEDIA_GALLERY_ITEMS[1]] : [],
-              headerText: isAvatar ? 'User Avatar Update' : (baseType === 'Profile' ? 'Profile Bio' : 'Nickname Submission'),
-              bodyText: isAvatar ? 'Avatar upload review' : (baseType === 'Profile' ? 'Lucky BingoPlus player since 2025' : 'LuckySpinKing88'),
-              contextText: isAvatar ? 'User Avatar Update Avatar upload review' : (baseType === 'Profile' ? 'Profile Bio Lucky BingoPlus player since 2025' : 'Nickname Submission LuckySpinKing88')
+              imgReqId: '',
+              imgBizId: '',
+              mediaItems: [],
+              headerText: '',
+              bodyText: isProfile ? 'Lucky BingoPlus player since 2025' : 'LuckySpinKing88',
+              contextText: isProfile ? 'Lucky BingoPlus player since 2025' : 'LuckySpinKing88'
+            },
+            {
+              contentId: '8935141660710773068',
+              publishedTime: '2026-12-17 10:11:05',
+              contentType,
+              userId: '5476377146885801980',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              hasText: true,
+              textReqId: '121729d4e7300a9747cc403b0c1bb51c',
+              textBizId: '',
+              imgReqId: '',
+              imgBizId: '',
+              mediaItems: [],
+              headerText: '',
+              bodyText: isProfile ? 'Big fan of Super Ace and BingoPlus' : 'SwerteBoss_PH99',
+              contextText: isProfile ? 'Big fan of Super Ace and BingoPlus' : 'SwerteBoss_PH99'
             }
           ];
         }
@@ -4617,6 +4680,7 @@
         const sample = tasks[taskIdx % tasks.length];
         const mediaItems = sample.mediaItems.slice(0, 9);
         const hasMedia = mediaItems.length > 0;
+        const hasText = sample.hasText !== false;
         const isVideo = hasMedia && Boolean(mediaItems[0].isVideo);
 
         reviewModeState = {
@@ -4638,8 +4702,12 @@
         cdReviewerName.textContent = sample.reviewerName;
         cdReviewTime.textContent = sample.reviewTime;
 
-        cdAutoTextReqId.textContent = sample.textReqId;
-        cdAutoTextBizId.textContent = sample.textBizId;
+        cdAutoTextGroup.classList.toggle('hidden', !hasText);
+        if (hasText) {
+          cdAutoTextReqId.textContent = sample.textReqId;
+          cdAutoTextBizId.textContent = sample.textBizId;
+        }
+        cdAutoGroupSpacer.classList.toggle('hidden', !(hasText && hasMedia));
         cdAutoMediaGroup.classList.toggle('hidden', !hasMedia);
         if (hasMedia) {
           cdAutoImgReqId.textContent = sample.imgReqId;
@@ -4701,13 +4769,16 @@
         syncSelectAllBtnState();
         syncPicDecisionButtonsUI();
 
-        // Render TEXT section
-        cdTextHeader.innerHTML = sample.headerText ? `<span>${escapeHtml(sample.headerText)}</span>` : '<span>&nbsp;</span>';
-        cdTextBody.textContent = sample.bodyText;
-        cdContextText.textContent = sample.contextText;
+        // Show or hide TEXT section (Avatar is image-only; Nickname is text-only)
+        cdTextCard.classList.toggle('hidden', !hasText);
+        if (hasText) {
+          cdTextHeader.innerHTML = sample.headerText ? `<span>${escapeHtml(sample.headerText)}</span>` : '<span>&nbsp;</span>';
+          cdTextBody.textContent = sample.bodyText;
+          cdContextText.textContent = sample.contextText;
 
-        cdContextSection.classList.remove('collapsed');
-        cdContextToggle.setAttribute('aria-expanded', 'true');
+          cdContextSection.classList.remove('collapsed');
+          cdContextToggle.setAttribute('aria-expanded', 'true');
+        }
 
         // Reset text decision pills & remark
         updateReviewTextVerdictUI(null);
@@ -4754,13 +4825,21 @@
         cdReviewerName.textContent = isFirstSample ? 'roldan.m@' : (item.publisher || 'roldan.m@');
         cdReviewTime.textContent = isFirstSample ? '2026-12-04 15:47:10' : item.publishTime;
 
-        // Render Media section based on Content Type (Video / Image / Text-only)
+        // Render Media & TEXT sections based on Content Type (Avatar = image-only, NickName = text-only)
         const isVideo = baseType === 'Video' || Number(item.videoDuration) > 0;
+        const isAvatar = /Avatar/i.test(state.activeQueueName);
+        const isNickName = /NickName/i.test(state.activeQueueName);
         const isNickNameOrProfile = /NickName|Profile/i.test(state.activeQueueName);
-        const picCount = isVideo || isNickNameOrProfile ? 0 : Math.min(9, Math.max(0, Number(item.pictureNum) || 0));
+        const picCount = isVideo || isNickNameOrProfile
+          ? 0
+          : isAvatar
+            ? Math.min(9, Math.max(1, Number(item.pictureNum) || 1))
+            : Math.min(9, Math.max(0, Number(item.pictureNum) || 0));
         const hasMedia = isVideo || picCount > 0;
+        const hasText = !isAvatar;
 
         cdMediaCard.classList.toggle('hidden', !hasMedia);
+        cdTextCard.classList.toggle('hidden', !hasText);
         cdPicturesGrid.classList.toggle('video-mode', isVideo);
         cdPicturesGrid.classList.toggle('single-item', !isVideo && picCount === 1);
         cdPicturesGrid.innerHTML = '';
@@ -4782,7 +4861,9 @@
         } else if (picCount > 0) {
           cdMediaCountPill.textContent = `${picCount} ${picCount === 1 ? 'item' : 'items'}`;
           for (let i = 0; i < picCount; i++) {
-            const src = i === 0 ? 'assets/slot-win.jpg' : MEDIA_GALLERY_ITEMS[i % MEDIA_GALLERY_ITEMS.length].src;
+            const src = isAvatar
+              ? MEDIA_GALLERY_ITEMS[(i + 1) % MEDIA_GALLERY_ITEMS.length].src
+              : (i === 0 ? 'assets/slot-win.jpg' : MEDIA_GALLERY_ITEMS[i % MEDIA_GALLERY_ITEMS.length].src);
             lightboxState.items.push({ src, title: `Media #${i + 1} — ${cdContentId.textContent}` });
             const card = document.createElement('div');
             card.className = 'cd-pic-card';
@@ -4808,40 +4889,42 @@
           }
         }
 
-        // Render TEXT section (H + T + Context + Read-Only Verdicts)
-        if (isFirstSample) {
-          cdTextHeader.innerHTML = '<span>Tara baka simula natu ng bigayan</span><span>#WinMoFlexMo</span>';
-          cdTextBody.textContent = '#WinMoFlexMo';
-          cdContextText.textContent = 'Tara baka simula natu ng bigayan #WinMoFlexMo #WinMoFlexMo';
-        } else if (baseType === 'Comment') {
-          const bodyText = item.text || '10 Pacquiao Boxing Gloves';
-          cdTextHeader.innerHTML = '<span>&nbsp;</span>';
-          cdTextBody.textContent = bodyText;
-          cdContextText.textContent = bodyText;
-        } else {
-          const headerTitle = item.title || 'Tara baka simula natu ng bigayan';
-          const bodyText = item.text || '#WinMoFlexMo';
-          cdTextHeader.innerHTML = `<span>${escapeHtml(headerTitle)}</span><span>#WinMoFlexMo</span>`;
-          cdTextBody.textContent = bodyText;
-          cdContextText.textContent = `${headerTitle} ${bodyText}`.trim();
+        // Render TEXT section (H + T + Context + Read-Only Verdicts) when applicable
+        if (hasText) {
+          if (isFirstSample) {
+            cdTextHeader.innerHTML = '<span>Tara baka simula natu ng bigayan</span><span>#WinMoFlexMo</span>';
+            cdTextBody.textContent = '#WinMoFlexMo';
+            cdContextText.textContent = 'Tara baka simula natu ng bigayan #WinMoFlexMo #WinMoFlexMo';
+          } else if (baseType === 'Comment' || isNickName) {
+            const bodyText = isNickName ? (cdNickname.textContent || 'LuckySpinKing88') : (item.text || '10 Pacquiao Boxing Gloves');
+            cdTextHeader.innerHTML = '<span>&nbsp;</span>';
+            cdTextBody.textContent = bodyText;
+            cdContextText.textContent = bodyText;
+          } else {
+            const headerTitle = item.title || 'Tara baka simula natu ng bigayan';
+            const bodyText = item.text || '#WinMoFlexMo';
+            cdTextHeader.innerHTML = `<span>${escapeHtml(headerTitle)}</span><span>#WinMoFlexMo</span>`;
+            cdTextBody.textContent = bodyText;
+            cdContextText.textContent = `${headerTitle} ${bodyText}`.trim();
+          }
+
+          cdTextVerdicts.innerHTML = `
+            <li class="cd-timeline-item">
+              <span class="cd-timeline-dot pass" aria-hidden="true"></span>
+              <span class="cd-verdict-prefix">&#34701;&#20113;</span>
+              <span class="cd-verdict-pass">PASS</span>
+            </li>
+            <li class="cd-timeline-item">
+              <span class="cd-timeline-dot danger" aria-hidden="true"></span>
+              <span class="cd-verdict-prefix">&#21021;&#23457;</span>
+              <span class="cd-verdict-danger">detail.bettingAdvertising</span>
+            </li>
+          `;
+
+          // Ensure Context starts expanded
+          cdContextSection.classList.remove('collapsed');
+          cdContextToggle.setAttribute('aria-expanded', 'true');
         }
-
-        cdTextVerdicts.innerHTML = `
-          <li class="cd-timeline-item">
-            <span class="cd-timeline-dot pass" aria-hidden="true"></span>
-            <span class="cd-verdict-prefix">&#34701;&#20113;</span>
-            <span class="cd-verdict-pass">PASS</span>
-          </li>
-          <li class="cd-timeline-item">
-            <span class="cd-timeline-dot danger" aria-hidden="true"></span>
-            <span class="cd-verdict-prefix">&#21021;&#23457;</span>
-            <span class="cd-verdict-danger">detail.bettingAdvertising</span>
-          </li>
-        `;
-
-        // Ensure Context starts expanded
-        cdContextSection.classList.remove('collapsed');
-        cdContextToggle.setAttribute('aria-expanded', 'true');
 
         // Disable review-mode and switch views
         contentDetailsView.classList.remove('review-mode');
