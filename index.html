@@ -2360,6 +2360,192 @@
       background-color: var(--tag-bg);
     }
 
+    /* ================= REJECT REASON MODAL ================= */
+    .reject-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 15vh 16px 24px;
+      z-index: 2100;
+    }
+
+    .reject-modal-backdrop.open {
+      display: flex;
+    }
+
+    .reject-modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      background: var(--bg-card);
+      border-radius: 4px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+      animation: modalIn 0.16s ease-out;
+    }
+
+    .reject-modal-header {
+      padding: 20px 20px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reject-modal-title {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 24px;
+      margin: 0;
+    }
+
+    .reject-modal-close {
+      border: none;
+      background: transparent;
+      color: #909399;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      transition: color 0.15s ease;
+    }
+
+    .reject-modal-close:hover {
+      color: var(--primary);
+    }
+
+    .reject-modal-body {
+      padding: 34px 20px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .reject-select-wrap {
+      position: relative;
+      width: 240px;
+      max-width: 100%;
+    }
+
+    .reject-select {
+      width: 100%;
+      height: 34px;
+      padding: 0 30px 0 12px;
+      border: 1px solid #dcdfe6;
+      border-radius: 4px;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    body.dark-mode .reject-select {
+      border-color: var(--border-base);
+    }
+
+    .reject-select.is-placeholder {
+      color: #c0c4cc;
+    }
+
+    .reject-select:hover {
+      border-color: #c0c4cc;
+    }
+
+    .reject-select:focus {
+      border-color: #409eff;
+    }
+
+    .reject-select.is-invalid {
+      border-color: #f56c6c;
+    }
+
+    .reject-select-chevron {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #c0c4cc;
+      pointer-events: none;
+    }
+
+    .reject-modal-footer {
+      padding: 8px 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .reject-btn-cancel,
+    .reject-btn-confirm {
+      height: 34px;
+      min-width: 92px;
+      padding: 0 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .reject-btn-cancel {
+      background-color: #fef0f0;
+      border: 1px solid #fbc4c4;
+      color: #f56c6c;
+    }
+
+    .reject-btn-cancel:hover {
+      background-color: #f56c6c;
+      border-color: #f56c6c;
+      color: #ffffff;
+    }
+
+    .reject-btn-confirm {
+      min-width: 98px;
+      background-color: #f0f9eb;
+      border: 1px solid #c2e7b0;
+      color: #67c23a;
+    }
+
+    .reject-btn-confirm:hover {
+      background-color: #67c23a;
+      border-color: #67c23a;
+      color: #ffffff;
+    }
+
+    body.dark-mode .reject-btn-cancel {
+      background-color: rgba(245, 108, 108, 0.12);
+      border-color: rgba(245, 108, 108, 0.35);
+      color: #f89898;
+    }
+
+    body.dark-mode .reject-btn-cancel:hover {
+      background-color: #f56c6c;
+      border-color: #f56c6c;
+      color: #ffffff;
+    }
+
+    body.dark-mode .reject-btn-confirm {
+      background-color: rgba(103, 194, 58, 0.12);
+      border-color: rgba(103, 194, 58, 0.35);
+      color: #95d475;
+    }
+
+    body.dark-mode .reject-btn-confirm:hover {
+      background-color: #67c23a;
+      border-color: #67c23a;
+      color: #ffffff;
+    }
+
     /* Toast notification */
     .el-toast {
       position: fixed;
@@ -3313,6 +3499,39 @@
     </div>
   </div>
 
+  <!-- Reject Reason Modal -->
+  <div class="reject-modal-backdrop" id="rejectReasonModal" role="dialog" aria-modal="true" aria-labelledby="rejectReasonTitle">
+    <div class="reject-modal-dialog">
+      <div class="reject-modal-header">
+        <h2 class="reject-modal-title" id="rejectReasonTitle">Select the reject reason</h2>
+        <button type="button" class="reject-modal-close" id="closeRejectModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="reject-modal-body">
+        <div class="reject-select-wrap">
+          <select class="reject-select is-placeholder" id="rejectCategorySelect" aria-label="Reject reason category">
+            <option value="">Select</option>
+          </select>
+          <svg class="reject-select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+
+        <div class="reject-select-wrap">
+          <select class="reject-select is-placeholder" id="rejectDetailSelect" aria-label="Reject reason detail">
+            <option value="">Select</option>
+          </select>
+          <svg class="reject-select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </div>
+      <div class="reject-modal-footer">
+        <button type="button" class="reject-btn-cancel" id="cancelRejectModalBtn">Cancel</button>
+        <button type="button" class="reject-btn-confirm" id="confirmRejectModalBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Feedback Toast -->
   <div class="el-toast" id="elToast" role="status" aria-live="polite"></div>
 
@@ -3533,6 +3752,12 @@
       const queueModalBody = document.getElementById('queueModalBody');
       const closeModalBtn = document.getElementById('closeModalBtn');
       const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const rejectReasonModal = document.getElementById('rejectReasonModal');
+      const closeRejectModalBtn = document.getElementById('closeRejectModalBtn');
+      const rejectCategorySelect = document.getElementById('rejectCategorySelect');
+      const rejectDetailSelect = document.getElementById('rejectDetailSelect');
+      const cancelRejectModalBtn = document.getElementById('cancelRejectModalBtn');
+      const confirmRejectModalBtn = document.getElementById('confirmRejectModalBtn');
       const elToast = document.getElementById('elToast');
 
       let toastTimer = null;
@@ -4519,7 +4744,7 @@
         cdMediaSelectionPill.textContent = `${selectedCount} / ${total} selected`;
       }
 
-      function applyMediaCardDecision(cardEl, idx, decision) {
+      function applyMediaCardDecision(cardEl, idx, decision, rejectReason) {
         reviewModeState.picDecisions[idx] = decision;
         cardEl.classList.toggle('is-approved', decision === 'approve');
         cardEl.classList.toggle('is-rejected', decision === 'reject');
@@ -4530,7 +4755,7 @@
         if (!dot || !statusEl) return;
         dot.className = 'cd-timeline-dot ' + (decision === 'approve' ? 'pass' : decision === 'reject' ? 'danger' : 'neutral');
         statusEl.className = 'cd-pic-primary-status ' + (decision === 'approve' ? 'cd-verdict-pass' : decision === 'reject' ? 'cd-verdict-danger' : '');
-        statusEl.textContent = decision === 'approve' ? 'PASS' : decision === 'reject' ? 'Rejected' : '';
+        statusEl.textContent = decision === 'approve' ? 'PASS' : decision === 'reject' ? (rejectReason || 'Rejected') : '';
       }
 
       function syncPicDecisionButtonsUI() {
@@ -4543,24 +4768,25 @@
         });
       }
 
-      function applyBatchPicDecision(action) {
+      function applyBatchPicDecision(action, rejectReason) {
         const cards = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-card'));
         if (cards.length === 0) return;
 
         const selectedCards = cards.filter(c => c.classList.contains('is-selected'));
         const targets = selectedCards.length > 0 ? selectedCards : cards;
-        const allTargetsAlreadySame = targets.every(c => reviewModeState.picDecisions[Number(c.dataset.mediaIndex)] === action);
+        const allTargetsAlreadySame = !rejectReason && targets.every(c => reviewModeState.picDecisions[Number(c.dataset.mediaIndex)] === action);
         const nextDecision = allTargetsAlreadySame ? null : action;
 
         targets.forEach(cardEl => {
-          applyMediaCardDecision(cardEl, Number(cardEl.dataset.mediaIndex), nextDecision);
+          applyMediaCardDecision(cardEl, Number(cardEl.dataset.mediaIndex), nextDecision, rejectReason);
         });
         syncPicDecisionButtonsUI();
 
         if (nextDecision) {
           const verb = nextDecision === 'approve' ? 'Approved' : 'Rejected';
           const scope = selectedCards.length > 0 ? `${targets.length} selected` : `all ${targets.length}`;
-          showToast(`${verb} ${scope} media item${targets.length === 1 ? '' : 's'}`);
+          const suffix = nextDecision === 'reject' && rejectReason ? ` (${rejectReason})` : '';
+          showToast(`${verb} ${scope} media item${targets.length === 1 ? '' : 's'}${suffix}`);
         }
       }
 
@@ -4571,7 +4797,7 @@
         });
         const dotClass = decision === 'approve' ? 'pass' : decision === 'restrict' ? 'warn' : decision === 'reject' ? 'danger' : 'neutral';
         const valClass = decision === 'approve' ? 'cd-verdict-pass' : decision === 'restrict' ? 'cd-verdict-warn' : decision === 'reject' ? 'cd-verdict-danger' : '';
-        const valText = decision === 'approve' ? 'PASS' : decision === 'restrict' ? (extraNote || 'Restricted') : decision === 'reject' ? 'Rejected' : '';
+        const valText = decision === 'approve' ? 'PASS' : decision === 'restrict' ? (extraNote || 'Restricted') : decision === 'reject' ? (extraNote || 'Rejected') : '';
         cdTextVerdicts.innerHTML = `
           <li class="cd-timeline-item">
             <span class="cd-timeline-dot pass" aria-hidden="true"></span>
@@ -4584,6 +4810,76 @@
             <span class="${valClass}">${escapeHtml(valText)}</span>
           </li>
         `;
+      }
+
+      const REJECT_REASON_TREE = {
+        'Advertising / Spam': [
+          'detail.bettingAdvertising',
+          'detail.externalLinkPromo',
+          'detail.appScreenshotAd',
+          'detail.spamRepetitive'
+        ],
+        'Gambling / Betting Violation': [
+          'detail.unauthorizedBetting',
+          'detail.thirdPartyCasino',
+          'detail.illegalGamblingPromo'
+        ],
+        'Harassment / Hate Speech': [
+          'detail.abusiveLanguage',
+          'detail.personalAttack',
+          'detail.hateSpeech'
+        ],
+        'Inappropriate / NSFW': [
+          'detail.adultContent',
+          'detail.vulgarImagery',
+          'detail.offensiveAvatar'
+        ],
+        'Fraud / Scam': [
+          'detail.phishingAttempt',
+          'detail.fakeBonusScam',
+          'detail.impersonation'
+        ],
+        'Violence / Illegal Content': [
+          'detail.graphicViolence',
+          'detail.illegalActivity',
+          'detail.dangerousContent'
+        ],
+        'Other Violation': [
+          'detail.communityGuidelineViolation',
+          'detail.offTopicContent',
+          'detail.other'
+        ]
+      };
+
+      let rejectModalTarget = null; // 'media' | 'text'
+
+      function populateRejectCategoryOptions() {
+        rejectCategorySelect.innerHTML = '<option value="">Select</option>' +
+          Object.keys(REJECT_REASON_TREE).map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+        rejectCategorySelect.value = '';
+        rejectCategorySelect.classList.add('is-placeholder');
+        rejectCategorySelect.classList.remove('is-invalid');
+      }
+
+      function populateRejectDetailOptions(category) {
+        const list = REJECT_REASON_TREE[category] || [];
+        rejectDetailSelect.innerHTML = '<option value="">Select</option>' +
+          list.map(code => `<option value="${escapeHtml(code)}">${escapeHtml(code)}</option>`).join('');
+        rejectDetailSelect.value = '';
+        rejectDetailSelect.classList.add('is-placeholder');
+        rejectDetailSelect.classList.remove('is-invalid');
+      }
+
+      function openRejectReasonModal(target) {
+        rejectModalTarget = target;
+        populateRejectCategoryOptions();
+        populateRejectDetailOptions('');
+        rejectReasonModal.classList.add('open');
+      }
+
+      function closeRejectReasonModal() {
+        rejectReasonModal.classList.remove('open');
+        rejectModalTarget = null;
       }
 
       const RANDOM_NICKNAMES = [
@@ -5178,7 +5474,12 @@
       cdPicDecisionRow.addEventListener('click', (e) => {
         const btn = e.target.closest('.cd-decision-btn');
         if (!btn) return;
-        applyBatchPicDecision(btn.dataset.picAction);
+        const action = btn.dataset.picAction;
+        if (action === 'reject') {
+          openRejectReasonModal('media');
+          return;
+        }
+        applyBatchPicDecision(action);
       });
 
       queueModalBody.addEventListener('click', (e) => {
@@ -5192,6 +5493,10 @@
       });
 
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && rejectReasonModal.classList.contains('open')) {
+          closeRejectReasonModal();
+          return;
+        }
         if (!queueModal.classList.contains('open')) return;
         if (e.key === 'Escape') {
           closeQueueModal();
@@ -5208,6 +5513,10 @@
         const btn = e.target.closest('.cd-decision-btn');
         if (!btn) return;
         const action = btn.dataset.textAction;
+        if (action === 'reject') {
+          openRejectReasonModal('text');
+          return;
+        }
         if (action === 'restrict') {
           const selText = (window.getSelection ? window.getSelection().toString() : '').trim();
           if (selText && cdTextBody.textContent.includes(selText)) {
@@ -5224,6 +5533,52 @@
           return;
         }
         updateReviewTextVerdictUI(reviewModeState.textDecision === action ? null : action);
+      });
+
+      // Reject Reason Modal handlers
+      rejectCategorySelect.addEventListener('change', () => {
+        const val = rejectCategorySelect.value;
+        rejectCategorySelect.classList.toggle('is-placeholder', !val);
+        rejectCategorySelect.classList.remove('is-invalid');
+        populateRejectDetailOptions(val);
+      });
+
+      rejectDetailSelect.addEventListener('change', () => {
+        const val = rejectDetailSelect.value;
+        rejectDetailSelect.classList.toggle('is-placeholder', !val);
+        rejectDetailSelect.classList.remove('is-invalid');
+      });
+
+      closeRejectModalBtn.addEventListener('click', closeRejectReasonModal);
+      cancelRejectModalBtn.addEventListener('click', closeRejectReasonModal);
+      rejectReasonModal.addEventListener('click', (e) => {
+        if (e.target === rejectReasonModal) closeRejectReasonModal();
+      });
+
+      confirmRejectModalBtn.addEventListener('click', () => {
+        const category = rejectCategorySelect.value;
+        const detail = rejectDetailSelect.value;
+        let hasError = false;
+        if (!category) {
+          rejectCategorySelect.classList.add('is-invalid');
+          hasError = true;
+        }
+        if (!detail) {
+          rejectDetailSelect.classList.add('is-invalid');
+          hasError = true;
+        }
+        if (hasError) {
+          showToast('Please select the reject reason');
+          return;
+        }
+        const target = rejectModalTarget;
+        closeRejectReasonModal();
+        if (target === 'media') {
+          applyBatchPicDecision('reject', detail);
+        } else if (target === 'text') {
+          updateReviewTextVerdictUI('reject', detail);
+          showToast(`Rejected text (${detail})`);
+        }
       });
 
       cdSubmitExitBtn.addEventListener('click', () => {
