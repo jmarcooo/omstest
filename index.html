@@ -1360,7 +1360,7 @@
 
     .cd-grid {
       display: grid;
-      grid-template-columns: 268px 295px minmax(0, 1fr);
+      grid-template-columns: 268px minmax(0, 1fr) minmax(0, 1fr);
       gap: 12px;
       align-items: stretch;
       margin-top: 6px;
@@ -1375,7 +1375,7 @@
     }
 
     .content-details-view.review-mode .cd-grid {
-      grid-template-columns: 268px 295px minmax(0, 1fr) 284px;
+      grid-template-columns: 268px minmax(0, 1fr) minmax(0, 1fr) 284px;
     }
 
     .content-details-view.review-mode .cd-grid.no-media,
@@ -1935,7 +1935,7 @@
     }
 
     .cd-stage-card {
-      width: 212px;
+      width: 214px;
       max-width: 100%;
       background-color: var(--bg-card);
       border: 1.5px solid var(--border-light);
@@ -1960,6 +1960,9 @@
       background: #0f172a;
       cursor: zoom-in;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .cd-pic-index-badge {
@@ -1979,8 +1982,10 @@
 
     .cd-pic-img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
       display: block;
       transition: transform 0.2s ease;
     }
@@ -1991,6 +1996,7 @@
 
     .cd-thumb-strip {
       width: 100%;
+      max-width: 274px;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
@@ -2120,12 +2126,17 @@
       overflow: hidden;
       background: #0f172a;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .cd-video-poster {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
       display: block;
       filter: brightness(0.88);
       transition: transform 0.25s ease, filter 0.2s ease;
@@ -3833,10 +3844,10 @@
               </section>
             </div>
 
-            <!-- Column 3: TEXT (Side-by-side with Media) -->
+            <!-- Column 3: Text (Side-by-side with Media) -->
             <div class="cd-text-col" id="cdTextCol">
               <section class="cd-media-card" id="cdTextCard" aria-label="Text">
-                <h2 class="cd-section-heading">TEXT</h2>
+                <h2 class="cd-section-heading">Text</h2>
 
                 <div class="cd-text-row">
                   <div class="cd-text-gutter" aria-hidden="true">
