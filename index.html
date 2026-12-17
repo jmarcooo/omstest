@@ -983,6 +983,27 @@
       text-decoration: underline;
     }
 
+    .action-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      border-radius: 3px;
+      vertical-align: middle;
+      transition: color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .action-icon-btn:hover {
+      color: var(--primary-hover);
+      background-color: var(--tag-bg);
+    }
+
     .empty-row td {
       text-align: center;
       padding: 32px 12px;
@@ -2228,7 +2249,7 @@
               </button>
             </form>
 
-            <div class="last-update-wrap">
+            <div class="last-update-wrap" id="listLastUpdateWrap">
               <button type="button" class="refresh-btn" id="refreshTimeBtn" title="Refresh queue statistics" aria-label="Refresh queue statistics">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
@@ -2251,7 +2272,7 @@
 
             <div class="table-body-wrap">
               <table class="queue-table" id="queueTable">
-                <thead>
+                <thead id="queueTableHead">
                   <tr>
                     <th>No</th>
                     <th>Queue Name</th>
@@ -2652,6 +2673,18 @@
         { no: 9, queueName: 'GP_Video_Review', queueType: 'Dynamic', aht: '00:00:00', latency: '00:00:00', uncompletedTasks: 0, allTasks: 0 }
       ];
 
+      const PENDING_REVIEW_DATA = [
+        { no: 1, queueName: 'BP_Comment_Review', queueType: 'Comment', latency: '00:00:28', tasks: '-' },
+        { no: 2, queueName: 'BP_Dynamic_Review', queueType: 'Dynamic', latency: '00:00:17', tasks: '-' },
+        { no: 3, queueName: 'GP_Comment_Review', queueType: 'Comment', latency: '00:00:00', tasks: '-' },
+        { no: 4, queueName: 'GP_Dynamic_Review', queueType: 'Dynamic', latency: '00:00:00', tasks: '-' },
+        { no: 5, queueName: 'Comm_User_NickName_Review', queueType: 'User', latency: '00:02:51', tasks: '-' },
+        { no: 6, queueName: 'Comm_User_Avatar_Review', queueType: 'User', latency: '00:05:26', tasks: '-' },
+        { no: 7, queueName: 'Comm_User_Profile_Review', queueType: 'Profile', latency: '00:00:07', tasks: '-' },
+        { no: 8, queueName: 'BP_Video_Review', queueType: 'Dynamic', latency: '00:00:03', tasks: '-' },
+        { no: 9, queueName: 'GP_Video_Review', queueType: 'Dynamic', latency: '00:00:00', tasks: '-' }
+      ];
+
       const BP_DYNAMIC_ITEMS = [
         { no: 1, title: 'Win mo flex mo', text: 'Bakit ito ang pinaka-bet mong laro sa BingoPlus?', pictureNum: 1, videoDuration: 0, publisher: '', accountType: 'bingoplus37bylsx', publishTime: '2026-12-04 14:24:04', status: 'Waiting' },
         { no: 2, title: 'Free bonus is out of coverage area', text: '{hashtag:WinMoFlexMo_835868412}', pictureNum: 0, videoDuration: 0, publisher: 'system', accountType: 'bingoplus8rt3ty', publishTime: '2026-12-04 14:22:55', status: 'Moderated' },
@@ -2758,8 +2791,10 @@
       const searchForm = document.getElementById('searchForm');
       const queueNameInput = document.getElementById('queueNameInput');
       const queueTypeSelect = document.getElementById('queueTypeSelect');
+      const listLastUpdateWrap = document.getElementById('listLastUpdateWrap');
       const refreshTimeBtn = document.getElementById('refreshTimeBtn');
       const lastUpdateTime = document.getElementById('lastUpdateTime');
+      const queueTableHead = document.getElementById('queueTableHead');
       const queueTableBody = document.getElementById('queueTableBody');
       const paginationTotal = document.getElementById('paginationTotal');
       const pageSizeSelect = document.getElementById('pageSizeSelect');
@@ -2895,12 +2930,68 @@
       }
 
       // ================= VIEW 1: QUEUE LIST TABLE =================
-      function getFilteredRows() {
-        let rows = QUEUE_DATA.slice();
+      const PENDING_ACTION_ICON_SVG = `
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12.5 20.5H5.5A2.5 2.5 0 0 1 3 18V6a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 6v6.5" />
+          <circle cx="11.2" cy="11.2" r="4.1" />
+          <path d="M14.3 14.3l2.2 2.2" />
+          <rect x="16.2" y="15.3" width="4.4" height="2.6" rx="1.3" transform="rotate(45 18.4 16.6)" />
+        </svg>
+      `;
 
-        if (state.activeTab === 'Pending Review') {
-          rows = rows.filter(r => r.uncompletedTasks > 0);
-        } else if (state.activeTab === 'Reviewed') {
+      function buildSortableTh(label, field) {
+        const cls = state.sortField === field && state.sortDir
+          ? `sortable sort-${state.sortDir}`
+          : 'sortable';
+        return `
+          <th class="${cls}" data-sort="${field}">
+            <span class="th-inner">
+              <span>${label}</span>
+              <span class="sort-carets" aria-hidden="true">
+                <i class="sort-caret asc"></i>
+                <i class="sort-caret desc"></i>
+              </span>
+            </span>
+          </th>
+        `;
+      }
+
+      function renderTableHeader() {
+        const isPending = state.activeTab === 'Pending Review';
+        listLastUpdateWrap.style.display = isPending ? 'none' : '';
+
+        if (isPending) {
+          queueTableHead.innerHTML = `
+            <tr>
+              <th>No</th>
+              <th>Queue Name</th>
+              ${buildSortableTh('Queue Type', 'queueType')}
+              ${buildSortableTh('Latency', 'latency')}
+              ${buildSortableTh('Tasks', 'tasks')}
+              <th>Action</th>
+            </tr>
+          `;
+        } else {
+          queueTableHead.innerHTML = `
+            <tr>
+              <th>No</th>
+              <th>Queue Name</th>
+              ${buildSortableTh('Queue Type', 'queueType')}
+              ${buildSortableTh('Aht', 'aht')}
+              ${buildSortableTh('Latency', 'latency')}
+              ${buildSortableTh('Uncompleted Tasks', 'uncompletedTasks')}
+              ${buildSortableTh('AllTasks', 'allTasks')}
+              <th>Action</th>
+            </tr>
+          `;
+        }
+      }
+
+      function getFilteredRows() {
+        const isPending = state.activeTab === 'Pending Review';
+        let rows = isPending ? PENDING_REVIEW_DATA.slice() : QUEUE_DATA.slice();
+
+        if (state.activeTab === 'Reviewed') {
           rows = rows.filter(r => r.allTasks > 0);
         }
 
@@ -2933,6 +3024,9 @@
       }
 
       function renderTable() {
+        const isPending = state.activeTab === 'Pending Review';
+        renderTableHeader();
+
         const filtered = getFilteredRows();
         const total = filtered.length;
         const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
@@ -2946,7 +3040,7 @@
         if (pageRows.length === 0) {
           const tr = document.createElement('tr');
           tr.className = 'empty-row';
-          tr.innerHTML = '<td colspan="8">No Data</td>';
+          tr.innerHTML = `<td colspan="${isPending ? 6 : 8}">No Data</td>`;
           queueTableBody.appendChild(tr);
         } else {
           pageRows.forEach((row, idx) => {
@@ -2955,16 +3049,27 @@
               tr.className = 'row-subtle-highlight';
             }
             const displayNo = state.sortField ? startIdx + idx + 1 : row.no;
-            tr.innerHTML = `
-              <td>${displayNo}</td>
-              <td title="${escapeHtml(row.queueName)}">${escapeHtml(row.queueName)}</td>
-              <td>${escapeHtml(row.queueType)}</td>
-              <td>${escapeHtml(row.aht)}</td>
-              <td>${escapeHtml(row.latency)}</td>
-              <td>${row.uncompletedTasks}</td>
-              <td>${row.allTasks}</td>
-              <td><button type="button" class="action-link" data-queue="${escapeHtml(row.queueName)}">View The Queue</button></td>
-            `;
+            if (isPending) {
+              tr.innerHTML = `
+                <td>${displayNo}</td>
+                <td title="${escapeHtml(row.queueName)}">${escapeHtml(row.queueName)}</td>
+                <td>${escapeHtml(row.queueType)}</td>
+                <td>${escapeHtml(row.latency)}</td>
+                <td>${escapeHtml(row.tasks)}</td>
+                <td><button type="button" class="action-icon-btn" data-queue="${escapeHtml(row.queueName)}" title="View ${escapeHtml(row.queueName)}" aria-label="View ${escapeHtml(row.queueName)}">${PENDING_ACTION_ICON_SVG}</button></td>
+              `;
+            } else {
+              tr.innerHTML = `
+                <td>${displayNo}</td>
+                <td title="${escapeHtml(row.queueName)}">${escapeHtml(row.queueName)}</td>
+                <td>${escapeHtml(row.queueType)}</td>
+                <td>${escapeHtml(row.aht)}</td>
+                <td>${escapeHtml(row.latency)}</td>
+                <td>${row.uncompletedTasks}</td>
+                <td>${row.allTasks}</td>
+                <td><button type="button" class="action-link" data-queue="${escapeHtml(row.queueName)}">View The Queue</button></td>
+              `;
+            }
             queueTableBody.appendChild(tr);
           });
         }
@@ -3320,36 +3425,31 @@
           tab.classList.add('active');
           tab.setAttribute('aria-selected', 'true');
           state.activeTab = tab.dataset.statusTab;
+          state.sortField = null;
+          state.sortDir = null;
           state.currentPage = 1;
           renderTable();
         });
       });
 
-      document.querySelectorAll('th[data-sort]').forEach(th => {
-        th.addEventListener('click', () => {
-          const field = th.dataset.sort;
-          if (state.sortField === field) {
-            if (state.sortDir === 'asc') state.sortDir = 'desc';
-            else if (state.sortDir === 'desc') { state.sortField = null; state.sortDir = null; }
-            else state.sortDir = 'asc';
-          } else {
-            state.sortField = field;
-            state.sortDir = 'asc';
-          }
-
-          document.querySelectorAll('th[data-sort]').forEach(h => {
-            h.classList.remove('sort-asc', 'sort-desc');
-          });
-          if (state.sortField && state.sortDir) {
-            th.classList.add(state.sortDir === 'asc' ? 'sort-asc' : 'sort-desc');
-          }
-          renderTable();
-        });
+      queueTableHead.addEventListener('click', (e) => {
+        const th = e.target.closest('th[data-sort]');
+        if (!th) return;
+        const field = th.dataset.sort;
+        if (state.sortField === field) {
+          if (state.sortDir === 'asc') state.sortDir = 'desc';
+          else if (state.sortDir === 'desc') { state.sortField = null; state.sortDir = null; }
+          else state.sortDir = 'asc';
+        } else {
+          state.sortField = field;
+          state.sortDir = 'asc';
+        }
+        renderTable();
       });
 
-      // Clicking "View The Queue" opens View 2 in-place!
+      // Clicking "View The Queue" or Pending Review inspect icon opens View 2 in-place!
       queueTableBody.addEventListener('click', (e) => {
-        const btn = e.target.closest('.action-link');
+        const btn = e.target.closest('.action-link, .action-icon-btn');
         if (btn && btn.dataset.queue) {
           openQueueDetailView(btn.dataset.queue);
         }
