@@ -1664,6 +1664,289 @@
       background-color: #252a36;
     }
 
+    /* ================= PENDING REVIEW ACTIVE MODERATION MODE ================= */
+    .content-details-banner {
+      justify-content: space-between;
+    }
+
+    .cd-banner-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cd-banner-timer {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.2px;
+    }
+
+    .review-only {
+      display: none !important;
+    }
+
+    .content-details-view.review-mode .review-only {
+      display: block !important;
+    }
+
+    .content-details-view.review-mode .review-only.is-flex {
+      display: flex !important;
+    }
+
+    .content-details-view.review-mode .review-only.is-inline-flex {
+      display: inline-flex !important;
+    }
+
+    .cd-kv-group-spacer {
+      height: 12px;
+    }
+
+    .cd-timeline-dot.neutral {
+      background-color: #d1d5db;
+    }
+
+    .cd-pic-select-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.8px solid rgba(255, 255, 255, 0.92);
+      background-color: rgba(0, 0, 0, 0.22);
+      color: rgba(255, 255, 255, 0.95);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      z-index: 2;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .cd-pic-select-btn:hover {
+      transform: scale(1.08);
+      background-color: rgba(64, 158, 255, 0.55);
+    }
+
+    .cd-pic-select-btn.selected {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .cd-select-all-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+      padding-right: 4px;
+    }
+
+    .cd-select-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: #4682b4;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 3px;
+      transition: color 0.15s ease;
+    }
+
+    .cd-select-all-btn:hover {
+      color: var(--primary);
+    }
+
+    .cd-select-all-btn.all-selected {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .cd-decision-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .cd-decision-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cd-decision-btn {
+      min-width: 78px;
+      height: 28px;
+      padding: 0 16px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .cd-decision-btn.approve {
+      background-color: #f0fdf4;
+      color: #22c55e;
+    }
+
+    .cd-decision-btn.approve:hover {
+      background-color: #dcfce7;
+      border-color: #bbf7d0;
+    }
+
+    .cd-decision-btn.approve.selected {
+      background-color: #22c55e;
+      color: #ffffff;
+      border-color: #22c55e;
+    }
+
+    .cd-decision-btn.restrict {
+      background-color: #fffbeb;
+      color: #f59e0b;
+    }
+
+    .cd-decision-btn.restrict:hover {
+      background-color: #fef3c7;
+      border-color: #fde68a;
+    }
+
+    .cd-decision-btn.restrict.selected {
+      background-color: #f59e0b;
+      color: #ffffff;
+      border-color: #f59e0b;
+    }
+
+    .cd-decision-btn.reject {
+      background-color: #fff2f2;
+      color: #ef4444;
+    }
+
+    .cd-decision-btn.reject:hover {
+      background-color: #fee2e2;
+      border-color: #fecaca;
+    }
+
+    .cd-decision-btn.reject.selected {
+      background-color: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    .cd-restrict-hint {
+      margin-top: 6px;
+      font-size: 10.5px;
+      color: #f5a01a;
+      white-space: nowrap;
+    }
+
+    .content-details-view.review-mode .cd-text-box {
+      min-height: 92px;
+      padding: 14px 20px;
+      gap: 14px;
+    }
+
+    .content-details-view.review-mode .cd-text-gutter {
+      padding: 16px 0 16px;
+    }
+
+    .cd-marked-word {
+      background-color: #fef3c7;
+      color: #b45309;
+      padding: 0 3px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    /* Remark Section & Bottom Submit Controls */
+    .cd-remark-section {
+      margin-top: 2px;
+    }
+
+    .cd-remark-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .cd-remark-textarea {
+      width: 100%;
+      height: 76px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-base);
+      border-radius: 4px;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .cd-remark-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .cd-submit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      padding-bottom: 10px;
+    }
+
+    .cd-btn-submit-exit {
+      height: 30px;
+      padding: 0 16px;
+      background-color: #67c23a;
+      border: 1px solid #67c23a;
+      border-radius: 3px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cd-btn-submit-exit:hover {
+      background-color: #5daf34;
+    }
+
+    .cd-btn-submit-next {
+      height: 30px;
+      padding: 0 16px;
+      background-color: #000000;
+      border: 1px solid #000000;
+      border-radius: 3px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cd-btn-submit-next:hover {
+      background-color: #262626;
+    }
+
     /* Lightbox image preview */
     .lightbox-img {
       width: 100%;
@@ -2498,21 +2781,24 @@
           </section>
         </div>
 
-        <!-- ========== VIEW 3: CONTENT DETAILS ("View The Details") ========== -->
+        <!-- ========== VIEW 3: CONTENT DETAILS ("View The Details" & Pending Review Action) ========== -->
         <div class="content-details-view hidden" id="contentDetailsView" aria-label="Content Details">
           <!-- Gray Header Banner -->
           <div class="content-details-banner">
-            <button type="button" class="cd-back-btn" id="backToQueueDetailBtn" title="Back to queue list" aria-label="Back to queue list">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-            <span class="cd-banner-title">Content Details</span>
+            <div class="cd-banner-left">
+              <button type="button" class="cd-back-btn" id="backToQueueDetailBtn" title="Back" aria-label="Back">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <span class="cd-banner-title">Content Details</span>
+            </div>
+            <span class="cd-banner-timer review-only" id="cdBannerTimer" aria-label="Review timer">4:44</span>
           </div>
 
           <!-- Two-Column Content Details Grid -->
           <div class="cd-grid">
-            <!-- Left Column: Content Info, User Info, Moderation Info -->
+            <!-- Left Column: Content Info, User Info, Moderation Info, Automated Review Info -->
             <div class="cd-left-col">
               <!-- Content Info Card -->
               <section class="cd-info-card" aria-label="Content Info">
@@ -2578,14 +2864,64 @@
                   </div>
                 </div>
               </section>
+
+              <!-- Automated Review Info Card (Pending Review Mode) -->
+              <section class="cd-info-card review-only" id="cdAutoReviewCard" aria-label="Automated Review Info">
+                <div class="cd-info-card-header">Automated Review Info</div>
+                <div class="cd-info-card-body">
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Request ID:</span>
+                    <span class="cd-kv-value" id="cdAutoTextReqId">121724a5e7300a9747cc403b0c1bb14c</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Business ID:</span>
+                    <span class="cd-kv-value" id="cdAutoTextBizId"></span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Content Type:</span>
+                    <span class="cd-kv-value">TEXT</span>
+                  </div>
+
+                  <div class="cd-kv-group-spacer" aria-hidden="true"></div>
+
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Request ID:</span>
+                    <span class="cd-kv-value" id="cdAutoImgReqId">1217ad39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Business ID:</span>
+                    <span class="cd-kv-value" id="cdAutoImgBizId">cc93e29ce41a62c178eb</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Content Type:</span>
+                    <span class="cd-kv-value">IMAGE</span>
+                  </div>
+                </div>
+              </section>
             </div>
 
-            <!-- Right Column: PICTURES & TEXT -->
+            <!-- Right Column: PICTURES, TEXT, Remark & Submit -->
             <div class="cd-right-col">
               <!-- PICTURES Card -->
               <section class="cd-media-card" aria-label="Pictures">
                 <h2 class="cd-section-heading">PICTURES</h2>
                 <div class="cd-pictures-grid" id="cdPicturesGrid"></div>
+
+                <!-- Select All & Picture Approve / Reject (Pending Review Mode) -->
+                <div class="cd-select-all-row review-only is-flex">
+                  <button type="button" class="cd-select-all-btn" id="cdSelectAllPicsBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9.5" />
+                      <polyline points="8.5 12.2 11 14.7 15.8 9.8" />
+                    </svg>
+                    <span>Select All</span>
+                  </button>
+                </div>
+
+                <div class="cd-decision-row review-only is-flex" id="cdPicDecisionRow">
+                  <button type="button" class="cd-decision-btn approve" data-pic-action="approve">Approve</button>
+                  <button type="button" class="cd-decision-btn reject" data-pic-action="reject">Reject</button>
+                </div>
               </section>
 
               <!-- TEXT Card -->
@@ -2633,6 +2969,26 @@
                       <span class="cd-verdict-danger">detail.bettingAdvertising</span>
                     </li>
                   </ul>
+                </div>
+
+                <!-- Text Approve / Restrict / Reject (Pending Review Mode) -->
+                <div class="cd-decision-row review-only is-flex" id="cdTextDecisionRow">
+                  <button type="button" class="cd-decision-btn approve" data-text-action="approve">Approve</button>
+                  <div class="cd-decision-col">
+                    <button type="button" class="cd-decision-btn restrict" data-text-action="restrict">Restrict</button>
+                    <span class="cd-restrict-hint">*Select the word to mark</span>
+                  </div>
+                  <button type="button" class="cd-decision-btn reject" data-text-action="reject">Reject</button>
+                </div>
+              </section>
+
+              <!-- Remark & Bottom Submit Bar (Pending Review Mode) -->
+              <section class="cd-remark-section review-only" id="cdRemarkSection" aria-label="Remark and submit">
+                <label class="cd-remark-label" for="cdRemarkInput">Remark</label>
+                <textarea class="cd-remark-textarea" id="cdRemarkInput" aria-label="Remark"></textarea>
+                <div class="cd-submit-bar">
+                  <button type="button" class="cd-btn-submit-exit" id="cdSubmitExitBtn">Submit &amp; Exit</button>
+                  <button type="button" class="cd-btn-submit-next" id="cdSubmitNextBtn">Submit &amp; Next</button>
                 </div>
               </section>
             </div>
@@ -2820,6 +3176,7 @@
 
       // View 3 (Content Details) elements
       const backToQueueDetailBtn = document.getElementById('backToQueueDetailBtn');
+      const cdBannerTimer = document.getElementById('cdBannerTimer');
       const cdContentId = document.getElementById('cdContentId');
       const cdPublishedTime = document.getElementById('cdPublishedTime');
       const cdContentType = document.getElementById('cdContentType');
@@ -2831,12 +3188,23 @@
       const cdReviewerId = document.getElementById('cdReviewerId');
       const cdReviewerName = document.getElementById('cdReviewerName');
       const cdReviewTime = document.getElementById('cdReviewTime');
+      const cdAutoTextReqId = document.getElementById('cdAutoTextReqId');
+      const cdAutoTextBizId = document.getElementById('cdAutoTextBizId');
+      const cdAutoImgReqId = document.getElementById('cdAutoImgReqId');
+      const cdAutoImgBizId = document.getElementById('cdAutoImgBizId');
       const cdPicturesGrid = document.getElementById('cdPicturesGrid');
+      const cdSelectAllPicsBtn = document.getElementById('cdSelectAllPicsBtn');
+      const cdPicDecisionRow = document.getElementById('cdPicDecisionRow');
       const cdTextHeader = document.getElementById('cdTextHeader');
       const cdTextBody = document.getElementById('cdTextBody');
       const cdContextSection = document.getElementById('cdContextSection');
       const cdContextToggle = document.getElementById('cdContextToggle');
       const cdContextText = document.getElementById('cdContextText');
+      const cdTextVerdicts = document.getElementById('cdTextVerdicts');
+      const cdTextDecisionRow = document.getElementById('cdTextDecisionRow');
+      const cdRemarkInput = document.getElementById('cdRemarkInput');
+      const cdSubmitExitBtn = document.getElementById('cdSubmitExitBtn');
+      const cdSubmitNextBtn = document.getElementById('cdSubmitNextBtn');
 
       // Shared controls & lightbox modal
       const themeSwitchBtn = document.getElementById('themeSwitchBtn');
@@ -2853,6 +3221,36 @@
         elToast.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => elToast.classList.remove('show'), 2200);
+      }
+
+      let reviewCountdownId = null;
+      let reviewSecondsLeft = 284; // 4:44
+
+      function stopReviewTimer() {
+        if (reviewCountdownId) {
+          clearInterval(reviewCountdownId);
+          reviewCountdownId = null;
+        }
+      }
+
+      function renderReviewTimer() {
+        const mins = Math.floor(reviewSecondsLeft / 60);
+        const secs = String(reviewSecondsLeft % 60).padStart(2, '0');
+        cdBannerTimer.textContent = `${mins}:${secs}`;
+      }
+
+      function startReviewTimer(initialSeconds = 284) {
+        stopReviewTimer();
+        reviewSecondsLeft = initialSeconds;
+        renderReviewTimer();
+        reviewCountdownId = setInterval(() => {
+          if (reviewSecondsLeft > 0) {
+            reviewSecondsLeft--;
+            renderReviewTimer();
+          } else {
+            stopReviewTimer();
+          }
+        }, 1000);
       }
 
       function escapeHtml(str) {
@@ -2881,8 +3279,10 @@
 
       // ================= VIEW SWITCHING =================
       function showQueueListView() {
+        stopReviewTimer();
         state.currentView = 'list';
         contentDetailsView.classList.add('hidden');
+        contentDetailsView.classList.remove('review-mode');
         queueDetailView.classList.add('hidden');
         queueListView.classList.remove('hidden');
         setBreadcrumbForView(true);
@@ -2891,8 +3291,10 @@
       }
 
       function returnToQueueDetailView() {
+        stopReviewTimer();
         state.currentView = 'detail';
         contentDetailsView.classList.add('hidden');
+        contentDetailsView.classList.remove('review-mode');
         queueListView.classList.add('hidden');
         queueDetailView.classList.remove('hidden');
         setBreadcrumbForView(true);
@@ -3286,14 +3688,199 @@
         renderTags();
       }
 
-      // ================= VIEW 3: CONTENT DETAILS ("View The Details") =================
+      // ================= VIEW 3: CONTENT DETAILS ("View The Details" & Pending Review Action) =================
+      const PENDING_REVIEW_SAMPLES = [
+        {
+          contentId: '8935141660710666130',
+          publishedTime: '2026-12-17 10:08:47',
+          contentType: 'Comment',
+          userId: '5476377146885802580',
+          userLevel: '',
+          registerTime: '2026-01-26 18:09:09',
+          violationHistory: '1',
+          followers: '0',
+          reviewerId: '1964932973378347009',
+          reviewerName: 'jon.odono@',
+          reviewTime: '',
+          textReqId: '121724a5e7300a9747cc403b0c1bb14c',
+          textBizId: '',
+          imgReqId: '1217ad39a6de78b61c7526bdb40bef2d_cc93e29ce41a62c178eb',
+          imgBizId: 'cc93e29ce41a62c178eb',
+          imageSrc: 'assets/card-slot.jpg',
+          picAutoVerdict: 'ban weijinxingwei dubo',
+          headerText: '',
+          bodyText: '10 Pacquiao Boxing Gloves',
+          contextText: '10 Pacquiao Boxing Gloves'
+        },
+        {
+          contentId: '8935141660710666149',
+          publishedTime: '2026-12-17 10:11:22',
+          contentType: 'Dynamic',
+          userId: '5476377146885802914',
+          userLevel: '',
+          registerTime: '2025-11-14 09:42:18',
+          violationHistory: '0',
+          followers: '12',
+          reviewerId: '1964932973378347009',
+          reviewerName: 'jon.odono@',
+          reviewTime: '',
+          textReqId: '121759b2d8103a8841cc912f0a7cc42e',
+          textBizId: '',
+          imgReqId: '1217be10f3ca91a44d7281ada60bcf91_aa84e19ce41a62c179fa',
+          imgBizId: 'aa84e19ce41a62c179fa',
+          imageSrc: 'assets/slot-win.jpg',
+          picAutoVerdict: 'ad APPjietuguanggao shoujijiepingguanggao',
+          headerText: 'Win mo flex mo',
+          bodyText: 'Tara laro mga ka-BP! #WinMoFlexMo',
+          contextText: 'Win mo flex mo Tara laro mga ka-BP! #WinMoFlexMo'
+        }
+      ];
+
+      let reviewModeState = {
+        mode: 'readonly', // 'readonly' | 'review'
+        queueName: 'BP_Comment_Review',
+        taskIndex: 0,
+        picDecision: null, // 'approve' | 'reject' | null
+        textDecision: null // 'approve' | 'restrict' | 'reject' | null
+      };
+
+      function syncSelectAllBtnState() {
+        const btns = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-select-btn'));
+        const allSelected = btns.length > 0 && btns.every(b => b.classList.contains('selected'));
+        cdSelectAllPicsBtn.classList.toggle('all-selected', allSelected);
+      }
+
+      function updateReviewPicVerdictUI(decision) {
+        reviewModeState.picDecision = decision;
+        cdPicDecisionRow.querySelectorAll('.cd-decision-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.picAction === decision);
+        });
+        cdPicturesGrid.querySelectorAll('.cd-pic-primary-item').forEach(li => {
+          const dot = li.querySelector('.cd-timeline-dot');
+          const statusEl = li.querySelector('.cd-pic-primary-status');
+          if (!dot || !statusEl) return;
+          dot.className = 'cd-timeline-dot ' + (decision === 'approve' ? 'pass' : decision === 'reject' ? 'danger' : 'neutral');
+          statusEl.className = 'cd-pic-primary-status ' + (decision === 'approve' ? 'cd-verdict-pass' : decision === 'reject' ? 'cd-verdict-danger' : '');
+          statusEl.textContent = decision === 'approve' ? 'PASS' : decision === 'reject' ? 'Rejected' : '';
+        });
+      }
+
+      function updateReviewTextVerdictUI(decision, extraNote) {
+        reviewModeState.textDecision = decision;
+        cdTextDecisionRow.querySelectorAll('.cd-decision-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.textAction === decision);
+        });
+        const dotClass = decision === 'approve' ? 'pass' : decision === 'restrict' ? 'warn' : decision === 'reject' ? 'danger' : 'neutral';
+        const valClass = decision === 'approve' ? 'cd-verdict-pass' : decision === 'restrict' ? 'cd-verdict-warn' : decision === 'reject' ? 'cd-verdict-danger' : '';
+        const valText = decision === 'approve' ? 'PASS' : decision === 'restrict' ? (extraNote || 'Restricted') : decision === 'reject' ? 'Rejected' : '';
+        cdTextVerdicts.innerHTML = `
+          <li class="cd-timeline-item">
+            <span class="cd-timeline-dot pass" aria-hidden="true"></span>
+            <span class="cd-verdict-prefix">&#34701;&#20113;</span>
+            <span class="cd-verdict-pass">PASS</span>
+          </li>
+          <li class="cd-timeline-item">
+            <span class="cd-timeline-dot ${dotClass}" aria-hidden="true"></span>
+            <span class="cd-verdict-prefix">&#21021;&#23457;</span>
+            <span class="${valClass}">${escapeHtml(valText)}</span>
+          </li>
+        `;
+      }
+
+      function openPendingReviewContentView(queueName, taskIdx = 0) {
+        stopReviewTimer();
+        state.currentView = 'content-details';
+        reviewModeState = {
+          mode: 'review',
+          queueName,
+          taskIndex: taskIdx,
+          picDecision: null,
+          textDecision: null
+        };
+
+        const sample = PENDING_REVIEW_SAMPLES[taskIdx % PENDING_REVIEW_SAMPLES.length];
+        const queueMeta = PENDING_REVIEW_DATA.find(q => q.queueName === queueName);
+        const resolvedContentType = taskIdx === 0 && queueMeta ? queueMeta.queueType : sample.contentType;
+
+        cdContentId.textContent = sample.contentId;
+        cdPublishedTime.textContent = sample.publishedTime;
+        cdContentType.textContent = resolvedContentType;
+
+        cdUserId.textContent = sample.userId;
+        cdUserLevel.textContent = sample.userLevel;
+        cdRegisterTime.textContent = sample.registerTime;
+        cdViolationHistory.textContent = sample.violationHistory;
+        cdFollowers.textContent = sample.followers;
+
+        cdReviewerId.textContent = sample.reviewerId;
+        cdReviewerName.textContent = sample.reviewerName;
+        cdReviewTime.textContent = sample.reviewTime;
+
+        cdAutoTextReqId.textContent = sample.textReqId;
+        cdAutoTextBizId.textContent = sample.textBizId;
+        cdAutoImgReqId.textContent = sample.imgReqId;
+        cdAutoImgBizId.textContent = sample.imgBizId;
+
+        // Render selectable PICTURE card matching Pending Review screenshot
+        cdPicturesGrid.innerHTML = `
+          <div class="cd-pic-card">
+            <div class="cd-pic-img-wrap" data-lightbox-src="${escapeHtml(sample.imageSrc)}" data-lightbox-title="Picture 1 — ${escapeHtml(sample.contentId)}">
+              <img src="${escapeHtml(sample.imageSrc)}" alt="Pending review picture" class="cd-pic-img" />
+              <button type="button" class="cd-pic-select-btn" title="Select picture" aria-label="Select picture" aria-pressed="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="cd-pic-verdicts">
+              <ul class="cd-timeline">
+                <li class="cd-timeline-item">
+                  <span class="cd-timeline-dot warn" aria-hidden="true"></span>
+                  <span class="cd-verdict-prefix">&#34701;&#20113;</span><span class="cd-verdict-warn">${escapeHtml(sample.picAutoVerdict)}</span>
+                </li>
+                <li class="cd-timeline-item cd-pic-primary-item">
+                  <span class="cd-timeline-dot neutral" aria-hidden="true"></span>
+                  <span class="cd-verdict-prefix">&#21021;&#23457;</span>
+                  <span class="cd-pic-primary-status"></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        `;
+        syncSelectAllBtnState();
+
+        // Render TEXT section
+        cdTextHeader.innerHTML = sample.headerText ? `<span>${escapeHtml(sample.headerText)}</span>` : '<span>&nbsp;</span>';
+        cdTextBody.textContent = sample.bodyText;
+        cdContextText.textContent = sample.contextText;
+
+        cdContextSection.classList.remove('collapsed');
+        cdContextToggle.setAttribute('aria-expanded', 'true');
+
+        // Reset decision pills & remark
+        updateReviewPicVerdictUI(null);
+        updateReviewTextVerdictUI(null);
+        cdRemarkInput.value = '';
+
+        // Enable review-mode and show View 3
+        contentDetailsView.classList.add('review-mode');
+        queueListView.classList.add('hidden');
+        queueDetailView.classList.add('hidden');
+        contentDetailsView.classList.remove('hidden');
+        setBreadcrumbForView(false);
+        startReviewTimer(284);
+        window.scrollTo({ top: 0 });
+      }
+
       function openContentDetailsView(itemNo) {
+        stopReviewTimer();
         const dataset = getQueueDataset(state.activeQueueName);
         const item = dataset.items.find(i => i.no === Number(itemNo));
         if (!item) return;
 
         state.currentView = 'content-details';
         state.selectedDetailItem = item;
+        reviewModeState.mode = 'readonly';
 
         const queueMeta = QUEUE_DATA.find(q => q.queueName === state.activeQueueName);
         const contentType = queueMeta ? queueMeta.queueType : 'Dynamic';
@@ -3343,7 +3930,7 @@
           cdPicturesGrid.appendChild(card);
         }
 
-        // Render TEXT section (H + T + Context)
+        // Render TEXT section (H + T + Context + Read-Only Verdicts)
         if (isFirstSample) {
           cdTextHeader.innerHTML = '<span>Tara baka simula natu ng bigayan</span><span>#WinMoFlexMo</span>';
           cdTextBody.textContent = '#WinMoFlexMo';
@@ -3356,11 +3943,25 @@
           cdContextText.textContent = `${headerTitle} ${bodyText}`.trim();
         }
 
+        cdTextVerdicts.innerHTML = `
+          <li class="cd-timeline-item">
+            <span class="cd-timeline-dot pass" aria-hidden="true"></span>
+            <span class="cd-verdict-prefix">&#34701;&#20113;</span>
+            <span class="cd-verdict-pass">PASS</span>
+          </li>
+          <li class="cd-timeline-item">
+            <span class="cd-timeline-dot danger" aria-hidden="true"></span>
+            <span class="cd-verdict-prefix">&#21021;&#23457;</span>
+            <span class="cd-verdict-danger">detail.bettingAdvertising</span>
+          </li>
+        `;
+
         // Ensure Context starts expanded
         cdContextSection.classList.remove('collapsed');
         cdContextToggle.setAttribute('aria-expanded', 'true');
 
-        // Switch views
+        // Disable review-mode and switch views
+        contentDetailsView.classList.remove('review-mode');
         queueListView.classList.add('hidden');
         queueDetailView.classList.add('hidden');
         contentDetailsView.classList.remove('hidden');
@@ -3447,11 +4048,16 @@
         renderTable();
       });
 
-      // Clicking "View The Queue" or Pending Review inspect icon opens View 2 in-place!
+      // Total/Reviewed "View The Queue" opens View 2; Pending Review inspect icon opens live Content Details review mode!
       queueTableBody.addEventListener('click', (e) => {
-        const btn = e.target.closest('.action-link, .action-icon-btn');
-        if (btn && btn.dataset.queue) {
-          openQueueDetailView(btn.dataset.queue);
+        const iconBtn = e.target.closest('.action-icon-btn');
+        if (iconBtn && iconBtn.dataset.queue) {
+          openPendingReviewContentView(iconBtn.dataset.queue, 0);
+          return;
+        }
+        const linkBtn = e.target.closest('.action-link');
+        if (linkBtn && linkBtn.dataset.queue) {
+          openQueueDetailView(linkBtn.dataset.queue);
         }
       });
 
@@ -3519,7 +4125,7 @@
         });
       });
 
-      // Clicking "View The Details" opens View 3 (Content Details) in-place!
+      // Clicking "View The Details" opens View 3 (Content Details read-only) in-place!
       detailTableBody.addEventListener('click', (e) => {
         const btn = e.target.closest('.action-link');
         if (btn && btn.dataset.itemNo) {
@@ -3528,7 +4134,13 @@
       });
 
       // View 3 ("Content Details") events
-      backToQueueDetailBtn.addEventListener('click', returnToQueueDetailView);
+      backToQueueDetailBtn.addEventListener('click', () => {
+        if (reviewModeState.mode === 'review') {
+          showQueueListView();
+        } else {
+          returnToQueueDetailView();
+        }
+      });
 
       cdContextToggle.addEventListener('click', () => {
         const collapsed = cdContextSection.classList.toggle('collapsed');
@@ -3536,10 +4148,67 @@
       });
 
       cdPicturesGrid.addEventListener('click', (e) => {
+        const selectBtn = e.target.closest('.cd-pic-select-btn');
+        if (selectBtn) {
+          e.stopPropagation();
+          const isSelected = selectBtn.classList.toggle('selected');
+          selectBtn.setAttribute('aria-pressed', String(isSelected));
+          syncSelectAllBtnState();
+          return;
+        }
         const wrap = e.target.closest('[data-lightbox-src]');
         if (wrap) {
           openImageLightbox(wrap.dataset.lightboxSrc, wrap.dataset.lightboxTitle);
         }
+      });
+
+      cdSelectAllPicsBtn.addEventListener('click', () => {
+        const btns = Array.from(cdPicturesGrid.querySelectorAll('.cd-pic-select-btn'));
+        const shouldSelectAll = !btns.every(b => b.classList.contains('selected'));
+        btns.forEach(b => {
+          b.classList.toggle('selected', shouldSelectAll);
+          b.setAttribute('aria-pressed', String(shouldSelectAll));
+        });
+        syncSelectAllBtnState();
+      });
+
+      cdPicDecisionRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cd-decision-btn');
+        if (!btn) return;
+        const action = btn.dataset.picAction;
+        updateReviewPicVerdictUI(reviewModeState.picDecision === action ? null : action);
+      });
+
+      cdTextDecisionRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cd-decision-btn');
+        if (!btn) return;
+        const action = btn.dataset.textAction;
+        if (action === 'restrict') {
+          const selText = (window.getSelection ? window.getSelection().toString() : '').trim();
+          if (selText && cdTextBody.textContent.includes(selText)) {
+            const raw = cdTextBody.textContent;
+            cdTextBody.innerHTML = escapeHtml(raw).replace(
+              escapeHtml(selText),
+              `<span class="cd-marked-word">${escapeHtml(selText)}</span>`
+            );
+            updateReviewTextVerdictUI('restrict', `Restricted: ${selText}`);
+            showToast(`Marked "${selText}"`);
+            return;
+          }
+          updateReviewTextVerdictUI(reviewModeState.textDecision === 'restrict' ? null : 'restrict');
+          return;
+        }
+        updateReviewTextVerdictUI(reviewModeState.textDecision === action ? null : action);
+      });
+
+      cdSubmitExitBtn.addEventListener('click', () => {
+        showToast(`Submitted review for ${cdContentId.textContent}`);
+        showQueueListView();
+      });
+
+      cdSubmitNextBtn.addEventListener('click', () => {
+        showToast(`Submitted ${cdContentId.textContent} — loading next item`);
+        openPendingReviewContentView(reviewModeState.queueName, reviewModeState.taskIndex + 1);
       });
 
       detailPageSizeSelect.addEventListener('change', () => {
