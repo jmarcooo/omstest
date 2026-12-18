@@ -414,6 +414,59 @@
       color: var(--primary);
     }
 
+    /* Red highlight on edited review modules in sidebar */
+    .menu-item.is-edited-module {
+      color: #ef4444;
+      font-weight: 600;
+    }
+
+    .menu-item.is-edited-module .menu-icon {
+      color: #ef4444;
+    }
+
+    .menu-item.is-edited-module:hover {
+      background-color: #fef2f2;
+      color: #dc2626;
+    }
+
+    .menu-item.is-edited-module:hover .menu-icon {
+      color: #dc2626;
+    }
+
+    .menu-item.is-edited-module.active {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      box-shadow: inset -3px 0 0 #ef4444;
+    }
+
+    .menu-item.is-edited-module.active .menu-icon {
+      color: #b91c1c;
+    }
+
+    body.dark-mode .menu-item.is-edited-module {
+      color: #f87171;
+    }
+
+    body.dark-mode .menu-item.is-edited-module .menu-icon {
+      color: #f87171;
+    }
+
+    body.dark-mode .menu-item.is-edited-module:hover {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+    }
+
+    body.dark-mode .menu-item.is-edited-module.active {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      box-shadow: inset -3px 0 0 #f87171;
+    }
+
+    body.dark-mode .menu-item.is-edited-module.active .menu-icon {
+      color: #fca5a5;
+    }
+
     .menu-item.no-icon {
       padding-left: 16px;
     }
@@ -2723,10 +2776,157 @@
 
     .cd-banner-timer {
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.2px;
+      transition: color 0.18s ease;
+    }
+
+    .cd-banner-timer.is-warning {
+      color: #f59e0b;
+      font-weight: 700;
+    }
+
+    .cd-banner-timer.is-danger {
+      color: #ef4444;
+      font-weight: 700;
+    }
+
+    /* Element UI Hint Confirmation Modal (Task Dropped at 6:00) */
+    .hint-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      padding: 16px;
+    }
+
+    .hint-modal-backdrop.open {
+      display: flex;
+    }
+
+    .hint-modal-dialog {
+      width: 420px;
+      max-width: 100%;
+      background: var(--bg-card);
+      border-radius: 6px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hint-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hint-modal-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .hint-modal-close {
+      background: transparent;
+      border: none;
+      color: #909399;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 3px;
+      transition: color 0.15s ease;
+    }
+
+    .hint-modal-close:hover {
+      color: var(--primary);
+    }
+
+    .hint-modal-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 2px 0 4px;
+    }
+
+    .hint-modal-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #e6a23c;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .hint-modal-message {
+      font-size: 13.5px;
+      color: var(--text-regular);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .hint-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .hint-btn-cancel {
+      height: 32px;
+      padding: 0 16px;
+      border-radius: 4px;
+      border: 1px solid var(--border-base);
+      background: var(--bg-card);
+      color: var(--text-regular);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .hint-btn-cancel:hover {
+      border-color: #c6e2ff;
+      color: var(--primary);
+      background-color: var(--tag-bg);
+    }
+
+    .hint-btn-confirm {
+      height: 32px;
+      padding: 0 18px;
+      border-radius: 4px;
+      border: 1px solid #409eff;
+      background: #409eff;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hint-btn-confirm:hover {
+      background: #66b1ff;
+      border-color: #66b1ff;
     }
 
     .review-only {
@@ -3623,14 +3823,14 @@
           </div>
 
           <ul class="submenu-list">
-            <li class="menu-item submenu-child active" data-menu="PrimaryReview" data-parent="Risk">
+            <li class="menu-item submenu-child is-edited-module active" data-menu="PrimaryReview" data-parent="Risk">
               <span class="menu-icon">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2h8v2zm-6 0v2h4V4h-4zm-2 7v2h8v-2H8zm0 4v2h8v-2H8z"/></svg>
               </span>
               <span class="menu-label">PrimaryReview</span>
             </li>
 
-            <li class="menu-item submenu-child" data-menu="QualityReview" data-parent="Risk">
+            <li class="menu-item submenu-child is-edited-module" data-menu="QualityReview" data-parent="Risk">
               <span class="menu-icon">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><polyline points="9 13 11 15 15 11"/></svg>
               </span>
@@ -3676,7 +3876,7 @@
               <span class="menu-label">Link Management</span>
             </li>
 
-            <li class="menu-item submenu-child" data-menu="Second Review" data-parent="Risk">
+            <li class="menu-item submenu-child is-edited-module" data-menu="Second Review" data-parent="Risk">
               <span class="menu-icon">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2h8v2zm-5.2 12.6l5.4-5.4-1.4-1.4-4 4-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>
               </span>
@@ -4060,7 +4260,7 @@
               </button>
               <span class="cd-banner-title" id="cdBannerTitle">BP_Dynamic_Review</span>
             </div>
-            <span class="cd-banner-timer review-only" id="cdBannerTimer" aria-label="Review timer">4:44</span>
+            <span class="cd-banner-timer review-only" id="cdBannerTimer" aria-label="Review timer">0:00</span>
           </div>
 
           <!-- Four-Column Content Details Grid -->
@@ -4383,6 +4583,24 @@
     </div>
   </div>
 
+  <!-- Task Dropped Hint Modal (Triggers at 6:00) -->
+  <div class="hint-modal-backdrop" id="taskDroppedModal" role="dialog" aria-modal="true" aria-labelledby="taskDroppedTitle">
+    <div class="hint-modal-dialog">
+      <div class="hint-modal-header">
+        <h2 class="hint-modal-title" id="taskDroppedTitle">Hint</h2>
+        <button type="button" class="hint-modal-close" id="closeTaskDroppedBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="hint-modal-body">
+        <span class="hint-modal-icon" aria-hidden="true">!</span>
+        <p class="hint-modal-message" id="taskDroppedMessage">The task has been dropped, please refresh the page.</p>
+      </div>
+      <div class="hint-modal-footer">
+        <button type="button" class="hint-btn-cancel" id="cancelTaskDroppedBtn">Cancel</button>
+        <button type="button" class="hint-btn-confirm" id="confirmTaskDroppedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Feedback Toast -->
   <div class="el-toast" id="elToast" role="status" aria-live="polite"></div>
 
@@ -4492,11 +4710,54 @@
         }
       };
 
+      const REVIEW_MODULE_NAMES = ['PrimaryReview', 'QualityReview', 'Second Review'];
+
+      function createReviewModuleStore(moduleName) {
+        return {
+          moduleName,
+          queueData: QUEUE_DATA.map(q => ({ ...q })),
+          pendingData: PENDING_REVIEW_DATA.map(q => ({ ...q })),
+          queueItemsMap: {
+            BP_Dynamic_Review: {
+              totalRecords: QUEUE_ITEMS_MAP.BP_Dynamic_Review.totalRecords,
+              lastUpdated: QUEUE_ITEMS_MAP.BP_Dynamic_Review.lastUpdated,
+              items: QUEUE_ITEMS_MAP.BP_Dynamic_Review.items.map(item => ({ ...item }))
+            },
+            BP_GameRate_Review: {
+              totalRecords: QUEUE_ITEMS_MAP.BP_GameRate_Review.totalRecords,
+              lastUpdated: QUEUE_ITEMS_MAP.BP_GameRate_Review.lastUpdated,
+              items: QUEUE_ITEMS_MAP.BP_GameRate_Review.items.map(item => ({
+                ...item,
+                gameInfo: item.gameInfo ? { ...item.gameInfo } : undefined
+              }))
+            }
+          },
+          activeTab: 'Total',
+          searchName: '',
+          searchType: '',
+          sortField: null,
+          sortDir: null,
+          currentPage: 1,
+          pageSize: 20
+        };
+      }
+
+      const REVIEW_MODULES = {
+        PrimaryReview: createReviewModuleStore('PrimaryReview'),
+        QualityReview: createReviewModuleStore('QualityReview'),
+        'Second Review': createReviewModuleStore('Second Review')
+      };
+
+      function getActiveReviewModule() {
+        return REVIEW_MODULES[state.activeReviewModule] || REVIEW_MODULES.PrimaryReview;
+      }
+
       function getQueueDataset(queueName) {
-        if (QUEUE_ITEMS_MAP[queueName]) {
-          return QUEUE_ITEMS_MAP[queueName];
+        const mod = getActiveReviewModule();
+        if (mod.queueItemsMap[queueName]) {
+          return mod.queueItemsMap[queueName];
         }
-        const meta = QUEUE_DATA.find(q => q.queueName === queueName);
+        const meta = mod.queueData.find(q => q.queueName === queueName);
         const totalRecords = meta ? meta.allTasks : 0;
         const count = Math.min(totalRecords, 15);
         const generated = [];
@@ -4514,15 +4775,16 @@
             status: base.status
           });
         }
-        QUEUE_ITEMS_MAP[queueName] = {
+        mod.queueItemsMap[queueName] = {
           totalRecords,
           lastUpdated: '2026-12-04 14:24:29',
           items: generated
         };
-        return QUEUE_ITEMS_MAP[queueName];
+        return mod.queueItemsMap[queueName];
       }
 
       const state = {
+        activeReviewModule: 'PrimaryReview', // 'PrimaryReview' | 'QualityReview' | 'Second Review'
         currentView: 'list', // 'list' | 'detail'
         activeQueueName: 'BP_Dynamic_Review',
 
@@ -4677,6 +4939,10 @@
       const rejectDetailSelect = document.getElementById('rejectDetailSelect');
       const cancelRejectModalBtn = document.getElementById('cancelRejectModalBtn');
       const confirmRejectModalBtn = document.getElementById('confirmRejectModalBtn');
+      const taskDroppedModal = document.getElementById('taskDroppedModal');
+      const closeTaskDroppedBtn = document.getElementById('closeTaskDroppedBtn');
+      const cancelTaskDroppedBtn = document.getElementById('cancelTaskDroppedBtn');
+      const confirmTaskDroppedBtn = document.getElementById('confirmTaskDroppedBtn');
       const elToast = document.getElementById('elToast');
 
       let toastTimer = null;
@@ -4688,7 +4954,18 @@
       }
 
       let reviewCountdownId = null;
-      let reviewSecondsLeft = 284; // 4:44
+      let reviewSecondsElapsed = 0; // counts up from 0:00 -> orange at 4:00 -> red at 5:00 -> stops & drops at 6:00
+      const TIMER_ORANGE_SECONDS = 240; // 4:00
+      const TIMER_RED_SECONDS = 300;    // 5:00
+      const TIMER_DROP_SECONDS = 360;   // 6:00
+
+      function openTaskDroppedModal() {
+        taskDroppedModal.classList.add('open');
+      }
+
+      function closeTaskDroppedModal() {
+        taskDroppedModal.classList.remove('open');
+      }
 
       function stopReviewTimer() {
         if (reviewCountdownId) {
@@ -4698,24 +4975,53 @@
       }
 
       function renderReviewTimer() {
-        const mins = Math.floor(reviewSecondsLeft / 60);
-        const secs = String(reviewSecondsLeft % 60).padStart(2, '0');
+        const mins = Math.floor(reviewSecondsElapsed / 60);
+        const secs = String(reviewSecondsElapsed % 60).padStart(2, '0');
         cdBannerTimer.textContent = `${mins}:${secs}`;
+        cdBannerTimer.classList.toggle('is-warning', reviewSecondsElapsed >= TIMER_ORANGE_SECONDS && reviewSecondsElapsed < TIMER_RED_SECONDS);
+        cdBannerTimer.classList.toggle('is-danger', reviewSecondsElapsed >= TIMER_RED_SECONDS);
       }
 
-      function startReviewTimer(initialSeconds = 284) {
+      function handleTaskDropped() {
         stopReviewTimer();
-        reviewSecondsLeft = initialSeconds;
+        reviewSecondsElapsed = TIMER_DROP_SECONDS;
         renderReviewTimer();
+        if (typeof reviewModeState !== 'undefined') {
+          reviewModeState.taskDropped = true;
+        }
+        openTaskDroppedModal();
+      }
+
+      function startReviewTimer(initialSeconds = 0) {
+        stopReviewTimer();
+        closeTaskDroppedModal();
+        reviewSecondsElapsed = Math.max(0, Math.min(TIMER_DROP_SECONDS, Number(initialSeconds) || 0));
+        if (typeof reviewModeState !== 'undefined') {
+          reviewModeState.taskDropped = reviewSecondsElapsed >= TIMER_DROP_SECONDS;
+        }
+        renderReviewTimer();
+        if (reviewSecondsElapsed >= TIMER_DROP_SECONDS) {
+          handleTaskDropped();
+          return;
+        }
         reviewCountdownId = setInterval(() => {
-          if (reviewSecondsLeft > 0) {
-            reviewSecondsLeft--;
-            renderReviewTimer();
+          reviewSecondsElapsed++;
+          if (reviewSecondsElapsed >= TIMER_DROP_SECONDS) {
+            handleTaskDropped();
           } else {
-            stopReviewTimer();
+            renderReviewTimer();
           }
         }, 1000);
       }
+
+      // QA / verification hook for testing timer thresholds (4:00 orange, 5:00 red, 6:00 drop modal)
+      window.__setReviewTimerSeconds = function (sec) {
+        reviewSecondsElapsed = Math.max(0, Math.min(TIMER_DROP_SECONDS, Number(sec) || 0));
+        renderReviewTimer();
+        if (reviewSecondsElapsed >= TIMER_DROP_SECONDS) {
+          handleTaskDropped();
+        }
+      };
 
       let videoPreviewTimer = null;
       let videoPreviewState = { playing: false, elapsed: 0, duration: 18 };
@@ -4782,6 +5088,7 @@
       // ================= VIEW SWITCHING =================
       function showQueueListView() {
         stopReviewTimer();
+        closeTaskDroppedModal();
         stopVideoPreview();
         document.body.classList.remove('in-content-details');
         state.currentView = 'list';
@@ -4897,7 +5204,8 @@
 
       function getFilteredRows() {
         const isPending = state.activeTab === 'Pending Review';
-        let rows = isPending ? PENDING_REVIEW_DATA.slice() : QUEUE_DATA.slice();
+        const mod = getActiveReviewModule();
+        let rows = isPending ? mod.pendingData.slice() : mod.queueData.slice();
 
         if (state.activeTab === 'Reviewed') {
           rows = rows.filter(r => r.allTasks > 0);
@@ -5176,6 +5484,52 @@
         });
       }
 
+      function switchReviewModule(moduleName) {
+        if (!REVIEW_MODULES[moduleName]) return;
+
+        // Save current module filter/tab/pagination state
+        const prevMod = getActiveReviewModule();
+        prevMod.activeTab = state.activeTab;
+        prevMod.searchName = state.searchName;
+        prevMod.searchType = state.searchType;
+        prevMod.sortField = state.sortField;
+        prevMod.sortDir = state.sortDir;
+        prevMod.currentPage = state.currentPage;
+        prevMod.pageSize = state.pageSize;
+
+        // Load target module state
+        state.activeReviewModule = moduleName;
+        const nextMod = getActiveReviewModule();
+        state.activeTab = nextMod.activeTab;
+        state.searchName = nextMod.searchName;
+        state.searchType = nextMod.searchType;
+        state.sortField = nextMod.sortField;
+        state.sortDir = nextMod.sortDir;
+        state.currentPage = nextMod.currentPage;
+        state.pageSize = nextMod.pageSize;
+
+        // Sync filter & tab UI controls
+        queueNameInput.value = state.searchName;
+        queueTypeSelect.value = state.searchType;
+        queueTypeSelect.classList.toggle('is-placeholder', !state.searchType);
+        pageSizeSelect.value = String(state.pageSize);
+        document.querySelectorAll('.tab-btn[data-status-tab]').forEach(btn => {
+          const isMatch = btn.dataset.statusTab === state.activeTab;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        // Tag views with active review module for future per-module styling/extensions
+        queueListView.dataset.reviewModule = moduleName;
+        queueDetailView.dataset.reviewModule = moduleName;
+        contentDetailsView.dataset.reviewModule = moduleName;
+        backToQueuesBtn.title = `Back to ${moduleName} queues`;
+        backToQueuesBtn.setAttribute('aria-label', `Back to ${moduleName} queues`);
+
+        showQueueListView();
+        renderTable();
+      }
+
       function activateView(menuName, parentName) {
         state.activeTag = menuName;
         if (!state.openTags.some(t => t.name === menuName)) {
@@ -5190,8 +5544,8 @@
           item.classList.toggle('active', isMatch);
         });
 
-        if (menuName === 'PrimaryReview' && state.currentView !== 'list') {
-          showQueueListView();
+        if (REVIEW_MODULE_NAMES.includes(menuName)) {
+          switchReviewModule(menuName);
         }
 
         renderTags();
@@ -5224,7 +5578,7 @@
       `;
 
       function getPendingTasksForQueue(queueName) {
-        const queueMeta = PENDING_REVIEW_DATA.find(q => q.queueName === queueName);
+        const queueMeta = getActiveReviewModule().pendingData.find(q => q.queueName === queueName);
         const contentType = resolveContentType(queueName, queueMeta ? queueMeta.queueType : 'Dynamic');
         const baseType = contentType.replace(/\s+Report$/i, '');
         const isReport = /\s+Report$/i.test(contentType);
@@ -6417,7 +6771,7 @@
         queueDetailView.classList.add('hidden');
         contentDetailsView.classList.remove('hidden');
         setBreadcrumbForView(false);
-        startReviewTimer(284);
+        startReviewTimer(0);
         window.scrollTo({ top: 0 });
         cdMediaCol.scrollTop = 0;
         cdTextCol.scrollTop = 0;
@@ -6434,7 +6788,7 @@
         state.currentView = 'content-details';
         state.selectedDetailItem = item;
 
-        const queueMeta = QUEUE_DATA.find(q => q.queueName === state.activeQueueName);
+        const queueMeta = getActiveReviewModule().queueData.find(q => q.queueName === state.activeQueueName);
         const contentType = resolveContentType(state.activeQueueName, queueMeta ? queueMeta.queueType : 'Dynamic');
         const baseType = contentType.replace(/\s+Report$/i, '');
 
@@ -6893,6 +7247,10 @@
       });
 
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && taskDroppedModal.classList.contains('open')) {
+          closeTaskDroppedModal();
+          return;
+        }
         if (e.key === 'Escape' && rejectReasonModal.classList.contains('open')) {
           closeRejectReasonModal();
           return;
@@ -6951,13 +7309,33 @@
       });
 
       cdSubmitExitBtn.addEventListener('click', () => {
+        if (reviewModeState.taskDropped) {
+          openTaskDroppedModal();
+          return;
+        }
         showToast(`Submitted review for ${cdContentId.textContent}`);
         showQueueListView();
       });
 
       cdSubmitNextBtn.addEventListener('click', () => {
+        if (reviewModeState.taskDropped) {
+          openTaskDroppedModal();
+          return;
+        }
         showToast(`Submitted ${cdContentId.textContent} — loading next item`);
         openPendingReviewContentView(reviewModeState.queueName, reviewModeState.taskIndex + 1);
+      });
+
+      // Task Dropped Hint Modal handlers
+      closeTaskDroppedBtn.addEventListener('click', closeTaskDroppedModal);
+      cancelTaskDroppedBtn.addEventListener('click', closeTaskDroppedModal);
+      confirmTaskDroppedBtn.addEventListener('click', () => {
+        closeTaskDroppedModal();
+        showToast('Page refreshed — loading new task');
+        openPendingReviewContentView(reviewModeState.queueName, reviewModeState.taskIndex + 1);
+      });
+      taskDroppedModal.addEventListener('click', (e) => {
+        if (e.target === taskDroppedModal) closeTaskDroppedModal();
       });
 
       detailPageSizeSelect.addEventListener('change', () => {
@@ -7035,6 +7413,9 @@
       });
 
       // Initial render (PrimaryReview queue list; scroll sidebar to match PrimaryReview view)
+      queueListView.dataset.reviewModule = state.activeReviewModule;
+      queueDetailView.dataset.reviewModule = state.activeReviewModule;
+      contentDetailsView.dataset.reviewModule = state.activeReviewModule;
       renderRejectReasonTree();
       renderTags();
       renderTable();
