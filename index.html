@@ -2106,6 +2106,151 @@
       background-color: #ef4444;
     }
 
+    /* Video Risk Frames Strip Header & Details Box */
+    .cd-risk-strip-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      margin-top: -2px;
+      margin-bottom: -4px;
+    }
+
+    .cd-risk-strip-header.hidden {
+      display: none;
+    }
+
+    .cd-risk-strip-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cd-risk-count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 6px;
+      height: 18px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #b45309;
+      background-color: #fef3c7;
+      border: 1px solid #fde68a;
+    }
+
+    body.dark-mode .cd-risk-count-badge {
+      color: #fcd34d;
+      background-color: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .cd-risk-strip-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .cd-thumb-video-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.36);
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    .cd-risk-frame-meta {
+      width: 100%;
+      flex-shrink: 0;
+      max-height: 152px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-lighter);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 3px 14px;
+      align-items: start;
+      font-size: 12px;
+      line-height: 1.42;
+    }
+
+    .cd-risk-frame-meta.hidden {
+      display: none;
+    }
+
+    @container (max-width: 340px) {
+      .cd-risk-frame-meta {
+        grid-template-columns: 1fr;
+        max-height: 140px;
+      }
+    }
+
+    body.dark-mode .cd-risk-frame-meta {
+      background-color: #1f2430;
+      border-color: var(--border-light);
+    }
+
+    .cd-risk-meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .cd-risk-meta-line {
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .cd-risk-meta-label {
+      color: var(--text-secondary);
+      margin-right: 4px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .cd-risk-level-review {
+      color: #f59e0b;
+      font-weight: 700;
+    }
+
+    .cd-risk-level-reject {
+      color: #ef4444;
+      font-weight: 700;
+    }
+
+    .cd-risk-level-pass {
+      color: #22c55e;
+      font-weight: 700;
+    }
+
+    .cd-risk-pos-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-decoration: underline dotted var(--text-secondary);
+      text-underline-offset: 2px;
+    }
+
+    .cd-risk-pos-btn:hover {
+      color: var(--primary);
+      text-decoration-color: var(--primary);
+    }
+
     .cd-pic-verdicts {
       width: 100%;
       flex-shrink: 0;
@@ -3914,7 +4059,12 @@
                   <div class="cd-stage-card" id="cdStageCard">
                     <div id="cdStageMount"></div>
                   </div>
+                  <div class="cd-risk-strip-header hidden" id="cdRiskStripHeader">
+                    <span class="cd-risk-strip-title" id="cdRiskStripTitle">Risk Frames</span>
+                    <span class="cd-risk-strip-hint">Click a frame to inspect</span>
+                  </div>
                   <div class="cd-thumb-strip" id="cdThumbStrip" aria-label="Media thumbnails"></div>
+                  <div class="cd-risk-frame-meta hidden" id="cdRiskFrameMeta" aria-label="Risk Frame Details"></div>
                   <div class="cd-pic-verdicts" id="cdMediaVerdictsWrap">
                     <ul class="cd-timeline" id="cdMediaVerdicts"></ul>
                   </div>
@@ -4255,7 +4405,10 @@
       const cdMediaNextBtn = document.getElementById('cdMediaNextBtn');
       const cdStageCard = document.getElementById('cdStageCard');
       const cdStageMount = document.getElementById('cdStageMount');
+      const cdRiskStripHeader = document.getElementById('cdRiskStripHeader');
+      const cdRiskStripTitle = document.getElementById('cdRiskStripTitle');
       const cdThumbStrip = document.getElementById('cdThumbStrip');
+      const cdRiskFrameMeta = document.getElementById('cdRiskFrameMeta');
       const cdMediaVerdicts = document.getElementById('cdMediaVerdicts');
       const cdTextCol = document.getElementById('cdTextCol');
       const cdTextCard = document.getElementById('cdTextCard');
@@ -4838,6 +4991,57 @@
         const baseType = contentType.replace(/\s+Report$/i, '');
         const isReport = /\s+Report$/i.test(contentType);
 
+        const SAMPLE_VIDEO_RISK_FRAMES = [
+          {
+            src: 'assets/card-slot.jpg',
+            ocrText: 'FoRTUNE CARuDA1O007.00WIN0.00Tap to autoplay v13_12LV2Balance509.01Transaction 25473-985620-07500807',
+            riskLevel: 'Review',
+            riskDescription: '广告:纸张海报广告:海报广告',
+            position: '10.0',
+            label1: 'ad',
+            label2: 'zhizhanghaibaoguanggao',
+            label3: 'haibaoguanggao',
+            autoType: 'warn',
+            autoText: 'ad zhizhanghaibaoguanggao haibaoguanggao'
+          },
+          {
+            src: 'assets/lucky-wheel.jpg',
+            ocrText: 'LUCKY WHEEL LEVEL 24 1,250,000 1 FREE SPIN! SPIN FOR 100',
+            riskLevel: 'Review',
+            riskDescription: '违禁行为:赌博:线上博彩推广',
+            position: '3.5',
+            label1: 'ban',
+            label2: 'weijinxingwei',
+            label3: 'dubo',
+            autoType: 'warn',
+            autoText: 'ban weijinxingwei dubo'
+          },
+          {
+            src: 'assets/jackpot-coins.jpg',
+            ocrText: 'MEGA JACKPOT 8,880.00 CLAIM BONUS NOW 24/7 AGENT',
+            riskLevel: 'Reject',
+            riskDescription: '广告:APP截图广告:引流广告',
+            position: '7.0',
+            label1: 'ad',
+            label2: 'APPjietuguanggao',
+            label3: 'yinliuguanggao',
+            autoType: 'danger',
+            autoText: 'ad APPjietuguanggao yinliuguanggao'
+          },
+          {
+            src: 'assets/bingo-win.jpg',
+            ocrText: 'BINGO PLUS BONUS CODE VIP888 DEPOSIT TO WIN',
+            riskLevel: 'Review',
+            riskDescription: '广告:文字水印广告:站外引流',
+            position: '14.5',
+            label1: 'ad',
+            label2: 'wenzishuiyin',
+            label3: 'zhanwaiyinliu',
+            autoType: 'warn',
+            autoText: 'ad wenzishuiyin zhanwaiyinliu'
+          }
+        ];
+
         if (baseType === 'Video') {
           return [
             {
@@ -4857,7 +5061,14 @@
               imgReqId: '1217vd88b2ea45c91f1204bdb40bef2d_aa12e29ce41a62c178ef',
               imgBizId: 'aa12e29ce41a62c178ef',
               mediaItems: [
-                { isVideo: true, src: 'assets/fishing-arcade.jpg', duration: 18, autoType: 'warn', autoText: 'ban weijinxingwei dubo' }
+                {
+                  isVideo: true,
+                  src: 'assets/fishing-arcade.jpg',
+                  duration: 18,
+                  autoType: 'warn',
+                  autoText: 'ad zhizhanghaibaoguanggao haibaoguanggao',
+                  riskFrames: SAMPLE_VIDEO_RISK_FRAMES
+                }
               ],
               headerText: 'Big Win Gameplay Highlight',
               bodyText: 'Panoorin ang lucky spin ko ngayong gabi! #WinMoFlexMo',
@@ -4880,11 +5091,48 @@
               imgReqId: '1217vd39a6de78b61c7526bdb40bef2d_bb93e29ce41a62c191ab',
               imgBizId: 'bb93e29ce41a62c191ab',
               mediaItems: [
-                { isVideo: true, src: 'assets/slot-win.jpg', duration: 24, autoType: 'warn', autoText: 'ad APPjietuguanggao' }
+                {
+                  isVideo: true,
+                  src: 'assets/slot-win.jpg',
+                  duration: 24,
+                  autoType: 'pass',
+                  autoText: 'PASS',
+                  riskFrames: []
+                }
               ],
               headerText: 'Jackpot Moment Replay',
               bodyText: 'Sunod-sunod ang scatter sa BingoPlus! #BingoPlusCommunity',
               contextText: 'Jackpot Moment Replay Sunod-sunod ang scatter sa BingoPlus! #BingoPlusCommunity'
+            },
+            {
+              contentId: isReport ? '8935141660710884188' : '8935141660710668299',
+              publishedTime: '2026-12-17 10:15:30',
+              contentType,
+              userId: '5476377146885805912',
+              userLevel: '',
+              registerTime: '2025-11-18 09:42:10',
+              violationHistory: '1',
+              followers: '64',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121766c2e4102b7714cc403b0c1bb99a',
+              textBizId: '',
+              imgReqId: '1217vd91a6de78b61c7526bdb40bef2d_cc93e29ce41a62c191cd',
+              imgBizId: 'cc93e29ce41a62c191cd',
+              mediaItems: [
+                {
+                  isVideo: true,
+                  src: 'assets/boxing-gloves.jpg',
+                  duration: 15,
+                  autoType: 'warn',
+                  autoText: 'ad zhizhanghaibaoguanggao haibaoguanggao',
+                  riskFrames: [SAMPLE_VIDEO_RISK_FRAMES[0], SAMPLE_VIDEO_RISK_FRAMES[2]]
+                }
+              ],
+              headerText: 'Championship Promo Clip',
+              bodyText: 'Grab the limited edition gloves promo now! #WinMoFlexMo',
+              contextText: 'Championship Promo Clip Grab the limited edition gloves promo now! #WinMoFlexMo'
             }
           ];
         }
@@ -5141,8 +5389,10 @@
         ];
       }
 
-      function buildVideoStageHtml(item) {
+      function buildVideoStageHtml(item, startAtSeconds = 0) {
         const duration = Number(item.duration) || 18;
+        const clamped = Math.max(0, Math.min(duration, Number(startAtSeconds) || 0));
+        const pct = duration > 0 ? Math.min(100, (clamped / duration) * 100) : 0;
         return `
           <div class="cd-video-wrap" data-video-duration="${duration}">
             <span class="cd-pic-index-badge">VIDEO</span>
@@ -5151,9 +5401,9 @@
               ${VIDEO_PLAY_ICON_SVG}
             </button>
             <div class="cd-video-controls">
-              <span class="cd-video-time">00:00 / ${formatVideoTime(duration)}</span>
+              <span class="cd-video-time">${formatVideoTime(clamped)} / ${formatVideoTime(duration)}</span>
               <div class="cd-video-progress">
-                <div class="cd-video-progress-fill"></div>
+                <div class="cd-video-progress-fill" style="width:${pct}%"></div>
               </div>
             </div>
           </div>
@@ -5217,6 +5467,7 @@
         taskIndex: 0,
         mediaItems: [],
         activeMediaIndex: 0,
+        activeRiskFrameIndex: -1, // -1 = video player; 0..N-1 = selected video risk frame
         globalDecision: null, // 'approve' | 'reject' | null
         selectedPrimaryCategory: '',
         rejectReason: ''
@@ -5227,23 +5478,67 @@
         index: 0
       };
 
-      function renderActiveMediaVerdicts() {
+      function getActiveMediaOrFrame() {
         const items = reviewModeState.mediaItems || [];
         const active = items[reviewModeState.activeMediaIndex];
+        if (!active) return null;
+        if (active.isVideo && Array.isArray(active.riskFrames) && reviewModeState.activeRiskFrameIndex >= 0) {
+          return active.riskFrames[reviewModeState.activeRiskFrameIndex] || active;
+        }
+        return active;
+      }
+
+      function renderRiskFrameMeta(frame) {
+        if (!frame) {
+          cdRiskFrameMeta.innerHTML = '';
+          cdRiskFrameMeta.classList.add('hidden');
+          return;
+        }
+        const levelLower = String(frame.riskLevel || 'Review').toLowerCase();
+        const levelCls = levelLower === 'reject'
+          ? 'cd-risk-level-reject'
+          : levelLower === 'pass'
+            ? 'cd-risk-level-pass'
+            : 'cd-risk-level-review';
+
+        cdRiskFrameMeta.innerHTML = `
+          <div class="cd-risk-meta-col">
+            <div class="cd-risk-meta-line"><span class="cd-risk-meta-label">OCR Text:</span>${escapeHtml(frame.ocrText || '-')}</div>
+            <div class="cd-risk-meta-line"><span class="cd-risk-meta-label">Risk Level:</span><span class="${levelCls}">${escapeHtml(frame.riskLevel || 'Review')}</span></div>
+            <div class="cd-risk-meta-line"><span class="cd-risk-meta-label">Risk Description:</span>${escapeHtml(frame.riskDescription || '-')}</div>
+            <div class="cd-risk-meta-line"><span class="cd-risk-meta-label">Position:</span><button type="button" class="cd-risk-pos-btn" data-jump-seconds="${escapeHtml(frame.position || '0.0')}" title="Jump video to ${escapeHtml(frame.position || '0.0')}s">${escapeHtml(frame.position || '0.0')}</button></div>
+          </div>
+          <div class="cd-risk-meta-col">
+            <div class="cd-risk-meta-line"><span class="cd-risk-meta-label">Label 1:</span>${escapeHtml(frame.label1 || '-')}</div>
+            <div class="cd-risk-meta-line"><span class="cd-risk-meta-label">Label 2:</span>${escapeHtml(frame.label2 || '-')}</div>
+            <div class="cd-risk-meta-line"><span class="cd-risk-meta-label">Label 3:</span>${escapeHtml(frame.label3 || '-')}</div>
+          </div>
+        `;
+        cdRiskFrameMeta.classList.remove('hidden');
+      }
+
+      function renderActiveMediaVerdicts() {
+        const active = getActiveMediaOrFrame();
         if (!active) {
           cdMediaVerdicts.innerHTML = '';
           return;
         }
-        const autoDot = active.autoType === 'pass' ? 'pass' : 'warn';
-        const autoCls = active.autoType === 'pass' ? 'cd-verdict-pass' : 'cd-verdict-warn';
+        const autoDot = active.autoType === 'pass' ? 'pass' : active.autoType === 'danger' ? 'danger' : 'warn';
+        const autoCls = active.autoType === 'pass' ? 'cd-verdict-pass' : active.autoType === 'danger' ? 'cd-verdict-danger' : 'cd-verdict-warn';
         let primaryDot = 'neutral';
         let primaryCls = '';
         let primaryText = '';
 
         if (reviewModeState.mode === 'readonly') {
-          primaryDot = 'danger';
-          primaryCls = 'cd-verdict-danger';
-          primaryText = 'detail.bettingAdvertising';
+          if (reviewModeState.mediaItems[0]?.isVideo) {
+            primaryDot = 'pass';
+            primaryCls = 'cd-verdict-pass';
+            primaryText = 'APPROVED';
+          } else {
+            primaryDot = 'danger';
+            primaryCls = 'cd-verdict-danger';
+            primaryText = 'detail.bettingAdvertising';
+          }
         } else if (reviewModeState.globalDecision === 'approve') {
           primaryDot = 'pass';
           primaryCls = 'cd-verdict-pass';
@@ -5266,15 +5561,17 @@
         `;
       }
 
-      function renderMediaGalleryView() {
+      function renderMediaGalleryView(videoSeekSeconds = 0) {
         stopVideoPreview();
-        videoPreviewState = { playing: false, elapsed: 0, duration: 18 };
         const items = reviewModeState.mediaItems || [];
         const total = items.length;
         if (total === 0) {
+          videoPreviewState = { playing: false, elapsed: 0, duration: 18 };
           cdStageMount.innerHTML = '';
+          cdRiskStripHeader.classList.add('hidden');
           cdThumbStrip.innerHTML = '';
           cdThumbStrip.classList.add('hidden');
+          renderRiskFrameMeta(null);
           cdMediaNavGroup.style.display = 'none';
           cdMediaVerdicts.innerHTML = '';
           return;
@@ -5284,20 +5581,101 @@
         reviewModeState.activeMediaIndex = idx;
         const active = items[idx];
         const isVideo = Boolean(active.isVideo);
+        const riskFrames = isVideo && Array.isArray(active.riskFrames) ? active.riskFrames : [];
+        const hasRiskFrames = isVideo && riskFrames.length > 0;
 
-        cdMediaNavGroup.style.display = !isVideo && total > 1 ? 'inline-flex' : 'none';
-        cdMediaCountPill.textContent = isVideo
-          ? '1 video'
-          : (total > 1 ? `${idx + 1} / ${total} items` : '1 item');
+        if (!hasRiskFrames) {
+          reviewModeState.activeRiskFrameIndex = -1;
+        } else if (reviewModeState.activeRiskFrameIndex >= riskFrames.length) {
+          reviewModeState.activeRiskFrameIndex = riskFrames.length - 1;
+        }
+        const rfIdx = reviewModeState.activeRiskFrameIndex;
+
+        videoPreviewState = {
+          playing: false,
+          elapsed: Math.max(0, Math.min(Number(active.duration) || 18, Number(videoSeekSeconds) || 0)),
+          duration: Number(active.duration) || 18
+        };
 
         cdStageCard.classList.toggle('is-approved', reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'approve');
         cdStageCard.classList.toggle('is-rejected', reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'reject');
 
         if (isVideo) {
-          cdStageMount.innerHTML = buildVideoStageHtml(active);
-          cdThumbStrip.innerHTML = '';
-          cdThumbStrip.classList.add('hidden');
+          cdMediaNavGroup.style.display = hasRiskFrames ? 'inline-flex' : 'none';
+          if (hasRiskFrames) {
+            cdMediaCountPill.textContent = rfIdx >= 0
+              ? `Risk Frame ${rfIdx + 1} / ${riskFrames.length} · ${riskFrames[rfIdx].position}s`
+              : `1 video · ${riskFrames.length} risk frame${riskFrames.length > 1 ? 's' : ''}`;
+          } else {
+            cdMediaCountPill.textContent = '1 video';
+          }
+
+          if (rfIdx >= 0) {
+            const frame = riskFrames[rfIdx];
+            cdStageMount.innerHTML = `
+              <div class="cd-stage-9x16" data-lightbox-index="${rfIdx}">
+                <span class="cd-pic-index-badge">RISK #${rfIdx + 1} · ${escapeHtml(frame.position)}s</span>
+                <img src="${escapeHtml(frame.src)}" alt="Risk frame ${rfIdx + 1}" class="cd-pic-img" />
+              </div>
+            `;
+            renderRiskFrameMeta(frame);
+          } else {
+            cdStageMount.innerHTML = buildVideoStageHtml(active, videoPreviewState.elapsed);
+            renderRiskFrameMeta(null);
+          }
+
+          if (hasRiskFrames) {
+            cdRiskStripHeader.classList.remove('hidden');
+            cdRiskStripTitle.innerHTML = `Risk Frames <span class="cd-risk-count-badge">${riskFrames.length}</span>`;
+            cdThumbStrip.classList.remove('hidden');
+            const stateCls = reviewModeState.mode === 'review'
+              ? (reviewModeState.globalDecision === 'approve' ? ' is-approved' : reviewModeState.globalDecision === 'reject' ? ' is-rejected' : '')
+              : '';
+            const videoDefaultDot = active.autoType === 'pass' ? 'pass' : active.autoType === 'danger' ? 'danger' : 'warn';
+            const videoDot = reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'approve'
+              ? 'pass'
+              : reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'reject'
+                ? 'danger'
+                : videoDefaultDot;
+
+            const videoTile = `
+              <button type="button" class="cd-thumb-item${rfIdx === -1 ? ' active' : ''}${stateCls}" data-risk-frame-index="-1" data-default-dot="${videoDefaultDot}" title="Back to Video player" aria-label="Play Video">
+                <img src="${escapeHtml(active.src)}" alt="Video thumbnail" class="cd-thumb-img" />
+                <span class="cd-thumb-video-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 20 12 7 19 7 5"/></svg>
+                </span>
+                <span class="cd-thumb-num">VIDEO</span>
+                <span class="cd-thumb-dot ${videoDot}" aria-hidden="true"></span>
+              </button>
+            `;
+
+            const frameTiles = riskFrames.map((f, i) => {
+              const defDot = f.autoType === 'pass' ? 'pass' : f.autoType === 'danger' ? 'danger' : 'warn';
+              const dotCls = reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'approve'
+                ? 'pass'
+                : reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'reject'
+                  ? 'danger'
+                  : defDot;
+              return `
+                <button type="button" class="cd-thumb-item${i === rfIdx ? ' active' : ''}${stateCls}" data-risk-frame-index="${i}" data-default-dot="${defDot}" title="Inspect Risk Frame #${i + 1} (${escapeHtml(f.position)}s)" aria-label="Risk Frame ${i + 1} at ${escapeHtml(f.position)}s">
+                  <img src="${escapeHtml(f.src)}" alt="Risk frame ${i + 1}" class="cd-thumb-img" />
+                  <span class="cd-thumb-num">${escapeHtml(f.position)}s</span>
+                  <span class="cd-thumb-dot ${dotCls}" aria-hidden="true"></span>
+                </button>
+              `;
+            }).join('');
+
+            cdThumbStrip.innerHTML = videoTile + frameTiles;
+          } else {
+            cdRiskStripHeader.classList.add('hidden');
+            cdThumbStrip.innerHTML = '';
+            cdThumbStrip.classList.add('hidden');
+          }
         } else {
+          cdRiskStripHeader.classList.add('hidden');
+          renderRiskFrameMeta(null);
+          cdMediaNavGroup.style.display = total > 1 ? 'inline-flex' : 'none';
+          cdMediaCountPill.textContent = total > 1 ? `${idx + 1} / ${total} items` : '1 item';
           cdStageMount.innerHTML = `
             <div class="cd-stage-9x16" data-lightbox-index="${idx}">
               <span class="cd-pic-index-badge">#${idx + 1}</span>
@@ -5307,16 +5685,17 @@
           if (total > 1) {
             cdThumbStrip.classList.remove('hidden');
             cdThumbStrip.innerHTML = items.map((m, i) => {
+              const defDot = m.autoType === 'pass' ? 'pass' : 'warn';
               const dotCls = reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'approve'
                 ? 'pass'
                 : reviewModeState.mode === 'review' && reviewModeState.globalDecision === 'reject'
                   ? 'danger'
-                  : (m.autoType === 'pass' ? 'pass' : 'warn');
+                  : defDot;
               const stateCls = reviewModeState.mode === 'review'
                 ? (reviewModeState.globalDecision === 'approve' ? ' is-approved' : reviewModeState.globalDecision === 'reject' ? ' is-rejected' : '')
                 : '';
               return `
-                <button type="button" class="cd-thumb-item${i === idx ? ' active' : ''}${stateCls}" data-thumb-index="${i}" title="View image #${i + 1}" aria-label="View image #${i + 1}">
+                <button type="button" class="cd-thumb-item${i === idx ? ' active' : ''}${stateCls}" data-thumb-index="${i}" data-default-dot="${defDot}" title="View image #${i + 1}" aria-label="View image #${i + 1}">
                   <img src="${escapeHtml(m.src)}" alt="Thumbnail ${i + 1}" class="cd-thumb-img" />
                   <span class="cd-thumb-num">#${i + 1}</span>
                   <span class="cd-thumb-dot ${dotCls}" aria-hidden="true"></span>
@@ -5333,8 +5712,18 @@
       }
 
       function selectActiveMedia(idx) {
-        const total = (reviewModeState.mediaItems || []).length;
+        const items = reviewModeState.mediaItems || [];
+        const total = items.length;
         if (total === 0) return;
+        const active = items[reviewModeState.activeMediaIndex];
+        if (active && active.isVideo && Array.isArray(active.riskFrames) && active.riskFrames.length > 0) {
+          const slots = active.riskFrames.length + 1;
+          const curSlot = reviewModeState.activeRiskFrameIndex + 1;
+          const nextSlot = ((curSlot + (idx - reviewModeState.activeMediaIndex)) % slots + slots) % slots;
+          reviewModeState.activeRiskFrameIndex = nextSlot - 1;
+          renderMediaGalleryView();
+          return;
+        }
         reviewModeState.activeMediaIndex = ((idx % total) + total) % total;
         renderMediaGalleryView();
       }
@@ -5422,8 +5811,8 @@
           thumb.classList.toggle('is-rejected', decision === 'reject');
           const dot = thumb.querySelector('.cd-thumb-dot');
           if (dot) {
-            const m = reviewModeState.mediaItems[i];
-            dot.className = 'cd-thumb-dot ' + (decision === 'approve' ? 'pass' : decision === 'reject' ? 'danger' : (m && m.autoType === 'pass' ? 'pass' : 'warn'));
+            const defDot = thumb.dataset.defaultDot || (reviewModeState.mediaItems[i] && reviewModeState.mediaItems[i].autoType === 'pass' ? 'pass' : 'warn');
+            dot.className = 'cd-thumb-dot ' + (decision === 'approve' ? 'pass' : decision === 'reject' ? 'danger' : defDot);
           }
         });
         renderActiveMediaVerdicts();
@@ -5627,6 +6016,7 @@
           taskIndex: taskIdx,
           mediaItems,
           activeMediaIndex: 0,
+          activeRiskFrameIndex: -1,
           globalDecision: null,
           selectedPrimaryCategory: '',
           rejectReason: ''
@@ -5665,12 +6055,17 @@
         cdGrid.classList.toggle('no-media', !hasMedia);
         cdGrid.classList.toggle('no-text', !hasText);
 
-        lightboxState.items = (!hasMedia || isVideo)
+        lightboxState.items = !hasMedia
           ? []
-          : mediaItems.map((m, idx) => ({
-              src: m.src,
-              title: `Media #${idx + 1} — ${sample.contentId}`
-            }));
+          : isVideo
+            ? (Array.isArray(mediaItems[0]?.riskFrames) ? mediaItems[0].riskFrames : []).map((f, idx) => ({
+                src: f.src,
+                title: `Risk Frame #${idx + 1} (${f.position}s) — ${sample.contentId}`
+              }))
+            : mediaItems.map((m, idx) => ({
+                src: m.src,
+                title: `Media #${idx + 1} — ${sample.contentId}`
+              }));
 
         renderMediaGalleryView();
 
@@ -5743,12 +6138,51 @@
 
         const readonlyMediaItems = [];
         if (isVideo) {
+          const roRiskFrames = item.no % 2 === 1 ? [
+            {
+              src: 'assets/card-slot.jpg',
+              ocrText: 'FoRTUNE CARuDA1O007.00WIN0.00Tap to autoplay v13_12LV2Balance509.01Transaction 25473-985620-07500807',
+              riskLevel: 'Review',
+              riskDescription: '广告:纸张海报广告:海报广告',
+              position: '10.0',
+              label1: 'ad',
+              label2: 'zhizhanghaibaoguanggao',
+              label3: 'haibaoguanggao',
+              autoType: 'warn',
+              autoText: 'ad zhizhanghaibaoguanggao haibaoguanggao'
+            },
+            {
+              src: 'assets/lucky-wheel.jpg',
+              ocrText: 'LUCKY WHEEL LEVEL 24 1,250,000 1 FREE SPIN! SPIN FOR 100',
+              riskLevel: 'Review',
+              riskDescription: '违禁行为:赌博:线上博彩推广',
+              position: '3.5',
+              label1: 'ban',
+              label2: 'weijinxingwei',
+              label3: 'dubo',
+              autoType: 'warn',
+              autoText: 'ban weijinxingwei dubo'
+            },
+            {
+              src: 'assets/jackpot-coins.jpg',
+              ocrText: 'MEGA JACKPOT 8,880.00 CLAIM BONUS NOW 24/7 AGENT',
+              riskLevel: 'Reject',
+              riskDescription: '广告:APP截图广告:引流广告',
+              position: '7.0',
+              label1: 'ad',
+              label2: 'APPjietuguanggao',
+              label3: 'yinliuguanggao',
+              autoType: 'danger',
+              autoText: 'ad APPjietuguanggao yinliuguanggao'
+            }
+          ] : [];
           readonlyMediaItems.push({
             isVideo: true,
             src: item.no % 2 === 1 ? 'assets/fishing-arcade.jpg' : 'assets/slot-win.jpg',
             duration: Number(item.videoDuration) || 18,
-            autoType: 'warn',
-            autoText: 'ad APPjietuguanggao shoujijiepingguanggao'
+            autoType: roRiskFrames.length ? 'warn' : 'pass',
+            autoText: roRiskFrames.length ? 'ad zhizhanghaibaoguanggao haibaoguanggao' : 'PASS',
+            riskFrames: roRiskFrames
           });
         } else {
           for (let i = 0; i < picCount; i++) {
@@ -5769,6 +6203,7 @@
           taskIndex: 0,
           mediaItems: readonlyMediaItems,
           activeMediaIndex: 0,
+          activeRiskFrameIndex: -1,
           globalDecision: null,
           selectedPrimaryCategory: '',
           rejectReason: ''
@@ -5781,12 +6216,17 @@
         cdGrid.classList.toggle('no-media', !hasMedia);
         cdGrid.classList.toggle('no-text', !hasText);
 
-        lightboxState.items = (!hasMedia || isVideo)
+        lightboxState.items = !hasMedia
           ? []
-          : readonlyMediaItems.map((m, i) => ({
-              src: m.src,
-              title: `Media #${i + 1} — ${cdContentId.textContent}`
-            }));
+          : isVideo
+            ? (Array.isArray(readonlyMediaItems[0]?.riskFrames) ? readonlyMediaItems[0].riskFrames : []).map((f, i) => ({
+                src: f.src,
+                title: `Risk Frame #${i + 1} (${f.position}s) — ${cdContentId.textContent}`
+              }))
+            : readonlyMediaItems.map((m, i) => ({
+                src: m.src,
+                title: `Media #${i + 1} — ${cdContentId.textContent}`
+              }));
 
         renderMediaGalleryView();
 
@@ -6044,9 +6484,23 @@
       });
 
       cdThumbStrip.addEventListener('click', (e) => {
+        const rfThumb = e.target.closest('[data-risk-frame-index]');
+        if (rfThumb) {
+          reviewModeState.activeRiskFrameIndex = Number(rfThumb.dataset.riskFrameIndex);
+          renderMediaGalleryView();
+          return;
+        }
         const thumb = e.target.closest('[data-thumb-index]');
         if (!thumb) return;
         selectActiveMedia(Number(thumb.dataset.thumbIndex));
+      });
+
+      cdRiskFrameMeta.addEventListener('click', (e) => {
+        const posBtn = e.target.closest('[data-jump-seconds]');
+        if (!posBtn) return;
+        const sec = parseFloat(posBtn.dataset.jumpSeconds) || 0;
+        reviewModeState.activeRiskFrameIndex = -1;
+        renderMediaGalleryView(sec);
       });
 
       cdMediaPrevBtn.addEventListener('click', () => {
