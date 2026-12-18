@@ -1444,98 +1444,108 @@
       height: 100%;
     }
 
+    /* Vertical Approve / Reject radio list (clean, borderless) */
     .cd-radio-decision-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       flex-shrink: 0;
+      padding: 2px 0 0 2px;
     }
 
     .cd-radio-option {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
-      height: 36px;
-      padding: 0 10px;
-      border-radius: 5px;
-      border: 1.5px solid var(--border-base);
-      background-color: var(--bg-card);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-regular);
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
       cursor: pointer;
       user-select: none;
-      transition: all 0.15s ease;
+      width: fit-content;
     }
 
-    .cd-radio-option input[type="radio"] {
-      width: 14px;
-      height: 14px;
+    /* Shared custom radio circle (purple when checked) */
+    .cd-radio-option input[type="radio"],
+    .cd-primary-radio-label input[type="radio"],
+    .cd-secondary-radio-label input[type="radio"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
       margin: 0;
+      flex-shrink: 0;
+      border: 1.5px solid #4b5563;
+      border-radius: 50%;
+      background-color: #ffffff;
       cursor: pointer;
-      accent-color: var(--primary);
+      display: inline-grid;
+      place-content: center;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .cd-radio-option.approve input[type="radio"] {
-      accent-color: #22c55e;
+    .cd-radio-option input[type="radio"]::before,
+    .cd-primary-radio-label input[type="radio"]::before,
+    .cd-secondary-radio-label input[type="radio"]::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #8b5cf6;
+      transform: scale(0);
+      transition: transform 0.14s ease;
     }
 
-    .cd-radio-option.reject input[type="radio"] {
-      accent-color: #ef4444;
+    .cd-radio-option input[type="radio"]:checked,
+    .cd-primary-radio-label input[type="radio"]:checked,
+    .cd-secondary-radio-label input[type="radio"]:checked {
+      border-color: #8b5cf6;
     }
 
-    .cd-radio-option.approve:hover {
-      border-color: #86efac;
-      background-color: #f0fdf4;
-      color: #16a34a;
+    .cd-radio-option input[type="radio"]:checked::before,
+    .cd-primary-radio-label input[type="radio"]:checked::before,
+    .cd-secondary-radio-label input[type="radio"]:checked::before {
+      transform: scale(1);
     }
 
-    .cd-radio-option.approve.is-checked {
-      border-color: #22c55e;
-      background-color: #f0fdf4;
-      color: #15803d;
+    .cd-radio-option input[type="radio"]:focus-visible,
+    .cd-primary-radio-label input[type="radio"]:focus-visible,
+    .cd-secondary-radio-label input[type="radio"]:focus-visible {
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
     }
 
-    .cd-radio-option.reject:hover {
-      border-color: #fca5a5;
-      background-color: #fff2f2;
-      color: #dc2626;
+    .cd-radio-option:hover input[type="radio"]:not(:checked),
+    .cd-primary-radio-label:hover input[type="radio"]:not(:checked),
+    .cd-secondary-radio-label:hover input[type="radio"]:not(:checked) {
+      border-color: #8b5cf6;
     }
 
-    .cd-radio-option.reject.is-checked {
-      border-color: #ef4444;
-      background-color: #fff2f2;
-      color: #dc2626;
+    body.dark-mode .cd-radio-option input[type="radio"],
+    body.dark-mode .cd-primary-radio-label input[type="radio"],
+    body.dark-mode .cd-secondary-radio-label input[type="radio"] {
+      background-color: transparent;
+      border-color: #9ca3af;
     }
 
-    body.dark-mode .cd-radio-option.approve.is-checked {
-      background-color: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-    }
-
-    body.dark-mode .cd-radio-option.reject.is-checked {
-      background-color: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-    }
-
-    /* Nested Primary -> Secondary Reject Category Radio Tree */
+    /* Reject reasons panel: soft pink box indented under "Reject" */
     .cd-reject-tree {
       display: none;
       flex-direction: column;
-      gap: 6px;
-      flex: 1;
+      gap: 4px;
+      flex: 0 1 auto;
       min-height: 0;
       overflow-y: auto;
-      padding: 8px 6px 6px 8px;
-      border-radius: 5px;
-      background-color: #fafafa;
-      border: 1px solid var(--border-light);
+      margin: -2px 0 0 28px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: #fff1f2;
+      border: 1px solid #fde2e4;
       scrollbar-width: thin;
     }
 
     body.dark-mode .cd-reject-tree {
-      background-color: #252a36;
+      background-color: rgba(244, 63, 94, 0.1);
+      border-color: rgba(244, 63, 94, 0.25);
     }
 
     .cd-reject-tree.open {
@@ -1546,66 +1556,49 @@
       font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.35px;
-      color: var(--text-secondary);
-      margin-bottom: 2px;
+      letter-spacing: 0.4px;
+      color: #be123c;
+      opacity: 0.7;
+      margin-bottom: 4px;
     }
 
     .cd-primary-cat-group {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .cd-primary-radio-label {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 7px;
-      border-radius: 4px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-primary);
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #9f1239;
       cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-
-    .cd-primary-radio-label:hover {
-      background-color: rgba(239, 68, 68, 0.06);
+      line-height: 1.3;
     }
 
     .cd-primary-radio-label.is-checked {
-      background-color: #fff2f2;
-      color: #dc2626;
       font-weight: 600;
     }
 
-    body.dark-mode .cd-primary-radio-label.is-checked {
-      background-color: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-    }
-
-    .cd-primary-radio-label input[type="radio"],
-    .cd-secondary-radio-label input[type="radio"] {
-      width: 13px;
-      height: 13px;
-      margin: 0;
-      flex-shrink: 0;
-      cursor: pointer;
-      accent-color: #ef4444;
+    body.dark-mode .cd-primary-radio-label {
+      color: #fda4af;
     }
 
     .cd-secondary-list {
       display: none;
       flex-direction: column;
-      gap: 3px;
-      margin-left: 12px;
-      padding-left: 10px;
-      border-left: 2px solid #fecaca;
+      gap: 0;
+      margin: 0 0 4px 8px;
+      padding-left: 18px;
+      border-left: 1.5px solid #fecdd3;
     }
 
     body.dark-mode .cd-secondary-list {
-      border-left-color: rgba(239, 68, 68, 0.45);
+      border-left-color: rgba(244, 63, 94, 0.35);
     }
 
     .cd-primary-cat-group.is-expanded .cd-secondary-list {
@@ -1615,30 +1608,33 @@
     .cd-secondary-radio-label {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 6px;
-      border-radius: 4px;
-      font-size: 11px;
-      color: var(--text-regular);
+      gap: 9px;
+      padding: 4px 0;
+      font-size: 12.5px;
+      color: #9f1239;
+      opacity: 0.9;
       cursor: pointer;
       word-break: break-word;
-      transition: background-color 0.14s ease, color 0.14s ease;
+      line-height: 1.3;
     }
 
-    .cd-secondary-radio-label:hover {
-      background-color: rgba(239, 68, 68, 0.06);
-      color: #dc2626;
+    .cd-secondary-radio-label input[type="radio"] {
+      width: 15px;
+      height: 15px;
+    }
+
+    .cd-secondary-radio-label input[type="radio"]::before {
+      width: 8px;
+      height: 8px;
     }
 
     .cd-secondary-radio-label.is-checked {
-      background-color: rgba(239, 68, 68, 0.1);
-      color: #dc2626;
+      opacity: 1;
       font-weight: 600;
     }
 
-    body.dark-mode .cd-secondary-radio-label.is-checked {
-      background-color: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
+    body.dark-mode .cd-secondary-radio-label {
+      color: #fda4af;
     }
 
     .cd-decision-bottom {
