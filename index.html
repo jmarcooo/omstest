@@ -1689,9 +1689,76 @@
       overflow: hidden;
     }
 
+    .cd-info-card.hidden {
+      display: none;
+    }
+
+    .cd-info-card.cd-game-info-card {
+      border: 1.5px solid #fca5a5;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.08);
+    }
+
+    .cd-info-card.cd-game-info-card .cd-info-card-header {
+      background-color: #fef2f2;
+      border-bottom-color: #fecaca;
+      color: #b91c1c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    body.dark-mode .cd-info-card.cd-game-info-card {
+      border-color: rgba(248, 113, 113, 0.65);
+      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.14);
+    }
+
+    body.dark-mode .cd-info-card.cd-game-info-card .cd-info-card-header {
+      background-color: rgba(239, 68, 68, 0.14);
+      border-bottom-color: rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+    }
+
+    .cd-new-card-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 6px;
+      height: 16px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #dc2626;
+      background-color: #fee2e2;
+      border: 1px solid #fca5a5;
+    }
+
+    body.dark-mode .cd-new-card-badge {
+      color: #fca5a5;
+      background-color: rgba(239, 68, 68, 0.2);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .cd-game-score-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      color: #b45309;
+    }
+
+    body.dark-mode .cd-game-score-inline {
+      color: #fcd34d;
+    }
+
+    .cd-game-score-star {
+      color: #f59e0b;
+      line-height: 1;
+    }
+
     .cd-kv-row {
       display: grid;
-      grid-template-columns: 118px 1fr;
+      grid-template-columns: 122px 1fr;
       column-gap: 10px;
       align-items: baseline;
       font-size: 12px;
@@ -2466,6 +2533,89 @@
     .cd-verdict-pass {
       color: #22c55e;
       font-weight: 500;
+    }
+
+    /* GameRate 1-5 Star Rating Row inside Text column */
+    .cd-gamerate-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .cd-gamerate-rating-row.hidden {
+      display: none;
+    }
+
+    .cd-gamerate-rating-label {
+      width: 46px;
+      flex-shrink: 0;
+      text-align: right;
+      padding-right: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #8c96d6;
+      user-select: none;
+    }
+
+    .cd-gamerate-rating-box {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      border: 1px solid #fde68a;
+      background-color: #fffbeb;
+    }
+
+    body.dark-mode .cd-gamerate-rating-box {
+      border-color: rgba(245, 158, 11, 0.35);
+      background-color: rgba(245, 158, 11, 0.1);
+    }
+
+    .cd-rating-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .cd-rating-star {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+    }
+
+    .cd-rating-star.filled {
+      color: #f59e0b;
+    }
+
+    .cd-rating-star.empty {
+      color: #d1d5db;
+    }
+
+    body.dark-mode .cd-rating-star.empty {
+      color: #4b5563;
+    }
+
+    .cd-rating-score-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #b45309;
+      white-space: nowrap;
+    }
+
+    body.dark-mode .cd-rating-score-pill {
+      color: #fcd34d;
+    }
+
+    .cd-text-optional-empty {
+      color: var(--text-placeholder);
+      font-style: italic;
     }
 
     /* TEXT section with Title / Content margin labels */
@@ -3936,6 +4086,32 @@
                 </div>
               </section>
 
+              <!-- Game Info Card (GameRate Review — highlighted with light red border) -->
+              <section class="cd-info-card cd-game-info-card hidden" id="cdGameInfoCard" aria-label="Game Info">
+                <div class="cd-info-card-header">
+                  <span>Game Info</span>
+                  <span class="cd-new-card-badge">NEW</span>
+                </div>
+                <div class="cd-info-card-body">
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">GameRate ID:</span>
+                    <span class="cd-kv-value" id="cdGameRateId">1152921504607416981</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Current Score:</span>
+                    <span class="cd-kv-value" id="cdGameCurrentScore">4.68</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Game Name:</span>
+                    <span class="cd-kv-value" id="cdGameName">SRR: Reyna Ahas</span>
+                  </div>
+                  <div class="cd-kv-row">
+                    <span class="cd-kv-label">Number of Reviews:</span>
+                    <span class="cd-kv-value" id="cdGameReviewCount">1,248</span>
+                  </div>
+                </div>
+              </section>
+
               <!-- User Info Card -->
               <section class="cd-info-card" aria-label="User Info">
                 <div class="cd-info-card-header">User Info</div>
@@ -4076,6 +4252,15 @@
             <div class="cd-text-col" id="cdTextCol">
               <section class="cd-media-card" id="cdTextCard" aria-label="Text">
                 <h2 class="cd-section-heading">Text</h2>
+
+                <!-- GameRate 1-5 Star Rating Row -->
+                <div class="cd-gamerate-rating-row hidden" id="cdGameRatingRow" aria-label="Game Rating">
+                  <span class="cd-gamerate-rating-label">Rating</span>
+                  <div class="cd-gamerate-rating-box">
+                    <span class="cd-rating-stars" id="cdGameRatingStars" aria-hidden="true"></span>
+                    <span class="cd-rating-score-pill" id="cdGameRatingScore">5 / 5</span>
+                  </div>
+                </div>
 
                 <div class="cd-text-row">
                   <div class="cd-text-gutter" aria-hidden="true">
@@ -4259,6 +4444,51 @@
           totalRecords: 1025875,
           lastUpdated: '2026-12-04 14:24:29',
           items: BP_DYNAMIC_ITEMS.map(item => ({ ...item }))
+        },
+        BP_GameRate_Review: {
+          totalRecords: 3,
+          lastUpdated: '2026-12-17 10:14:19',
+          items: [
+            {
+              no: 1,
+              title: 'Ang ganda ng graphics ng Reyna Ahas!',
+              text: 'Sobrang smooth ng gameplay at ang bilis ng bonus round sa SRR: Reyna Ahas. Worth it laruin! #GameRate',
+              pictureNum: 3,
+              videoDuration: 0,
+              publisher: 'jon.odono@',
+              accountType: 'bingoplus7k9m2a',
+              publishTime: '2026-12-17 10:14:19',
+              status: 'Waiting',
+              rating: 5,
+              gameInfo: { gameRateId: '1152921504607416981', currentScore: 4.68, gameName: 'SRR: Reyna Ahas', reviewCount: 1248 }
+            },
+            {
+              no: 2,
+              title: '',
+              text: 'Medyo nagla-lag kapag nag-trigger ang free spins sa phone ko, sana ma-optimize pa ng devs.',
+              pictureNum: 1,
+              videoDuration: 0,
+              publisher: 'jon.odono@',
+              accountType: 'bingoplus4p2x8r',
+              publishTime: '2026-12-17 10:11:05',
+              status: 'Waiting',
+              rating: 2,
+              gameInfo: { gameRateId: '1152921504607417042', currentScore: 3.42, gameName: 'Super Ace', reviewCount: 864 }
+            },
+            {
+              no: 3,
+              title: 'Solid pang-relax',
+              text: 'Maganda ang pacing at fair ang multipliers, enjoyable kahit maliit lang ang bet.',
+              pictureNum: 0,
+              videoDuration: 0,
+              publisher: 'rochelle.m@',
+              accountType: 'bingoplus9w5c1t',
+              publishTime: '2026-12-17 10:08:41',
+              status: 'Moderated',
+              rating: 4,
+              gameInfo: { gameRateId: '1152921504607417119', currentScore: 4.85, gameName: 'Fortune Gems 2', reviewCount: 2310 }
+            }
+          ]
         }
       };
 
@@ -4375,6 +4605,14 @@
       const cdContentId = document.getElementById('cdContentId');
       const cdPublishedTime = document.getElementById('cdPublishedTime');
       const cdContentType = document.getElementById('cdContentType');
+      const cdGameInfoCard = document.getElementById('cdGameInfoCard');
+      const cdGameRateId = document.getElementById('cdGameRateId');
+      const cdGameCurrentScore = document.getElementById('cdGameCurrentScore');
+      const cdGameName = document.getElementById('cdGameName');
+      const cdGameReviewCount = document.getElementById('cdGameReviewCount');
+      const cdGameRatingRow = document.getElementById('cdGameRatingRow');
+      const cdGameRatingStars = document.getElementById('cdGameRatingStars');
+      const cdGameRatingScore = document.getElementById('cdGameRatingScore');
       const cdUserId = document.getElementById('cdUserId');
       const cdUsername = document.getElementById('cdUsername');
       const cdNickname = document.getElementById('cdNickname');
@@ -5223,10 +5461,73 @@
               textBizId: '',
               imgReqId: '1217gr39a6de78b61c7526bdb40bef2d_dd93e29ce41a62c178eb',
               imgBizId: 'dd93e29ce41a62c178eb',
+              gameInfo: {
+                gameRateId: '1152921504607416981',
+                currentScore: 4.68,
+                gameName: 'SRR: Reyna Ahas',
+                reviewCount: 1248
+              },
+              rating: 5,
+              mediaItems: [MEDIA_GALLERY_ITEMS[0], MEDIA_GALLERY_ITEMS[4], MEDIA_GALLERY_ITEMS[5]],
+              headerText: 'Ang ganda ng graphics ng Reyna Ahas!',
+              bodyText: 'Sobrang smooth ng gameplay at ang bilis ng bonus round sa SRR: Reyna Ahas. Worth it laruin! #GameRate',
+              contextText: 'Ang ganda ng graphics ng Reyna Ahas! Sobrang smooth ng gameplay at ang bilis ng bonus round sa SRR: Reyna Ahas. Worth it laruin! #GameRate'
+            },
+            {
+              contentId: '8935141660710992089',
+              publishedTime: '2026-12-17 10:11:05',
+              contentType,
+              userId: '5476377146885809945',
+              userLevel: '',
+              registerTime: '2025-10-21 11:15:40',
+              violationHistory: '0',
+              followers: '31',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121771b5e7300a9747cc403b0c1bb88e',
+              textBizId: '',
+              imgReqId: '1217gr39a6de78b61c7526bdb40bef2d_ee93e29ce41a62c178ec',
+              imgBizId: 'ee93e29ce41a62c178ec',
+              gameInfo: {
+                gameRateId: '1152921504607417042',
+                currentScore: 3.42,
+                gameName: 'Super Ace',
+                reviewCount: 864
+              },
+              rating: 2,
               mediaItems: [MEDIA_GALLERY_ITEMS[2]],
-              headerText: 'Super Ace — 5/5 Rating',
-              bodyText: 'Solid ang graphics at mabilis ang bonus rounds! #GameRate',
-              contextText: 'Super Ace — 5/5 Rating Solid ang graphics at mabilis ang bonus rounds! #GameRate'
+              headerText: '',
+              bodyText: 'Medyo nagla-lag kapag nag-trigger ang free spins sa phone ko, sana ma-optimize pa ng devs.',
+              contextText: 'Medyo nagla-lag kapag nag-trigger ang free spins sa phone ko, sana ma-optimize pa ng devs.'
+            },
+            {
+              contentId: '8935141660710992140',
+              publishedTime: '2026-12-17 10:08:41',
+              contentType,
+              userId: '5476377146885809978',
+              userLevel: '',
+              registerTime: '2025-08-04 08:22:19',
+              violationHistory: '0',
+              followers: '9',
+              reviewerId: '1964932973378347009',
+              reviewerName: 'jon.odono@',
+              reviewTime: '',
+              textReqId: '121771b5e7300a9747cc403b0c1bb91f',
+              textBizId: '',
+              imgReqId: '',
+              imgBizId: '',
+              gameInfo: {
+                gameRateId: '1152921504607417119',
+                currentScore: 4.85,
+                gameName: 'Fortune Gems 2',
+                reviewCount: 2310
+              },
+              rating: 4,
+              mediaItems: [],
+              headerText: 'Solid pang-relax',
+              bodyText: 'Maganda ang pacing at fair ang multipliers, enjoyable kahit maliit lang ang bet.',
+              contextText: 'Solid pang-relax Maganda ang pacing at fair ang multipliers, enjoyable kahit maliit lang ang bet.'
             }
           ];
         }
@@ -5997,6 +6298,30 @@
         cdUserAvatar.alt = `${nickname} avatar`;
       }
 
+      function renderGameRateFields(gameInfo, rating) {
+        if (!gameInfo) {
+          cdGameInfoCard.classList.add('hidden');
+          cdGameRatingRow.classList.add('hidden');
+          return;
+        }
+        cdGameRateId.textContent = String(gameInfo.gameRateId || '1152921504607416981');
+        const scoreNum = Math.max(1, Math.min(5, Number(gameInfo.currentScore) || 4.5));
+        cdGameCurrentScore.innerHTML = `<span class="cd-game-score-inline"><span class="cd-game-score-star" aria-hidden="true">&#9733;</span><span>${scoreNum.toFixed(2)}</span></span>`;
+        cdGameName.textContent = String(gameInfo.gameName || 'SRR: Reyna Ahas');
+        cdGameReviewCount.textContent = Number(gameInfo.reviewCount || 0).toLocaleString('en-US');
+        cdGameInfoCard.classList.remove('hidden');
+
+        const clampedRating = Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
+        let starsHtml = '';
+        for (let s = 1; s <= 5; s++) {
+          const filled = s <= clampedRating;
+          starsHtml += `<svg class="cd-rating-star ${filled ? 'filled' : 'empty'}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+        }
+        cdGameRatingStars.innerHTML = starsHtml;
+        cdGameRatingScore.textContent = `${clampedRating} / 5`;
+        cdGameRatingRow.classList.remove('hidden');
+      }
+
       function openPendingReviewContentView(queueName, taskIdx = 0) {
         stopReviewTimer();
         stopVideoPreview();
@@ -6027,6 +6352,7 @@
         cdPublishedTime.textContent = sample.publishedTime;
         cdContentType.textContent = sample.contentType;
 
+        renderGameRateFields(sample.gameInfo || null, sample.rating);
         populateUserInfoCard(sample.userId);
 
         cdReviewerId.textContent = sample.reviewerId;
@@ -6070,7 +6396,13 @@
         renderMediaGalleryView();
 
         if (hasText) {
-          cdTextHeader.innerHTML = sample.headerText ? `<span>${escapeHtml(sample.headerText)}</span>` : '<span>&nbsp;</span>';
+          if (sample.headerText) {
+            cdTextHeader.innerHTML = `<span>${escapeHtml(sample.headerText)}</span>`;
+          } else if (sample.gameInfo) {
+            cdTextHeader.innerHTML = '<span class="cd-text-optional-empty">(No title — optional)</span>';
+          } else {
+            cdTextHeader.innerHTML = '<span>&nbsp;</span>';
+          }
           cdTextBody.textContent = sample.bodyText;
         }
 
@@ -6116,6 +6448,15 @@
         cdPublishedTime.textContent = isFirstSample ? '2026-12-04 15:46:43' : item.publishTime;
         cdContentType.textContent = contentType;
 
+        const roGameInfo = baseType === 'GameRate'
+          ? (item.gameInfo || {
+              gameRateId: String(1152921504607416981n + BigInt((item.no - 1) * 61)),
+              currentScore: Number((3.6 + ((item.no * 37) % 140) / 100).toFixed(2)),
+              gameName: item.no % 3 === 1 ? 'SRR: Reyna Ahas' : item.no % 3 === 2 ? 'Super Ace' : 'Fortune Gems 2',
+              reviewCount: 420 + item.no * 187
+            })
+          : null;
+        renderGameRateFields(roGameInfo, item.rating || ((item.no % 5) + 1));
         populateUserInfoCard(isFirstSample ? '7493939779946075169' : String(baseUserId));
 
         cdReviewerId.textContent = '1896487219478691842';
@@ -6239,6 +6580,11 @@
             const bodyText = isNickName ? (cdNickname.textContent || 'LuckySpinKing88') : (item.text || '10 Pacquiao Boxing Gloves');
             cdTextHeader.innerHTML = '<span>&nbsp;</span>';
             cdTextBody.textContent = bodyText;
+          } else if (baseType === 'GameRate') {
+            cdTextHeader.innerHTML = item.title
+              ? `<span>${escapeHtml(item.title)}</span>`
+              : '<span class="cd-text-optional-empty">(No title — optional)</span>';
+            cdTextBody.textContent = item.text || 'Solid gameplay!';
           } else {
             const headerTitle = item.title || 'Tara baka simula natu ng bigayan';
             const bodyText = item.text || '#WinMoFlexMo';
